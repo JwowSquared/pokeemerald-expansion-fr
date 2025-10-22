@@ -58,6 +58,35 @@ const u32 gObjectEventPic_MaySurfing[] = INCBIN_U32("graphics/object_events/pics
 const u32 gObjectEventPic_MayFieldMove[] = INCBIN_U32("graphics/object_events/pics/people/may/field_move.4bpp");
 const u32 gObjectEventPic_MayFishing[] = INCBIN_U32("graphics/object_events/pics/people/may/fishing.4bpp");
 const u32 gObjectEventPic_MayWatering[] = INCBIN_U32("graphics/object_events/pics/people/may/watering.4bpp");
+
+const u16 gObjectEventPal_Falkner[] = INCBIN_U16("graphics/object_events/palettes/falkner.gbapal");
+const u16 gObjectEventPal_Bugsy[] = INCBIN_U16("graphics/object_events/palettes/bugsy.gbapal");
+const u16 gObjectEventPal_Whitney[] = INCBIN_U16("graphics/object_events/palettes/whitney.gbapal");
+const u16 gObjectEventPal_Morty[] = INCBIN_U16("graphics/object_events/palettes/morty.gbapal");
+const u16 gObjectEventPal_Jasmine[] = INCBIN_U16("graphics/object_events/palettes/jasmine.gbapal");
+const u16 gObjectEventPal_Chuck[] = INCBIN_U16("graphics/object_events/palettes/chuck.gbapal");
+const u16 gObjectEventPal_Pryce[] = INCBIN_U16("graphics/object_events/palettes/pryce.gbapal");
+const u16 gObjectEventPal_Clair[] = INCBIN_U16("graphics/object_events/palettes/clair.gbapal");
+const u16 gObjectEventPal_MistyErikaSabrina[] = INCBIN_U16("graphics/object_events/palettes/misty_erika_sabrina.gbapal");
+const u16 gObjectEventPal_Janine[] = INCBIN_U16("graphics/object_events/palettes/janine.gbapal");
+
+const u16 gObjectEventPal_Will[] = INCBIN_U16("graphics/object_events/palettes/will.gbapal");
+const u16 gObjectEventPal_Karen[] = INCBIN_U16("graphics/object_events/palettes/karen.gbapal");
+const u16 gObjectEventPal_Lance[] = INCBIN_U16("graphics/object_events/palettes/lance.gbapal");
+
+const u16 gObjectEventPal_Silver[] = INCBIN_U16("graphics/object_events/palettes/silver.gbapal");
+const u16 gObjectEventPal_Red[] = INCBIN_U16("graphics/object_events/palettes/red.gbapal");
+const u16 gObjectEventPal_Eusine[] = INCBIN_U16("graphics/object_events/palettes/eusine.gbapal");
+const u16 gObjectEventPal_Elm[] = INCBIN_U16("graphics/object_events/palettes/elm.gbapal");
+const u16 gObjectEventPal_Kimono[] = INCBIN_U16("graphics/object_events/palettes/kimono.gbapal");
+const u16 gObjectEventPal_Firebreather[] = INCBIN_U16("graphics/object_events/palettes/firebreather.gbapal");
+const u16 gObjectEventPal_Sage[] = INCBIN_U16("graphics/object_events/palettes/sage.gbapal");
+const u16 gObjectEventPal_Steven[] = INCBIN_U16("graphics/object_events/palettes/steven.gbapal");
+const u16 gObjectEventPal_ScientistF[] = INCBIN_U16("graphics/object_events/palettes/scientist_f.gbapal");
+const u16 gObjectEventPal_ShinyGyarados[] = INCBIN_U16("graphics/object_events/palettes/shiny_gyarados.gbapal");
+const u16 gObjectEventPal_TowerBeam[] = INCBIN_U16("graphics/object_events/palettes/tower_beam.gbapal");
+const u16 gObjectEventPal_Whirlpool[] = INCBIN_U16("graphics/object_events/palettes/whirlpool.gbapal");
+
 const u16 gObjectEventPal_Npc1[] = INCBIN_U16("graphics/object_events/palettes/npc_1.gbapal");
 const u16 gObjectEventPal_Npc2[] = INCBIN_U16("graphics/object_events/palettes/npc_2.gbapal");
 const u16 gObjectEventPal_Npc3[] = INCBIN_U16("graphics/object_events/palettes/npc_3.gbapal");
@@ -153,6 +182,21 @@ const u32 gObjectEventPic_Tate[] = INCBIN_U32("graphics/object_events/pics/peopl
 const u32 gObjectEventPic_Wallace[] = INCBIN_U32("graphics/object_events/pics/people/wallace.4bpp");
 const u32 gObjectEventPic_Steven[] = INCBIN_U32("graphics/object_events/pics/people/steven.4bpp");
 const u32 gObjectEventPic_Wally[] = INCBIN_U32("graphics/object_events/pics/people/wally.4bpp");
+const u32 gObjectEventPic_Will[] = INCBIN_U32("graphics/object_events/pics/people/elite_four/will.4bpp");
+const u32 gObjectEventPic_Koga[] = INCBIN_U32("graphics/object_events/pics/people/elite_four/koga.4bpp");
+const u32 gObjectEventPic_Bruno[] = INCBIN_U32("graphics/object_events/pics/people/elite_four/bruno.4bpp");
+const u32 gObjectEventPic_Karen[] = INCBIN_U32("graphics/object_events/pics/people/elite_four/karen.4bpp");
+const u32 gObjectEventPic_Falkner[] = INCBIN_U32("graphics/object_events/pics/people/gym_leaders/falkner.4bpp");
+const u32 gObjectEventPic_Bugsy[] = INCBIN_U32("graphics/object_events/pics/people/gym_leaders/bugsy.4bpp");
+const u32 gObjectEventPic_Whitney[] = INCBIN_U32("graphics/object_events/pics/people/gym_leaders/whitney.4bpp");
+const u32 gObjectEventPic_Morty[] = INCBIN_U32("graphics/object_events/pics/people/gym_leaders/morty.4bpp");
+const u32 gObjectEventPic_Jasmine[] = INCBIN_U32("graphics/object_events/pics/people/gym_leaders/jasmine.4bpp");
+const u32 gObjectEventPic_Chuck[] = INCBIN_U32("graphics/object_events/pics/people/gym_leaders/chuck.4bpp");
+const u32 gObjectEventPic_Blue[] = INCBIN_U32("graphics/object_events/pics/people/gym_leaders/blue.4bpp");
+const u32 gObjectEventPic_Pryce[] = INCBIN_U32("graphics/object_events/pics/people/gym_leaders/pryce.4bpp");
+const u32 gObjectEventPic_Lance[] = INCBIN_U32("graphics/object_events/pics/people/elite_four/lance.4bpp");
+const u32 gObjectEventPic_Silver[] = INCBIN_U32("graphics/object_events/pics/people/special/silver.4bpp");
+
 const u32 gObjectEventPic_RubySapphireLittleBoy[] = INCBIN_U32("graphics/object_events/pics/people/rs_little_boy.4bpp");
 const u32 gObjectEventPic_HotSpringsOldWoman[] = INCBIN_U32("graphics/object_events/pics/people/hot_springs_old_woman.4bpp");
 const u32 gObjectEventPic_LatiasLatios[] = INCBIN_U32("graphics/object_events/pics/pokemon_old/latias_latios.4bpp");

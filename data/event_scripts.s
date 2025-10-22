@@ -401,6 +401,18 @@ gStdScripts_End::
 	.include "data/maps/ShoalCave_LowTideLowerRoom/scripts.inc"
 	.include "data/maps/ShoalCave_HighTideEntranceRoom/scripts.inc"
 	.include "data/maps/ShoalCave_HighTideInnerRoom/scripts.inc"
+	.include "data/maps/NewBarkTown/scripts.inc"
+	
+	.include "data/maps/NewBarkTown_Lab/scripts.inc"
+
+	.include "data/maps/NewBarkTown_House2/scripts.inc"
+
+	.include "data/maps/NewBarkTown_House1/scripts.inc"
+
+	.include "data/maps/NewBarkTown_PlayersHouse_1F/scripts.inc"
+
+	.include "data/maps/NewBarkTown_PlayersHouse_2F/scripts.inc"
+
 	.include "data/maps/NewMauville_Entrance/scripts.inc"
 	.include "data/maps/NewMauville_Inside/scripts.inc"
 	.include "data/maps/AbandonedShip_Deck/scripts.inc"

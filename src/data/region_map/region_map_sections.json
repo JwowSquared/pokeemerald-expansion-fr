@@ -919,8 +919,12 @@
       "name": "POWER PLANT"
     },
     {
-      "id": "MAPSEC_ONE_ISLAND",
-      "name": "ONE ISLAND"
+      "id": "MAPSEC_NEW_BARK_TOWN",
+      "name": "NEW BARK TOWN",
+      "x": 19,
+      "y": 10,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_TWO_ISLAND",
