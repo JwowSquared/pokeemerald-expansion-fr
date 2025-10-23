@@ -24,6 +24,7 @@ static void (*sSecondaryTilesetAnimCallback)(u16);
 static void _InitPrimaryTilesetAnimation(void);
 static void _InitSecondaryTilesetAnimation(void);
 static void TilesetAnim_General(u16);
+static void TilesetAnim_HoennGeneral(u16);
 static void TilesetAnim_Building(u16);
 static void TilesetAnim_Rustboro(u16);
 static void TilesetAnim_Dewford(u16);
@@ -36,7 +37,7 @@ static void TilesetAnim_Sootopolis(u16);
 static void TilesetAnim_BattleFrontierOutsideWest(u16);
 static void TilesetAnim_BattleFrontierOutsideEast(u16);
 static void TilesetAnim_Underwater(u16);
-static void TilesetAnim_SootopolisGym(u16);
+// static void TilesetAnim_SootopolisGym(u16);
 static void TilesetAnim_Cave(u16);
 static void TilesetAnim_EliteFour(u16);
 static void TilesetAnim_MauvilleGym(u16);
@@ -44,10 +45,18 @@ static void TilesetAnim_BikeShop(u16);
 static void TilesetAnim_BattlePyramid(u16);
 static void TilesetAnim_BattleDome(u16);
 static void QueueAnimTiles_General_Flower(u16);
-static void QueueAnimTiles_General_Water(u16);
+// static void QueueAnimTiles_General_Water(u16);
 static void QueueAnimTiles_General_SandWaterEdge(u16);
 static void QueueAnimTiles_General_Waterfall(u16);
 static void QueueAnimTiles_General_LandWaterEdge(u16);
+
+
+static void QueueAnimTiles_HoennGeneral_Flower(u16);
+static void QueueAnimTiles_HoennGeneral_Water(u16);
+static void QueueAnimTiles_HoennGeneral_SandWaterEdge(u16);
+static void QueueAnimTiles_HoennGeneral_Waterfall(u16);
+static void QueueAnimTiles_HoennGeneral_LandWaterEdge(u16);
+
 static void QueueAnimTiles_Building_TVTurnedOn(u16);
 static void QueueAnimTiles_Rustboro_WindyWater(u16, u8);
 static void QueueAnimTiles_Rustboro_Fountain(u16);
@@ -59,7 +68,7 @@ static void QueueAnimTiles_BattlePyramid_Torch(u16);
 static void QueueAnimTiles_BattlePyramid_StatueShadow(u16);
 static void BlendAnimPalette_BattleDome_FloorLights(u16);
 static void BlendAnimPalette_BattleDome_FloorLightsNoBlend(u16);
-static void QueueAnimTiles_Lavaridge_Steam(u8);
+// static void QueueAnimTiles_Lavaridge_Steam(u8);
 static void QueueAnimTiles_Lavaridge_Lava(u16);
 static void QueueAnimTiles_EverGrande_Flowers(u16, u8);
 static void QueueAnimTiles_Pacifidlog_LogBridges(u8);
@@ -70,7 +79,7 @@ static void QueueAnimTiles_Cave_Lava(u16);
 static void QueueAnimTiles_BattleFrontierOutsideWest_Flag(u16);
 static void QueueAnimTiles_BattleFrontierOutsideEast_Flag(u16);
 static void QueueAnimTiles_MauvilleGym_ElectricGates(u16);
-static void QueueAnimTiles_SootopolisGym_Waterfalls(u16);
+// static void QueueAnimTiles_SootopolisGym_Waterfalls(u16);
 static void QueueAnimTiles_EliteFour_GroundLights(u16);
 static void QueueAnimTiles_EliteFour_WallLights(u16);
 static void TilesetAnim_NationalPark(u16);
@@ -83,55 +92,61 @@ static void QueueAnimTiles_OlivineCity_Gym_Flower(u16);
 static void TilesetAnim_AzaleaTown_Gym_29(u16);
 static void QueueAnimTiles_AzaleaTown_Gym_Flower(u16);
 
-const u16 gTilesetAnims_General_Flower_Frame1[] = INCBIN_U16("data/tilesets/primary/general/anim/flower/1.4bpp");
-const u16 gTilesetAnims_General_Flower_Frame0[] = INCBIN_U16("data/tilesets/primary/general/anim/flower/0.4bpp");
-const u16 gTilesetAnims_General_Flower_Frame2[] = INCBIN_U16("data/tilesets/primary/general/anim/flower/2.4bpp");
+
+static const u16 gTilesetAnims_General_Flower_Frame0[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/flower/0.4bpp");
+static const u16 gTilesetAnims_General_Flower_Frame1[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/flower/1.4bpp");
+static const u16 gTilesetAnims_General_Flower_Frame2[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/flower/2.4bpp");
+static const u16 gTilesetAnims_General_Flower_Frame3[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/flower/3.4bpp");
+static const u16 gTilesetAnims_General_Flower_Frame4[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/flower/4.4bpp");
 const u16 tileset_anims_space_0[16] = {};
 
 const u16 *const gTilesetAnims_General_Flower[] = {
     gTilesetAnims_General_Flower_Frame0,
     gTilesetAnims_General_Flower_Frame1,
-    gTilesetAnims_General_Flower_Frame0,
-    gTilesetAnims_General_Flower_Frame2
+    gTilesetAnims_General_Flower_Frame2,
+    gTilesetAnims_General_Flower_Frame3,
+    gTilesetAnims_General_Flower_Frame4
 };
 
-const u16 gTilesetAnims_General_Water_Frame0[] = INCBIN_U16("data/tilesets/primary/general/anim/water/0.4bpp");
-const u16 gTilesetAnims_General_Water_Frame1[] = INCBIN_U16("data/tilesets/primary/general/anim/water/1.4bpp");
-const u16 gTilesetAnims_General_Water_Frame2[] = INCBIN_U16("data/tilesets/primary/general/anim/water/2.4bpp");
-const u16 gTilesetAnims_General_Water_Frame3[] = INCBIN_U16("data/tilesets/primary/general/anim/water/3.4bpp");
-const u16 gTilesetAnims_General_Water_Frame4[] = INCBIN_U16("data/tilesets/primary/general/anim/water/4.4bpp");
-const u16 gTilesetAnims_General_Water_Frame5[] = INCBIN_U16("data/tilesets/primary/general/anim/water/5.4bpp");
-const u16 gTilesetAnims_General_Water_Frame6[] = INCBIN_U16("data/tilesets/primary/general/anim/water/6.4bpp");
-const u16 gTilesetAnims_General_Water_Frame7[] = INCBIN_U16("data/tilesets/primary/general/anim/water/7.4bpp");
+static const u16 gTilesetAnims_General_Water_Current_LandWatersEdge_Frame0[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/water_current_landwatersedge/0.4bpp");
+static const u16 gTilesetAnims_General_Water_Current_LandWatersEdge_Frame1[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/water_current_landwatersedge/1.4bpp");
+static const u16 gTilesetAnims_General_Water_Current_LandWatersEdge_Frame2[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/water_current_landwatersedge/2.4bpp");
+static const u16 gTilesetAnims_General_Water_Current_LandWatersEdge_Frame3[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/water_current_landwatersedge/3.4bpp");
+static const u16 gTilesetAnims_General_Water_Current_LandWatersEdge_Frame4[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/water_current_landwatersedge/4.4bpp");
+static const u16 gTilesetAnims_General_Water_Current_LandWatersEdge_Frame5[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/water_current_landwatersedge/5.4bpp");
+static const u16 gTilesetAnims_General_Water_Current_LandWatersEdge_Frame6[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/water_current_landwatersedge/6.4bpp");
+static const u16 gTilesetAnims_General_Water_Current_LandWatersEdge_Frame7[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/water_current_landwatersedge/7.4bpp");
+
 
 const u16 *const gTilesetAnims_General_Water[] = {
-    gTilesetAnims_General_Water_Frame0,
-    gTilesetAnims_General_Water_Frame1,
-    gTilesetAnims_General_Water_Frame2,
-    gTilesetAnims_General_Water_Frame3,
-    gTilesetAnims_General_Water_Frame4,
-    gTilesetAnims_General_Water_Frame5,
-    gTilesetAnims_General_Water_Frame6,
-    gTilesetAnims_General_Water_Frame7
+    gTilesetAnims_General_Water_Current_LandWatersEdge_Frame0,
+    gTilesetAnims_General_Water_Current_LandWatersEdge_Frame1,
+    gTilesetAnims_General_Water_Current_LandWatersEdge_Frame2,
+    gTilesetAnims_General_Water_Current_LandWatersEdge_Frame3,
+    gTilesetAnims_General_Water_Current_LandWatersEdge_Frame4,
+    gTilesetAnims_General_Water_Current_LandWatersEdge_Frame5,
+    gTilesetAnims_General_Water_Current_LandWatersEdge_Frame6,
+    gTilesetAnims_General_Water_Current_LandWatersEdge_Frame7
 };
 
-const u16 gTilesetAnims_General_SandWaterEdge_Frame0[] = INCBIN_U16("data/tilesets/primary/general/anim/sand_water_edge/0.4bpp");
-const u16 gTilesetAnims_General_SandWaterEdge_Frame1[] = INCBIN_U16("data/tilesets/primary/general/anim/sand_water_edge/1.4bpp");
-const u16 gTilesetAnims_General_SandWaterEdge_Frame2[] = INCBIN_U16("data/tilesets/primary/general/anim/sand_water_edge/2.4bpp");
-const u16 gTilesetAnims_General_SandWaterEdge_Frame3[] = INCBIN_U16("data/tilesets/primary/general/anim/sand_water_edge/3.4bpp");
-const u16 gTilesetAnims_General_SandWaterEdge_Frame4[] = INCBIN_U16("data/tilesets/primary/general/anim/sand_water_edge/4.4bpp");
-const u16 gTilesetAnims_General_SandWaterEdge_Frame5[] = INCBIN_U16("data/tilesets/primary/general/anim/sand_water_edge/5.4bpp");
-const u16 gTilesetAnims_General_SandWaterEdge_Frame6[] = INCBIN_U16("data/tilesets/primary/general/anim/sand_water_edge/6.4bpp");
+static const u16 gTilesetAnims_General_SandWatersEdge_Frame0[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/sandwatersedge/0.4bpp");
+static const u16 gTilesetAnims_General_SandWatersEdge_Frame1[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/sandwatersedge/1.4bpp");
+static const u16 gTilesetAnims_General_SandWatersEdge_Frame2[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/sandwatersedge/2.4bpp");
+static const u16 gTilesetAnims_General_SandWatersEdge_Frame3[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/sandwatersedge/3.4bpp");
+static const u16 gTilesetAnims_General_SandWatersEdge_Frame4[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/sandwatersedge/4.4bpp");
+static const u16 gTilesetAnims_General_SandWatersEdge_Frame5[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/sandwatersedge/5.4bpp");
+static const u16 gTilesetAnims_General_SandWatersEdge_Frame6[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/sandwatersedge/6.4bpp");
+static const u16 gTilesetAnims_General_SandWatersEdge_Frame7[] = INCBIN_U16("data/tilesets/primary/johto_general/anim/sandwatersedge/7.4bpp");
 
 const u16 *const gTilesetAnims_General_SandWaterEdge[] = {
-    gTilesetAnims_General_SandWaterEdge_Frame0,
-    gTilesetAnims_General_SandWaterEdge_Frame1,
-    gTilesetAnims_General_SandWaterEdge_Frame2,
-    gTilesetAnims_General_SandWaterEdge_Frame3,
-    gTilesetAnims_General_SandWaterEdge_Frame4,
-    gTilesetAnims_General_SandWaterEdge_Frame5,
-    gTilesetAnims_General_SandWaterEdge_Frame6,
-    gTilesetAnims_General_SandWaterEdge_Frame0
+    gTilesetAnims_General_SandWatersEdge_Frame0,
+    gTilesetAnims_General_SandWatersEdge_Frame1,
+    gTilesetAnims_General_SandWatersEdge_Frame2,
+    gTilesetAnims_General_SandWatersEdge_Frame3,
+    gTilesetAnims_General_SandWatersEdge_Frame4,
+    gTilesetAnims_General_SandWatersEdge_Frame5,
+    gTilesetAnims_General_SandWatersEdge_Frame6,
+    gTilesetAnims_General_SandWatersEdge_Frame7
 };
 
 const u16 gTilesetAnims_General_Waterfall_Frame0[] = INCBIN_U16("data/tilesets/primary/general/anim/waterfall/0.4bpp");
@@ -158,6 +173,84 @@ const u16 *const gTilesetAnims_General_LandWaterEdge[] = {
     gTilesetAnims_General_LandWaterEdge_Frame3
 };
 
+
+
+/*=====HOENN GENERAL======================================================================================================================================================*/
+
+const u16 gTilesetAnims_HoennGeneral_Flower_Frame1[] = INCBIN_U16("data/tilesets/primary/general/anim/flower/1.4bpp");
+const u16 gTilesetAnims_HoennGeneral_Flower_Frame0[] = INCBIN_U16("data/tilesets/primary/general/anim/flower/0.4bpp");
+const u16 gTilesetAnims_HoennGeneral_Flower_Frame2[] = INCBIN_U16("data/tilesets/primary/general/anim/flower/2.4bpp");
+//const u16 tileset_anims_space_02[16] = {};
+
+const u16 *const gTilesetAnims_HoennGeneral_Flower[] = {
+    gTilesetAnims_HoennGeneral_Flower_Frame0,
+    gTilesetAnims_HoennGeneral_Flower_Frame1,
+    gTilesetAnims_HoennGeneral_Flower_Frame0,
+    gTilesetAnims_HoennGeneral_Flower_Frame2
+};
+
+const u16 gTilesetAnims_HoennGeneral_Water_Frame0[] = INCBIN_U16("data/tilesets/primary/general/anim/water/0.4bpp");
+const u16 gTilesetAnims_HoennGeneral_Water_Frame1[] = INCBIN_U16("data/tilesets/primary/general/anim/water/1.4bpp");
+const u16 gTilesetAnims_HoennGeneral_Water_Frame2[] = INCBIN_U16("data/tilesets/primary/general/anim/water/2.4bpp");
+const u16 gTilesetAnims_HoennGeneral_Water_Frame3[] = INCBIN_U16("data/tilesets/primary/general/anim/water/3.4bpp");
+const u16 gTilesetAnims_HoennGeneral_Water_Frame4[] = INCBIN_U16("data/tilesets/primary/general/anim/water/4.4bpp");
+const u16 gTilesetAnims_HoennGeneral_Water_Frame5[] = INCBIN_U16("data/tilesets/primary/general/anim/water/5.4bpp");
+const u16 gTilesetAnims_HoennGeneral_Water_Frame6[] = INCBIN_U16("data/tilesets/primary/general/anim/water/6.4bpp");
+const u16 gTilesetAnims_HoennGeneral_Water_Frame7[] = INCBIN_U16("data/tilesets/primary/general/anim/water/7.4bpp");
+
+const u16 *const gTilesetAnims_HoennGeneral_Water[] = {
+    gTilesetAnims_HoennGeneral_Water_Frame0,
+    gTilesetAnims_HoennGeneral_Water_Frame1,
+    gTilesetAnims_HoennGeneral_Water_Frame2,
+    gTilesetAnims_HoennGeneral_Water_Frame3,
+    gTilesetAnims_HoennGeneral_Water_Frame4,
+    gTilesetAnims_HoennGeneral_Water_Frame5,
+    gTilesetAnims_HoennGeneral_Water_Frame6,
+    gTilesetAnims_HoennGeneral_Water_Frame7
+};
+
+const u16 gTilesetAnims_HoennGeneral_SandWaterEdge_Frame0[] = INCBIN_U16("data/tilesets/primary/general/anim/sand_water_edge/0.4bpp");
+const u16 gTilesetAnims_HoennGeneral_SandWaterEdge_Frame1[] = INCBIN_U16("data/tilesets/primary/general/anim/sand_water_edge/1.4bpp");
+const u16 gTilesetAnims_HoennGeneral_SandWaterEdge_Frame2[] = INCBIN_U16("data/tilesets/primary/general/anim/sand_water_edge/2.4bpp");
+const u16 gTilesetAnims_HoennGeneral_SandWaterEdge_Frame3[] = INCBIN_U16("data/tilesets/primary/general/anim/sand_water_edge/3.4bpp");
+const u16 gTilesetAnims_HoennGeneral_SandWaterEdge_Frame4[] = INCBIN_U16("data/tilesets/primary/general/anim/sand_water_edge/4.4bpp");
+const u16 gTilesetAnims_HoennGeneral_SandWaterEdge_Frame5[] = INCBIN_U16("data/tilesets/primary/general/anim/sand_water_edge/5.4bpp");
+const u16 gTilesetAnims_HoennGeneral_SandWaterEdge_Frame6[] = INCBIN_U16("data/tilesets/primary/general/anim/sand_water_edge/6.4bpp");
+
+const u16 *const gTilesetAnims_HoennGeneral_SandWaterEdge[] = {
+    gTilesetAnims_HoennGeneral_SandWaterEdge_Frame0,
+    gTilesetAnims_HoennGeneral_SandWaterEdge_Frame1,
+    gTilesetAnims_HoennGeneral_SandWaterEdge_Frame2,
+    gTilesetAnims_HoennGeneral_SandWaterEdge_Frame3,
+    gTilesetAnims_HoennGeneral_SandWaterEdge_Frame4,
+    gTilesetAnims_HoennGeneral_SandWaterEdge_Frame5,
+    gTilesetAnims_HoennGeneral_SandWaterEdge_Frame6,
+    gTilesetAnims_HoennGeneral_SandWaterEdge_Frame0
+};
+
+const u16 gTilesetAnims_HoennGeneral_Waterfall_Frame0[] = INCBIN_U16("data/tilesets/primary/general/anim/waterfall/0.4bpp");
+const u16 gTilesetAnims_HoennGeneral_Waterfall_Frame1[] = INCBIN_U16("data/tilesets/primary/general/anim/waterfall/1.4bpp");
+const u16 gTilesetAnims_HoennGeneral_Waterfall_Frame2[] = INCBIN_U16("data/tilesets/primary/general/anim/waterfall/2.4bpp");
+const u16 gTilesetAnims_HoennGeneral_Waterfall_Frame3[] = INCBIN_U16("data/tilesets/primary/general/anim/waterfall/3.4bpp");
+
+const u16 *const gTilesetAnims_HoennGeneral_Waterfall[] = {
+    gTilesetAnims_HoennGeneral_Waterfall_Frame0,
+    gTilesetAnims_HoennGeneral_Waterfall_Frame1,
+    gTilesetAnims_HoennGeneral_Waterfall_Frame2,
+    gTilesetAnims_HoennGeneral_Waterfall_Frame3
+};
+
+const u16 gTilesetAnims_HoennGeneral_LandWaterEdge_Frame0[] = INCBIN_U16("data/tilesets/primary/general/anim/land_water_edge/0.4bpp");
+const u16 gTilesetAnims_HoennGeneral_LandWaterEdge_Frame1[] = INCBIN_U16("data/tilesets/primary/general/anim/land_water_edge/1.4bpp");
+const u16 gTilesetAnims_HoennGeneral_LandWaterEdge_Frame2[] = INCBIN_U16("data/tilesets/primary/general/anim/land_water_edge/2.4bpp");
+const u16 gTilesetAnims_HoennGeneral_LandWaterEdge_Frame3[] = INCBIN_U16("data/tilesets/primary/general/anim/land_water_edge/3.4bpp");
+
+const u16 *const gTilesetAnims_HoennGeneral_LandWaterEdge[] = {
+    gTilesetAnims_HoennGeneral_LandWaterEdge_Frame0,
+    gTilesetAnims_HoennGeneral_LandWaterEdge_Frame1,
+    gTilesetAnims_HoennGeneral_LandWaterEdge_Frame2,
+    gTilesetAnims_HoennGeneral_LandWaterEdge_Frame3
+};
 /*====================================================================================================================================*/
 static const u16 sTilesetAnims_CeladonCity_Fountain_Frame0[] = INCBIN_U16("data/tilesets/secondary/celadon_city/anim/fountain/0.4bpp");
 static const u16 sTilesetAnims_CeladonCity_Fountain_Frame1[] = INCBIN_U16("data/tilesets/secondary/celadon_city/anim/fountain/1.4bpp");
@@ -261,7 +354,9 @@ const u16 *const gTilesetAnims_AzaleaTown_Gym_Flower[] = {
     gTilesetAnims_AzaleaTown_Gym_Flower_Frame2,
     gTilesetAnims_AzaleaTown_Gym_Flower_Frame1
 };
+
 /*====================================================================================================================================*/
+
 
 const u16 gTilesetAnims_Lavaridge_Steam_Frame0[] = INCBIN_U16("data/tilesets/secondary/lavaridge/anim/steam/0.4bpp");
 const u16 gTilesetAnims_Lavaridge_Steam_Frame1[] = INCBIN_U16("data/tilesets/secondary/lavaridge/anim/steam/1.4bpp");
@@ -736,6 +831,14 @@ void InitTilesetAnim_General(void)
     sPrimaryTilesetAnimCallback = TilesetAnim_General;
 }
 
+
+void InitTilesetAnim_HoennGeneral(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 256;
+    sPrimaryTilesetAnimCallback = TilesetAnim_HoennGeneral;
+}
+
 void InitTilesetAnim_Building(void)
 {
     sPrimaryTilesetAnimCounter = 0;
@@ -743,18 +846,44 @@ void InitTilesetAnim_Building(void)
     sPrimaryTilesetAnimCallback = TilesetAnim_Building;
 }
 
+
+static void TilesetAnim_HoennGeneral(u16 timer)
+{
+    if (timer % 16 == 0)
+        QueueAnimTiles_HoennGeneral_Flower(timer / 16);
+    if (timer % 16 == 1)
+        QueueAnimTiles_HoennGeneral_Water(timer / 16);
+    if (timer % 16 == 2)
+        QueueAnimTiles_HoennGeneral_SandWaterEdge(timer / 16);
+    if (timer % 16 == 3)
+        QueueAnimTiles_HoennGeneral_Waterfall(timer / 16);
+    if (timer % 16 == 4)
+        QueueAnimTiles_HoennGeneral_LandWaterEdge(timer / 16);
+}
+
+
 static void TilesetAnim_General(u16 timer)
 {
+    /*
     if (timer % 16 == 0)
         QueueAnimTiles_General_Flower(timer / 16);
     if (timer % 16 == 1)
         QueueAnimTiles_General_Water(timer / 16);
     if (timer % 16 == 2)
         QueueAnimTiles_General_SandWaterEdge(timer / 16);
-    if (timer % 16 == 3)
-        QueueAnimTiles_General_Waterfall(timer / 16);
+
     if (timer % 16 == 4)
         QueueAnimTiles_General_LandWaterEdge(timer / 16);
+    */
+    if (timer % 8 == 0)
+        QueueAnimTiles_General_SandWaterEdge(timer >> 3);
+    if (timer % 16 == 1)
+        QueueAnimTiles_General_LandWaterEdge(timer >> 4);
+    if (timer % 16 == 2)
+        QueueAnimTiles_General_Flower(timer >> 4);
+    if (timer % 16 == 3)
+        QueueAnimTiles_General_Waterfall(timer / 16);
+
 }
 
 static void TilesetAnim_Building(u16 timer)
@@ -769,25 +898,59 @@ static void QueueAnimTiles_General_Flower(u16 timer)
     AppendTilesetAnimToBuffer(gTilesetAnims_General_Flower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(508)), 4 * TILE_SIZE_4BPP);
 }
 
-static void QueueAnimTiles_General_Water(u16 timer)
-{
-    u8 i = timer % ARRAY_COUNT(gTilesetAnims_General_Water);
-    AppendTilesetAnimToBuffer(gTilesetAnims_General_Water[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(432)), 30 * TILE_SIZE_4BPP);
-}
+// static void QueueAnimTiles_General_Water(u16 timer)
+// {
+//     u8 i = timer % ARRAY_COUNT(gTilesetAnims_General_Water);
+//     AppendTilesetAnimToBuffer(gTilesetAnims_General_Water[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(416)), 30 * TILE_SIZE_4BPP);
+// }
 
 static void QueueAnimTiles_General_SandWaterEdge(u16 timer)
 {
     u16 i = timer % ARRAY_COUNT(gTilesetAnims_General_SandWaterEdge);
-    AppendTilesetAnimToBuffer(gTilesetAnims_General_SandWaterEdge[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(464)), 10 * TILE_SIZE_4BPP);
+    AppendTilesetAnimToBuffer(gTilesetAnims_General_SandWaterEdge[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(416)), 18 * TILE_SIZE_4BPP);
 }
 
 static void QueueAnimTiles_General_Waterfall(u16 timer)
 {
     u16 i = timer % ARRAY_COUNT(gTilesetAnims_General_Waterfall);
-    AppendTilesetAnimToBuffer(gTilesetAnims_General_Waterfall[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(496)), 6 * TILE_SIZE_4BPP);
+    AppendTilesetAnimToBuffer(gTilesetAnims_General_Waterfall[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(450)), 6 * TILE_SIZE_4BPP);
 }
 
-/*====================================================================================================================================*/
+
+
+
+static void QueueAnimTiles_HoennGeneral_Flower(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_HoennGeneral_Flower);
+    AppendTilesetAnimToBuffer(gTilesetAnims_HoennGeneral_Flower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(508)), 4 * TILE_SIZE_4BPP);
+}
+
+static void QueueAnimTiles_HoennGeneral_Water(u16 timer)
+{
+    u8 i = timer % ARRAY_COUNT(gTilesetAnims_HoennGeneral_Water);
+    AppendTilesetAnimToBuffer(gTilesetAnims_HoennGeneral_Water[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(432)), 30 * TILE_SIZE_4BPP);
+}
+
+static void QueueAnimTiles_HoennGeneral_SandWaterEdge(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_HoennGeneral_SandWaterEdge);
+    AppendTilesetAnimToBuffer(gTilesetAnims_HoennGeneral_SandWaterEdge[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(464)), 10 * TILE_SIZE_4BPP);
+}
+
+static void QueueAnimTiles_HoennGeneral_Waterfall(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_HoennGeneral_Waterfall);
+    AppendTilesetAnimToBuffer(gTilesetAnims_HoennGeneral_Waterfall[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(496)), 6 * TILE_SIZE_4BPP);
+}
+
+static void QueueAnimTiles_HoennGeneral_LandWaterEdge(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_HoennGeneral_LandWaterEdge);
+    AppendTilesetAnimToBuffer(gTilesetAnims_HoennGeneral_LandWaterEdge[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(480)), 10 * TILE_SIZE_4BPP);
+}
+
+
+
 
 static void QueueAnimTiles_CeladonCity_Fountain(u16 timer)
 {
@@ -824,6 +987,8 @@ void InitTilesetAnim_SilphCo(void)
     sSecondaryTilesetAnimCounterMax = 160;
     sSecondaryTilesetAnimCallback = TilesetAnim_SilphCo;
 }
+
+/*====================================================================================================================================*/
 
 
 void InitTilesetAnim_NationalPark(void)
@@ -901,7 +1066,15 @@ static void QueueAnimTiles_AzaleaTown_Gym_Flower(u16 timer)
 {
     AppendTilesetAnimToBuffer(gTilesetAnims_AzaleaTown_Gym_Flower[timer % ARRAY_COUNT(gTilesetAnims_AzaleaTown_Gym_Flower)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 99)), 0x80);
 }
+
+
+
+
+
 /*====================================================================================================================================*/
+
+
+
 
 
 
@@ -943,7 +1116,7 @@ void InitTilesetAnim_Mauville(void)
 void InitTilesetAnim_Lavaridge(void)
 {
     sSecondaryTilesetAnimCounter = 0;
-    sSecondaryTilesetAnimCounterMax = sPrimaryTilesetAnimCounterMax;
+    sSecondaryTilesetAnimCounterMax = 160;
     sSecondaryTilesetAnimCallback = TilesetAnim_Lavaridge;
 }
 
@@ -1021,7 +1194,7 @@ void InitTilesetAnim_SootopolisGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;
     sSecondaryTilesetAnimCounterMax = 240;
-    sSecondaryTilesetAnimCallback = TilesetAnim_SootopolisGym;
+    //sSecondaryTilesetAnimCallback = TilesetAnim_SootopolisGym;
 }
 
 void InitTilesetAnim_Cave(void)
@@ -1123,8 +1296,9 @@ static void TilesetAnim_Mauville(u16 timer)
 
 static void TilesetAnim_Lavaridge(u16 timer)
 {
-    if (timer % 16 == 0)
+    /*if (timer % 16 == 0)
         QueueAnimTiles_Lavaridge_Steam(timer / 16);
+        */
     if (timer % 16 == 1)
         QueueAnimTiles_Lavaridge_Lava(timer / 16);
 }
@@ -1189,18 +1363,21 @@ static void TilesetAnim_BattleFrontierOutsideEast(u16 timer)
 
 static void QueueAnimTiles_General_LandWaterEdge(u16 timer)
 {
+    return;
     u16 i = timer % ARRAY_COUNT(gTilesetAnims_General_LandWaterEdge);
     AppendTilesetAnimToBuffer(gTilesetAnims_General_LandWaterEdge[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(480)), 10 * TILE_SIZE_4BPP);
 }
 
+/*
 static void QueueAnimTiles_Lavaridge_Steam(u8 timer)
 {
     u8 i = timer % ARRAY_COUNT(gTilesetAnims_Lavaridge_Steam);
-    AppendTilesetAnimToBuffer(gTilesetAnims_Lavaridge_Steam[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 288)), 4 * TILE_SIZE_4BPP);
+    AppendTilesetAnimToBuffer(gTilesetAnims_Lavaridge_Steam[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(896)), 4 * TILE_SIZE_4BPP);
 
     i = (timer + 2) % (int)ARRAY_COUNT(gTilesetAnims_Lavaridge_Steam);
-    AppendTilesetAnimToBuffer(gTilesetAnims_Lavaridge_Steam[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 292)), 4 * TILE_SIZE_4BPP);
-}
+    AppendTilesetAnimToBuffer(gTilesetAnims_Lavaridge_Steam[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(896)), 4 * TILE_SIZE_4BPP);
+
+    } */
 
 static void QueueAnimTiles_Pacifidlog_LogBridges(u8 timer)
 {
@@ -1254,7 +1431,8 @@ static void QueueAnimTiles_Rustboro_Fountain(u16 timer)
 static void QueueAnimTiles_Lavaridge_Lava(u16 timer)
 {
     u16 i = timer % ARRAY_COUNT(gTilesetAnims_Lavaridge_Cave_Lava);
-    AppendTilesetAnimToBuffer(gTilesetAnims_Lavaridge_Cave_Lava[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 160)), 4 * TILE_SIZE_4BPP);
+    
+    AppendTilesetAnimToBuffer(gTilesetAnims_Lavaridge_Cave_Lava[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(961)), 4 * TILE_SIZE_4BPP);
 }
 
 static void QueueAnimTiles_EverGrande_Flowers(u16 timer_div, u8 timer_mod)
@@ -1301,11 +1479,11 @@ static void TilesetAnim_MauvilleGym(u16 timer)
         QueueAnimTiles_MauvilleGym_ElectricGates(timer / 2);
 }
 
-static void TilesetAnim_SootopolisGym(u16 timer)
-{
-    if (timer % 8 == 0)
-        QueueAnimTiles_SootopolisGym_Waterfalls(timer / 8);
-}
+// static void TilesetAnim_SootopolisGym(u16 timer)
+// {
+//     if (timer % 8 == 0)
+//         QueueAnimTiles_SootopolisGym_Waterfalls(timer / 8);
+// }
 
 static void TilesetAnim_EliteFour(u16 timer)
 {
@@ -1348,12 +1526,12 @@ static void QueueAnimTiles_Building_TVTurnedOn(u16 timer)
     AppendTilesetAnimToBuffer(gTilesetAnims_Building_TvTurnedOn[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(496)), 4 * TILE_SIZE_4BPP);
 }
 
-static void QueueAnimTiles_SootopolisGym_Waterfalls(u16 timer)
-{
-    u16 i = timer % min(ARRAY_COUNT(gTilesetAnims_SootopolisGym_SideWaterfall), ARRAY_COUNT(gTilesetAnims_SootopolisGym_FrontWaterfall));
-    AppendTilesetAnimToBuffer(gTilesetAnims_SootopolisGym_SideWaterfall[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 496)), 12 * TILE_SIZE_4BPP);
-    AppendTilesetAnimToBuffer(gTilesetAnims_SootopolisGym_FrontWaterfall[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 464)), 20 * TILE_SIZE_4BPP);
-}
+// static void QueueAnimTiles_SootopolisGym_Waterfalls(u16 timer)
+// {
+//     u16 i = timer % min(ARRAY_COUNT(gTilesetAnims_SootopolisGym_SideWaterfall), ARRAY_COUNT(gTilesetAnims_SootopolisGym_FrontWaterfall));
+//     AppendTilesetAnimToBuffer(gTilesetAnims_SootopolisGym_SideWaterfall[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 496)), 12 * TILE_SIZE_4BPP);
+//     AppendTilesetAnimToBuffer(gTilesetAnims_SootopolisGym_FrontWaterfall[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 464)), 20 * TILE_SIZE_4BPP);
+// }
 
 static void QueueAnimTiles_EliteFour_WallLights(u16 timer)
 {
