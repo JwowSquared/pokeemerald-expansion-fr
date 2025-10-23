@@ -37,7 +37,7 @@
   ],
   "gMapGroup_TownsAndRoutes": [
     "NewBarkTown",
-    "SlateportCity",
+    "CherrygroveCity",
     "MauvilleCity",
     "RustboroCity",
     "FortreeCity",
@@ -52,7 +52,7 @@
     "FallarborTown",
     "VerdanturfTown",
     "PacifidlogTown",
-    "Route101",
+    "Route29",
     "Route102",
     "Route103",
     "Route104",
@@ -473,7 +473,6 @@
     "ContestHallCool",
     "ContestHallSmart",
     "ContestHallCute",
-    "InsideOfTruck",
     "SSTidalCorridor",
     "SSTidalLowerDeck",
     "SSTidalRooms",
@@ -587,11 +586,14 @@
     "TrainerHill_Elevator"
   ],
   "gMapGroup_Emerald1": [
+    "InsideOfTruck",
     "PetalburgCity",
+    "SlateportCity",
     "LittlerootTown_BrendansHouse_1F",
     "LittlerootTown_BrendansHouse_2F",
     "LittlerootTown_MaysHouse_1F",
-    "LittlerootTown_MaysHouse_2F"
+    "LittlerootTown_MaysHouse_2F",
+    "Route101"
   ],
   "gMapGroup_IndoorRoute109": [
     "Route109_SeashoreHouse"
