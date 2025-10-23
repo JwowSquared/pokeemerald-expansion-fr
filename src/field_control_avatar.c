@@ -78,11 +78,11 @@ static void UpdateFollowerStepCounter(void);
 #if OW_POISON_DAMAGE < GEN_5
 static bool8 UpdatePoisonStepCounter(void);
 #endif // OW_POISON_DAMAGE
-static bool32 TrySetUpWalkIntoSignpostScript(struct MapPosition * position, u32 metatileBehavior, u32 playerDirection);
-static void SetMsgSignPostAndVarFacing(u32 playerDirection);
-static void SetUpWalkIntoSignScript(const u8 *script, u32 playerDirection);
-static u32 GetFacingSignpostType(u16 metatileBehvaior, u32 direction);
-static const u8 *GetSignpostScriptAtMapPosition(struct MapPosition * position);
+// static bool32 TrySetUpWalkIntoSignpostScript(struct MapPosition * position, u32 metatileBehavior, u32 playerDirection);
+// static void SetMsgSignPostAndVarFacing(u32 playerDirection);
+// static void SetUpWalkIntoSignScript(const u8 *script, u32 playerDirection);
+// static u32 GetFacingSignpostType(u16 metatileBehvaior, u32 direction);
+// static const u8 *GetSignpostScriptAtMapPosition(struct MapPosition * position);
 
 void FieldClearPlayerInput(struct FieldInput *input)
 {
@@ -191,8 +191,8 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     {
         GetInFrontOfPlayerPosition(&position);
         metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);
-        if (TrySetUpWalkIntoSignpostScript(&position, metatileBehavior, playerDirection) == TRUE)
-            return TRUE;
+        // if (TrySetUpWalkIntoSignpostScript(&position, metatileBehavior, playerDirection) == TRUE)
+        //     return TRUE;
         GetPlayerPosition(&position);
         metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);
     }
@@ -208,8 +208,8 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     GetInFrontOfPlayerPosition(&position);
     metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);
 
-    if (input->heldDirection && (input->dpadDirection == playerDirection) && (TrySetUpWalkIntoSignpostScript(&position, metatileBehavior, playerDirection) == TRUE))
-        return TRUE;
+    // if (input->heldDirection && (input->dpadDirection == playerDirection) && (TrySetUpWalkIntoSignpostScript(&position, metatileBehavior, playerDirection) == TRUE))
+    //     return TRUE;
 
     if (input->pressedAButton && TryStartInteractionScript(&position, metatileBehavior, playerDirection) == TRUE)
         return TRUE;
@@ -419,8 +419,8 @@ static const u8 *GetInteractedBackgroundEventScript(struct MapPosition *position
     if (bgEvent->bgUnion.script == NULL)
         return EventScript_TestSignpostMsg;
 
-    if (GetFacingSignpostType(metatileBehavior, direction) != NOT_SIGNPOST)
-        SetMsgSignPostAndVarFacing(direction);
+    // if (GetFacingSignpostType(metatileBehavior, direction) != NOT_SIGNPOST)
+    //     SetMsgSignPostAndVarFacing(direction);
 
     switch (bgEvent->kind)
     {
@@ -508,22 +508,22 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
         return EventScript_Questionnaire;
     if (MetatileBehavior_IsTrainerHillTimer(metatileBehavior) == TRUE)
         return EventScript_TrainerHillTimer;
-    if (MetatileBehavior_IsPokeMartSign(metatileBehavior) == TRUE)
-    {
-        if(direction != DIR_NORTH)
-            return NULL;
-        SetMsgSignPostAndVarFacing(direction);
-        return Common_EventScript_ShowPokemartSign;
-    }
-    if (MetatileBehavior_IsPokemonCenterSign(metatileBehavior) == TRUE)
-    {
-        if(direction != DIR_NORTH)
-            return NULL;
-        SetMsgSignPostAndVarFacing(direction);
-        return Common_EventScript_ShowPokemonCenterSign;
-    }
-    if (MetatileBehavior_IsRockClimbable(metatileBehavior) == TRUE && !IsRockClimbActive())
-        return EventScript_UseRockClimb;
+    // if (MetatileBehavior_IsPokeMartSign(metatileBehavior) == TRUE)
+    // {
+    //     if(direction != DIR_NORTH)
+    //         return NULL;
+    //     SetMsgSignPostAndVarFacing(direction);
+    //     return Common_EventScript_ShowPokemartSign;
+    // }
+    // if (MetatileBehavior_IsPokemonCenterSign(metatileBehavior) == TRUE)
+    // {
+    //     if(direction != DIR_NORTH)
+    //         return NULL;
+    //     SetMsgSignPostAndVarFacing(direction);
+    //     return Common_EventScript_ShowPokemonCenterSign;
+    // }
+    // if (MetatileBehavior_IsRockClimbable(metatileBehavior) == TRUE && !IsRockClimbActive())
+    //     return EventScript_UseRockClimb;
 
     elevation = position->elevation;
     if (elevation == MapGridGetElevationAt(position->x, position->y))
@@ -1185,67 +1185,61 @@ int SetCableClubWarp(void)
     return 0;
 }
 
-static bool32 TrySetUpWalkIntoSignpostScript(struct MapPosition *position, u32 metatileBehavior, u32 playerDirection)
-{
-    const u8 *script;
+// static bool32 TrySetUpWalkIntoSignpostScript(struct MapPosition *position, u32 metatileBehavior, u32 playerDirection)
+// {
+//     const u8 *script;
 
-    if ((JOY_HELD(DPAD_LEFT | DPAD_RIGHT)) || (playerDirection != DIR_NORTH))
-        return FALSE;
+//     if ((JOY_HELD(DPAD_LEFT | DPAD_RIGHT)) || (playerDirection != DIR_NORTH))
+//         return FALSE;
 
-    switch (GetFacingSignpostType(metatileBehavior, playerDirection))
-    {
-    case MB_POKEMON_CENTER_SIGN:
-        SetUpWalkIntoSignScript(Common_EventScript_ShowPokemonCenterSign, playerDirection);
-        return TRUE;
-    case MB_POKEMART_SIGN:
-        SetUpWalkIntoSignScript(Common_EventScript_ShowPokemartSign, playerDirection);
-        return TRUE;
-    case MB_SIGNPOST:
-        script = GetSignpostScriptAtMapPosition(position);
-        if (script == NULL)
-            return FALSE;
-        SetUpWalkIntoSignScript(script, playerDirection);
-        return TRUE;
-    default:
-        return FALSE;
-    }
-}
+//     switch (GetFacingSignpostType(metatileBehavior, playerDirection))
+//     {
+//     case MB_POKEMON_CENTER_SIGN:
+//         SetUpWalkIntoSignScript(Common_EventScript_ShowPokemonCenterSign, playerDirection);
+//         return TRUE;
+//     case MB_POKEMART_SIGN:
+//         SetUpWalkIntoSignScript(Common_EventScript_ShowPokemartSign, playerDirection);
+//         return TRUE;
+//     case MB_SIGNPOST:
+//         script = GetSignpostScriptAtMapPosition(position);
+//         if (script == NULL)
+//             return FALSE;
+//         SetUpWalkIntoSignScript(script, playerDirection);
+//         return TRUE;
+//     default:
+//         return FALSE;
+//     }
+// }
 
-static u32 GetFacingSignpostType(u16 metatileBehavior, u32 playerDirection)
-{
-    if (MetatileBehavior_IsPokemonCenterSign(metatileBehavior) == TRUE)
-        return MB_POKEMON_CENTER_SIGN;
-    if (MetatileBehavior_IsPokeMartSign(metatileBehavior) == TRUE)
-        return MB_POKEMART_SIGN;
-    if (MetatileBehavior_IsSignpost(metatileBehavior) == TRUE)
-        return MB_SIGNPOST;
+// static u32 GetFacingSignpostType(u16 metatileBehavior, u32 playerDirection)
+// {
 
-    return NOT_SIGNPOST;
-}
+//     return NOT_SIGNPOST;
+// }
 
-static void SetMsgSignPostAndVarFacing(u32 playerDirection)
-{
-    gWalkAwayFromSignpostTimer = WALK_AWAY_SIGNPOST_FRAMES;
-    gMsgBoxIsCancelable = TRUE;
-    gMsgIsSignPost = TRUE;
-    gSpecialVar_Facing = playerDirection;
-}
+// static void SetMsgSignPostAndVarFacing(u32 playerDirection)
+// {
+//     gWalkAwayFromSignpostTimer = WALK_AWAY_SIGNPOST_FRAMES;
+//     gMsgBoxIsCancelable = TRUE;
+//     gMsgIsSignPost = TRUE;
+//     gSpecialVar_Facing = playerDirection;
+// }
 
-static void SetUpWalkIntoSignScript(const u8 *script, u32 playerDirection)
-{
-    ScriptContext_SetupScript(script);
-    SetMsgSignPostAndVarFacing(playerDirection);
-}
+// static void SetUpWalkIntoSignScript(const u8 *script, u32 playerDirection)
+// {
+//     ScriptContext_SetupScript(script);
+//     SetMsgSignPostAndVarFacing(playerDirection);
+// }
 
-static const u8 *GetSignpostScriptAtMapPosition(struct MapPosition *position)
-{
-    const struct BgEvent *event = GetBackgroundEventAtPosition(&gMapHeader, position->x - 7, position->y - 7, position->elevation);
-    if (event == NULL)
-        return NULL;
-    if (event->bgUnion.script != NULL)
-        return event->bgUnion.script;
-    return EventScript_TestSignpostMsg;
-}
+// static const u8 *GetSignpostScriptAtMapPosition(struct MapPosition *position)
+// {
+//     const struct BgEvent *event = GetBackgroundEventAtPosition(&gMapHeader, position->x - 7, position->y - 7, position->elevation);
+//     if (event == NULL)
+//         return NULL;
+//     if (event->bgUnion.script != NULL)
+//         return event->bgUnion.script;
+//     return EventScript_TestSignpostMsg;
+// }
 
 static void Task_OpenStartMenu(u8 taskId)
 {

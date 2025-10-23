@@ -489,7 +489,7 @@ void TryItemHoldFormChange(struct Pokemon *mon, s8 slotId);
 static void ShowMoveSelectWindow(u8 slot);
 static void Task_HandleWhichMoveInput(u8 taskId);
 static void Task_HideFollowerNPCForTeleport(u8);
-static void FieldCallback_RockClimb(void);
+// static void FieldCallback_RockClimb(void);
 
 // static const data
 #include "data/party_menu.h"
@@ -4195,20 +4195,20 @@ bool32 SetUpFieldMove_Waterfall(void)
     return FALSE;
 }
 
-bool32 SetUpFieldMove_RockClimb(void)
-{
-    s16 x, y;
+// bool32 SetUpFieldMove_RockClimb(void)
+// {
+//     s16 x, y;
 
-    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
-    if (MetatileBehavior_IsRockClimbable(MapGridGetMetatileBehaviorAt(x, y)))
-    {
-        gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
-        gPostMenuFieldCallback = FieldCallback_RockClimb;
-        return TRUE;
-    }
+//     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+//     if (MetatileBehavior_IsRockClimbable(MapGridGetMetatileBehaviorAt(x, y)))
+//     {
+//         gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+//         gPostMenuFieldCallback = FieldCallback_RockClimb;
+//         return TRUE;
+//     }
 
-    return FALSE;
-}
+//     return FALSE;
+// }
 
 static void FieldCallback_Dive(void)
 {
@@ -8114,8 +8114,8 @@ void CursorCb_MoveItem(u8 taskId)
     }
 }
 
-static void FieldCallback_RockClimb(void)
-{
-    gFieldEffectArguments[0] = GetCursorSelectionMonId();
-    FieldEffectStart(FLDEFF_USE_ROCK_CLIMB);
-}
+// static void FieldCallback_RockClimb(void)
+// {
+//     gFieldEffectArguments[0] = GetCursorSelectionMonId();
+//     FieldEffectStart(FLDEFF_USE_ROCK_CLIMB);
+// }

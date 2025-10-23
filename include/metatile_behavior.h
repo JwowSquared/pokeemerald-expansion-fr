@@ -151,10 +151,10 @@ bool8 MetatileBehavior_IsDirectionalUpRightStairWarp(u8 metatileBehavior);
 bool8 MetatileBehavior_IsDirectionalUpLeftStairWarp(u8 metatileBehavior);
 bool8 MetatileBehavior_IsDirectionalDownRightStairWarp(u8 metatileBehavior);
 bool8 MetatileBehavior_IsDirectionalDownLeftStairWarp(u8 metatileBehavior);
-bool8 MetatileBehavior_IsDirectionalStairWarp(u8 metatileBehavior);
+// bool8 MetatileBehavior_IsDirectionalStairWarp(u8 metatileBehavior);
 bool8 MetatileBehavior_IsSignpost(u32);
-bool8 MetatileBehavior_IsPokemonCenterSign(u32);
-bool8 MetatileBehavior_IsPokeMartSign(u32);
+// bool8 MetatileBehavior_IsPokemonCenterSign(u32);
+// bool8 MetatileBehavior_IsPokeMartSign(u32);
 bool8 MetatileBehavior_IsRockStairs(u8);
 bool8 MetatileBehavior_IsSidewaysStairsRightSide(u8);
 bool8 MetatileBehavior_IsSidewaysStairsLeftSide(u8);
@@ -164,6 +164,6 @@ bool8 MetatileBehavior_IsSidewaysStairsRightSideBottom(u8 metatileBehavior);
 bool8 MetatileBehavior_IsSidewaysStairsLeftSideBottom(u8 metatileBehavior);
 bool8 MetatileBehavior_IsSidewaysStairsRightSideAny(u8 metatileBehavior);
 bool8 MetatileBehavior_IsSidewaysStairsLeftSideAny(u8 metatileBehavior);
-bool8 MetatileBehavior_IsRockClimbable(u8 metatileBehavior);
+// bool8 MetatileBehavior_IsRockClimbable(u8 metatileBehavior);
 
 #endif // GUARD_METATILE_BEHAVIOR_H

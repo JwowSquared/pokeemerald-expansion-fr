@@ -276,8 +276,8 @@ static void SetUpWarpExitTask(void)
     behavior = MapGridGetMetatileBehaviorAt(x, y);
     if (MetatileBehavior_IsDoor(behavior) == TRUE)
         func = Task_ExitDoor;
-    else if (MetatileBehavior_IsDirectionalStairWarp(behavior) == TRUE && !gExitStairsMovementDisabled)
-        func = Task_ExitStairs;
+    // else if (MetatileBehavior_IsDirectionalStairWarp(behavior) == TRUE && !gExitStairsMovementDisabled)
+    //     func = Task_ExitStairs;
     else if (MetatileBehavior_IsNonAnimDoor(behavior) == TRUE)
         func = Task_ExitNonAnimDoor;
     else
@@ -1466,31 +1466,31 @@ void FieldCB_RushInjuredPokemonToCenter(void)
 
 static void GetStairsMovementDirection(u32 metatileBehavior, s16 *speedX, s16 *speedY)
 {
-    if (MetatileBehavior_IsDirectionalUpRightStairWarp(metatileBehavior))
-    {
-        *speedX = 16;
-        *speedY = -10;
-    }
-    else if (MetatileBehavior_IsDirectionalUpLeftStairWarp(metatileBehavior))
-    {
-        *speedX = -17;
-        *speedY = -10;
-    }
-    else if (MetatileBehavior_IsDirectionalDownRightStairWarp(metatileBehavior))
-    {
-        *speedX = 17;
-        *speedY = 3;
-    }
-    else if (MetatileBehavior_IsDirectionalDownLeftStairWarp(metatileBehavior))
-    {
-        *speedX = -17;
-        *speedY = 3;
-    }
-    else
-    {
+    // if (MetatileBehavior_IsDirectionalUpRightStairWarp(metatileBehavior))
+    // {
+    //     *speedX = 16;
+    //     *speedY = -10;
+    // }
+    // else if (MetatileBehavior_IsDirectionalUpLeftStairWarp(metatileBehavior))
+    // {
+    //     *speedX = -17;
+    //     *speedY = -10;
+    // }
+    // else if (MetatileBehavior_IsDirectionalDownRightStairWarp(metatileBehavior))
+    // {
+    //     *speedX = 17;
+    //     *speedY = 3;
+    // }
+    // else if (MetatileBehavior_IsDirectionalDownLeftStairWarp(metatileBehavior))
+    // {
+    //     *speedX = -17;
+    //     *speedY = 3;
+    // }
+    // else
+    // {
         *speedX = 0;
         *speedY = 0;
-    }
+    // }
 }
 
 static bool8 WaitStairExitMovementFinished(s16 *speedX, s16 *speedY, s16 *offsetX, s16 *offsetY, s16 *timer)
@@ -1522,9 +1522,9 @@ static void ExitStairsMovement(s16 *speedX, s16 *speedY, s16 *offsetX, s16 *offs
 
     PlayerGetDestCoords(&x, &y);
     metatileBehavior = MapGridGetMetatileBehaviorAt(x, y);
-    if (MetatileBehavior_IsDirectionalDownRightStairWarp(metatileBehavior) || MetatileBehavior_IsDirectionalUpRightStairWarp(metatileBehavior))
-        direction = DIR_WEST;
-    else
+    // if (MetatileBehavior_IsDirectionalDownRightStairWarp(metatileBehavior) || MetatileBehavior_IsDirectionalUpRightStairWarp(metatileBehavior))
+    //     direction = DIR_WEST;
+    // else
         direction = DIR_EAST;
 
     ObjectEventForceSetHeldMovement(&gObjectEvents[gPlayerAvatar.objectEventId], GetWalkInPlaceSlowMovementAction(direction));
@@ -1684,19 +1684,19 @@ void DoStairWarp(u16 metatileBehavior, u16 delay)
 
 bool32 IsDirectionalStairWarpMetatileBehavior(u16 metatileBehavior, u8 playerDirection)
 {
-    if (playerDirection == DIR_WEST)
-    {
-        if (MetatileBehavior_IsDirectionalUpLeftStairWarp(metatileBehavior))
-            return TRUE;
-        if (MetatileBehavior_IsDirectionalDownLeftStairWarp(metatileBehavior))
-            return TRUE;
-    }
-    else if (playerDirection == DIR_EAST)
-    {
-        if (MetatileBehavior_IsDirectionalUpRightStairWarp(metatileBehavior))
-            return TRUE;
-        if (MetatileBehavior_IsDirectionalDownRightStairWarp(metatileBehavior))
-            return TRUE;
-    }
+    // if (playerDirection == DIR_WEST)
+    // {
+    //     if (MetatileBehavior_IsDirectionalUpLeftStairWarp(metatileBehavior))
+    //         return TRUE;
+    //     if (MetatileBehavior_IsDirectionalDownLeftStairWarp(metatileBehavior))
+    //         return TRUE;
+    // }
+    // else if (playerDirection == DIR_EAST)
+    // {
+    //     if (MetatileBehavior_IsDirectionalUpRightStairWarp(metatileBehavior))
+    //         return TRUE;
+    //     if (MetatileBehavior_IsDirectionalDownRightStairWarp(metatileBehavior))
+    //         return TRUE;
+    // }
     return FALSE;
 }
