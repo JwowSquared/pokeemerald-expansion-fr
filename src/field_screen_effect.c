@@ -53,7 +53,7 @@ static void Task_EnableScriptAfterMusicFade(u8 taskId);
 
 static void ExitStairsMovement(s16*, s16*, s16*, s16*, s16*);
 static void GetStairsMovementDirection(u32, s16*, s16*);
-static void Task_ExitStairs(u8);
+// static void Task_ExitStairs(u8);
 static bool8 WaitStairExitMovementFinished(s16*, s16*, s16*, s16*, s16*);
 static void UpdateStairsMovement(s16, s16, s16*, s16*, s16*);
 static void Task_StairWarp(u8);
@@ -1546,33 +1546,33 @@ static void ExitStairsMovement(s16 *speedX, s16 *speedY, s16 *offsetX, s16 *offs
 #define tOffsetY data[4]
 #define tTimer data[5]
 
-static void Task_ExitStairs(u8 taskId)
-{
-    s16 * data = gTasks[taskId].data;
-    switch (tState)
-    {
-    default:
-        if (WaitForWeatherFadeIn() == TRUE)
-        {
-            CameraObjectReset();
-            UnlockPlayerFieldControls();
-            DestroyTask(taskId);
-        }
-        break;
-    case 0:
-        Overworld_PlaySpecialMapMusic();
-        WarpFadeInScreen();
-        LockPlayerFieldControls();
-        ExitStairsMovement(&tSpeedX, &tSpeedY, &tOffsetX, &tOffsetY, &tTimer);
-        tState++;
-        break;
-    case 1:
-        if (!WaitStairExitMovementFinished(&tSpeedX, &tSpeedY, &tOffsetX, &tOffsetY, &tTimer))
-            tState++;
-        break;
-    }
-    gObjectEvents[gPlayerAvatar.objectEventId].noShadow = FALSE;
-}
+// static void Task_ExitStairs(u8 taskId)
+// {
+//     s16 * data = gTasks[taskId].data;
+//     switch (tState)
+//     {
+//     default:
+//         if (WaitForWeatherFadeIn() == TRUE)
+//         {
+//             CameraObjectReset();
+//             UnlockPlayerFieldControls();
+//             DestroyTask(taskId);
+//         }
+//         break;
+//     case 0:
+//         Overworld_PlaySpecialMapMusic();
+//         WarpFadeInScreen();
+//         LockPlayerFieldControls();
+//         ExitStairsMovement(&tSpeedX, &tSpeedY, &tOffsetX, &tOffsetY, &tTimer);
+//         tState++;
+//         break;
+//     case 1:
+//         if (!WaitStairExitMovementFinished(&tSpeedX, &tSpeedY, &tOffsetX, &tOffsetY, &tTimer))
+//             tState++;
+//         break;
+//     }
+//     gObjectEvents[gPlayerAvatar.objectEventId].noShadow = FALSE;
+// }
 
 static void ForceStairsMovement(u32 metatileBehavior, s16 *speedX, s16 *speedY)
 {

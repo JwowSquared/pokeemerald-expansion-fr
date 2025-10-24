@@ -7,6 +7,9 @@
     - Music
     - Intro background is all fugged up
     - Need to do intro in general
+    - Door animatiom
+    - Town Map
+    -
 
 ## 1.10.x
 
