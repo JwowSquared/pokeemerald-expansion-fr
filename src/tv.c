@@ -5524,7 +5524,7 @@ static void DoTVShowTodaysRivalTrainer(void)
         default:
             sTVShowState = 7;
             break;
-        case MAPSEC_SECRET_BASE:
+        case MAPSEC_MOSSDEEP_CITY:
             sTVShowState = 8;
             break;
         case MAPSEC_DYNAMIC:

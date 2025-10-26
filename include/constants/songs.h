@@ -336,6 +336,7 @@
 #define SONGS_START                       (SOUND_EFFECTS_END + 1)
 // Ruby & Sapphire Music 
 #define RS_MUSIC_START                    SONGS_START
+#define START_MUS                   350
 
 #define MUS_LITTLEROOT_TEST               322 // MUS_TETSUJI
 #define MUS_GSC_ROUTE38                   323 // MUS_FIELD13
@@ -954,5 +955,11 @@
 #define MUS_ROUTE118                      0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 
 #define MUS_NONE                          0xFFFF
+
+#define PHONEME_ID_NONE             0xFF
+#define FIRST_PHONEME_SONG          PH_TRAP_BLEND
+#define LAST_PHONEME_SONG           PH_NURSE_SOLO
+#define NUM_PHONEME_SONGS           (LAST_PHONEME_SONG - FIRST_PHONEME_SONG + 1)
+#define PHONEME_ID(song)            ((song) - FIRST_PHONEME_SONG)
 
 #endif  // GUARD_CONSTANTS_SONGS_H
