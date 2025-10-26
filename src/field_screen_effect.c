@@ -51,10 +51,10 @@ static bool32 WaitForWeatherFadeIn(void);
 static void Task_SpinEnterWarp(u8 taskId);
 static void Task_EnableScriptAfterMusicFade(u8 taskId);
 
-static void ExitStairsMovement(s16*, s16*, s16*, s16*, s16*);
+// static void ExitStairsMovement(s16*, s16*, s16*, s16*, s16*);
 static void GetStairsMovementDirection(u32, s16*, s16*);
 // static void Task_ExitStairs(u8);
-static bool8 WaitStairExitMovementFinished(s16*, s16*, s16*, s16*, s16*);
+// static bool8 WaitStairExitMovementFinished(s16*, s16*, s16*, s16*, s16*);
 static void UpdateStairsMovement(s16, s16, s16*, s16*, s16*);
 static void Task_StairWarp(u8);
 static void ForceStairsMovement(u32, s16*, s16*);
@@ -1493,51 +1493,51 @@ static void GetStairsMovementDirection(u32 metatileBehavior, s16 *speedX, s16 *s
     // }
 }
 
-static bool8 WaitStairExitMovementFinished(s16 *speedX, s16 *speedY, s16 *offsetX, s16 *offsetY, s16 *timer)
-{
-    struct Sprite *sprite = &gSprites[gPlayerAvatar.spriteId];
-    if (*timer != 0)
-    {
-        *offsetX += *speedX;
-        *offsetY += *speedY;
-        sprite->x2 = *offsetX >> 5;
-        sprite->y2 = *offsetY >> 5;
-        (*timer)--;
-        return TRUE;
-    }
-    else
-    {
-        sprite->x2 = 0;
-        sprite->y2 = 0;
-        return FALSE;
-    }
-}
+// static bool8 WaitStairExitMovementFinished(s16 *speedX, s16 *speedY, s16 *offsetX, s16 *offsetY, s16 *timer)
+// {
+//     struct Sprite *sprite = &gSprites[gPlayerAvatar.spriteId];
+//     if (*timer != 0)
+//     {
+//         *offsetX += *speedX;
+//         *offsetY += *speedY;
+//         sprite->x2 = *offsetX >> 5;
+//         sprite->y2 = *offsetY >> 5;
+//         (*timer)--;
+//         return TRUE;
+//     }
+//     else
+//     {
+//         sprite->x2 = 0;
+//         sprite->y2 = 0;
+//         return FALSE;
+//     }
+// }
 
-static void ExitStairsMovement(s16 *speedX, s16 *speedY, s16 *offsetX, s16 *offsetY, s16 *timer)
-{
-    s16 x, y;
-    u32 metatileBehavior;
-    s32 direction;
-    struct Sprite *sprite;
+// static void ExitStairsMovement(s16 *speedX, s16 *speedY, s16 *offsetX, s16 *offsetY, s16 *timer)
+// {
+//     s16 x, y;
+//     u32 metatileBehavior;
+//     s32 direction;
+//     struct Sprite *sprite;
 
-    PlayerGetDestCoords(&x, &y);
-    metatileBehavior = MapGridGetMetatileBehaviorAt(x, y);
-    // if (MetatileBehavior_IsDirectionalDownRightStairWarp(metatileBehavior) || MetatileBehavior_IsDirectionalUpRightStairWarp(metatileBehavior))
-    //     direction = DIR_WEST;
-    // else
-        direction = DIR_EAST;
+//     PlayerGetDestCoords(&x, &y);
+//     metatileBehavior = MapGridGetMetatileBehaviorAt(x, y);
+//     // if (MetatileBehavior_IsDirectionalDownRightStairWarp(metatileBehavior) || MetatileBehavior_IsDirectionalUpRightStairWarp(metatileBehavior))
+//     //     direction = DIR_WEST;
+//     // else
+//         direction = DIR_EAST;
 
-    ObjectEventForceSetHeldMovement(&gObjectEvents[gPlayerAvatar.objectEventId], GetWalkInPlaceSlowMovementAction(direction));
-    GetStairsMovementDirection(metatileBehavior, speedX, speedY);
-    *offsetX = *speedX * 16;
-    *offsetY = *speedY * 16;
-    *timer = 16;
-    sprite = &gSprites[gPlayerAvatar.spriteId];
-    sprite->x2 = *offsetX >> 5;
-    sprite->y2 = *offsetY >> 5;
-    *speedX *= -1;
-    *speedY *= -1;
-}
+//     ObjectEventForceSetHeldMovement(&gObjectEvents[gPlayerAvatar.objectEventId], GetWalkInPlaceSlowMovementAction(direction));
+//     GetStairsMovementDirection(metatileBehavior, speedX, speedY);
+//     *offsetX = *speedX * 16;
+//     *offsetY = *speedY * 16;
+//     *timer = 16;
+//     sprite = &gSprites[gPlayerAvatar.spriteId];
+//     sprite->x2 = *offsetX >> 5;
+//     sprite->y2 = *offsetY >> 5;
+//     *speedX *= -1;
+//     *speedY *= -1;
+// }
 
 #define tState data[0]
 #define tSpeedX data[1]

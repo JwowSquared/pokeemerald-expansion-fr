@@ -21,31 +21,34 @@
 #define OBJ_EVENT_GFX_LITTLE_GIRL                 12
 #define OBJ_EVENT_GFX_BOY_3                       13
 #define OBJ_EVENT_GFX_GIRL_3                      14
+#define OBJ_EVENT_GFX_PICNICKER                      14
 #define OBJ_EVENT_GFX_RICH_BOY                    15
 #define OBJ_EVENT_GFX_POLICEMAN                    15
 
-#define OBJ_EVENT_GFX_WOMAN_1                     16
+#define OBJ_EVENT_GFX_WOMAN_1                     84
+#define OBJ_EVENT_GFX_WOMAN_3                     16
 #define OBJ_EVENT_GFX_FAT_MAN                     17
 #define OBJ_EVENT_GFX_POKEFAN_F                   18
 #define OBJ_EVENT_GFX_MAN_1                       19
 #define OBJ_EVENT_GFX_WOMAN_2                     20
 #define OBJ_EVENT_GFX_EXPERT_M                    21
 #define OBJ_EVENT_GFX_EXPERT_F                    22
+#define OBJ_EVENT_GFX_OLD_WOMAN                   22
+
 #define OBJ_EVENT_GFX_MAN_2                       23
-#define OBJ_EVENT_GFX_WOMAN_3                     24
 #define OBJ_EVENT_GFX_POKEFAN_M                   25
 #define OBJ_EVENT_GFX_WOMAN_4                     26
+#define OBJ_EVENT_GFX_LASS                        26
 #define OBJ_EVENT_GFX_COOK                        27
 #define OBJ_EVENT_GFX_LINK_RECEPTIONIST           28
 #define OBJ_EVENT_GFX_OLD_MAN                     29
-#define OBJ_EVENT_GFX_OLD_WOMAN                   30
 #define OBJ_EVENT_GFX_CAMPER                      31
-#define OBJ_EVENT_GFX_PICNICKER                   32
+// #define OBJ_EVENT_GFX_PICNICKER                   32
 #define OBJ_EVENT_GFX_MAN_3                       33
 #define OBJ_EVENT_GFX_WOMAN_5                     34
 #define OBJ_EVENT_GFX_YOUNGSTER                   35
 #define OBJ_EVENT_GFX_BUG_CATCHER                 36
-#define OBJ_EVENT_GFX_PSYCHIC_M                   37
+#define OBJ_EVENT_GFX_PSYCHIC_M                   47
 #define OBJ_EVENT_GFX_SCHOOL_KID_M                38
 #define OBJ_EVENT_GFX_MANIAC                      39
 #define OBJ_EVENT_GFX_HEX_MANIAC                  40
@@ -55,7 +58,6 @@
 #define OBJ_EVENT_GFX_BLACK_BELT                  44
 #define OBJ_EVENT_GFX_BEAUTY                      45
 #define OBJ_EVENT_GFX_SCIENTIST_1                 46
-#define OBJ_EVENT_GFX_LASS                        47
 #define OBJ_EVENT_GFX_GENTLEMAN                   48
 #define OBJ_EVENT_GFX_SAILOR                      49
 #define OBJ_EVENT_GFX_FISHERMAN                   50
@@ -64,7 +66,7 @@
 #define OBJ_EVENT_GFX_TUBER_F                     53
 #define OBJ_EVENT_GFX_TUBER_M                     54
 #define OBJ_EVENT_GFX_HIKER                       55
-#define OBJ_EVENT_GFX_CYCLING_TRIATHLETE_M        56
+#define OBJ_EVENT_GFX_CYCLING_TRIATHLETE_M        79
 #define OBJ_EVENT_GFX_CYCLING_TRIATHLETE_F        57
 #define OBJ_EVENT_GFX_NURSE                       58
 #define OBJ_EVENT_GFX_ITEM_BALL                   59
@@ -87,7 +89,7 @@
 #define OBJ_EVENT_GFX_UNUSED_NATU_DOLL            76
 #define OBJ_EVENT_GFX_UNUSED_MAGNEMITE_DOLL       77
 #define OBJ_EVENT_GFX_UNUSED_SQUIRTLE_DOLL        78
-#define OBJ_EVENT_GFX_UNUSED_WOOPER_DOLL          79
+// #define OBJ_EVENT_GFX_UNUSED_WOOPER_DOLL          79
 #define OBJ_EVENT_GFX_UNUSED_PIKACHU_DOLL         80
 #define OBJ_EVENT_GFX_UNUSED_PORYGON2_DOLL        81
 #define OBJ_EVENT_GFX_CUTTABLE_TREE               82
@@ -386,6 +388,39 @@
 #define OBJ_EVENT_PAL_TAG_RS_BRENDAN              0x1122
 #define OBJ_EVENT_PAL_TAG_RS_MAY                  0x1123
 #define OBJ_EVENT_PAL_TAG_DYNAMIC                 0x1124
+#define OBJ_EVENT_PAL_TAG_ROCKET_1                0x1129
+#define OBJ_EVENT_PAL_TAG_ROCKET_2                0x112A
+#define OBJ_EVENT_PAL_TAG_ROCKET_3                0x112B
+#define OBJ_EVENT_PAL_TAG_ROCKET_4                0x112C
+#define OBJ_EVENT_PAL_TAG_FALKNER                 0x112D
+#define OBJ_EVENT_PAL_TAG_BUGSY                 0x112E
+#define OBJ_EVENT_PAL_TAG_WHITNEY                 0x112F
+#define OBJ_EVENT_PAL_TAG_MORTY                 0x1130
+#define OBJ_EVENT_PAL_TAG_JASMINE                 0x1131
+#define OBJ_EVENT_PAL_TAG_CHUCK                 0x1132
+#define OBJ_EVENT_PAL_TAG_PRYCE                 0x1133
+#define OBJ_EVENT_PAL_TAG_CLAIR                 0x1134
+
+#define OBJ_EVENT_PAL_TAG_JANINE                 0x1138
+#define OBJ_EVENT_PAL_TAG_WILL                   0x1139
+#define OBJ_EVENT_PAL_TAG_KAREN                  0x113A
+#define OBJ_EVENT_PAL_TAG_LANCE                  0x113B
+#define OBJ_EVENT_PAL_TAG_SILVER                  0x113C
+#define OBJ_EVENT_PAL_TAG_RED                  0x113D
+#define OBJ_EVENT_PAL_TAG_KIMONO                  0x113E
+#define OBJ_EVENT_PAL_TAG_EUSINE                  0x113F
+#define OBJ_EVENT_PAL_TAG_ELM                  0x1140
+#define OBJ_EVENT_PAL_TAG_FIREBREATHER                  0x1141
+#define OBJ_EVENT_PAL_TAG_SAGE                  0x1142
+#define OBJ_EVENT_PAL_TAG_STEVEN                0x1143
+#define OBJ_EVENT_PAL_TAG_SCIENTIST_F           0x1144
+#define OBJ_EVENT_PAL_TAG_SHINY_GYARADOS        0x1145
+#define OBJ_EVENT_PAL_TAG_TOWER_BEAM            0x1146
+#define OBJ_EVENT_PAL_TAG_SNORLAX               0x1147
+#define OBJ_EVENT_PAL_TAG_SLOWPOKE              0x1148
+#define OBJ_EVENT_PAL_TAG_WHIRLPOOL             0x1149
+#define OBJ_EVENT_PAL_TAG_LAPRAS                0x114a
+
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla
@@ -421,7 +456,100 @@
 #define OBJ_EVENT_PAL_TAG_BALL_BEAST              0x1169
 // Gen VIII
 #define OBJ_EVENT_PAL_TAG_BALL_STRANGE            0x116A
-#endif //OW_FOLLOWERS_POKEBALLS
+#endif
+
+// === Unique defines appended from event_objects_hns.h (no duplicates) ===
+#define OBJ_EVENT_GFX_MR_FUJI                        7
+#define OBJ_EVENT_GFX_BOY                        9
+#define OBJ_EVENT_GFX_CAPTAIN                      10
+#define OBJ_EVENT_GFX_WORKER_M                       13
+#define OBJ_EVENT_GFX_BILL                   18
+#define OBJ_EVENT_GFX_BALDING_MAN                       19
+#define OBJ_EVENT_GFX_OLD_MAN_1                    21
+#define OBJ_EVENT_GFX_GYM_GUY                       23
+#define OBJ_EVENT_GFX_COOLTRAINER_F                     24
+#define OBJ_EVENT_GFX_ATTENDANT_M                   25
+#define OBJ_EVENT_GFX_CHEF                        27
+#define OBJ_EVENT_GFX_OLD_MAN_2                     29
+#define OBJ_EVENT_GFX_ATTENDANT                   30
+#define OBJ_EVENT_GFX_SWIMMER_LAND_F                   32
+#define OBJ_EVENT_GFX_MAN                       33
+#define OBJ_EVENT_GFX_WORKER_F                     34
+#define OBJ_EVENT_GFX_TRAINER_TOWER_DUDE                   37
+#define OBJ_EVENT_GFX_SWIMMER_LAND_M                38
+#define OBJ_EVENT_GFX_SUPER_NERD                      39
+#define OBJ_EVENT_GFX_CHANNELER                  40
+#define OBJ_EVENT_GFX_SWIMMER_M_WATER                   42
+#define OBJ_EVENT_GFX_SWIMMER_F_WATER                   43
+#define OBJ_EVENT_GFX_SCIENTIST_M                 46
+#define OBJ_EVENT_GFX_FISHER                   50
+#define OBJ_EVENT_GFX_BATTLE_GIRL        52
+#define OBJ_EVENT_GFX_ENGINEER                     53
+#define OBJ_EVENT_GFX_BURGLAR                     54
+#define OBJ_EVENT_GFX_BIKER        56
+#define OBJ_EVENT_GFX_COOLTRAINER_M                       65
+#define OBJ_EVENT_GFX_ROCKER                       66
+#define OBJ_EVENT_GFX_FIREBREATHER                  67
+#define OBJ_EVENT_GFX_SAGE                  68
+#define OBJ_EVENT_GFX_BLAINE                        69
+#define OBJ_EVENT_GFX_BROCK                      70
+#define OBJ_EVENT_GFX_MISTY                      71
+#define OBJ_EVENT_GFX_ERIKA                       72
+#define OBJ_EVENT_GFX_SURGE                     73
+#define OBJ_EVENT_GFX_JANINE                      74
+#define OBJ_EVENT_GFX_SABRINA                        75
+#define OBJ_EVENT_GFX_SHINY_GYARADOS            76
+#define OBJ_EVENT_GFX_CLERK               83
+#define OBJ_EVENT_GFX_KURT                       85
+#define OBJ_EVENT_GFX_UNUSED_WOMAN_4                      99
+#define OBJ_EVENT_GFX_JUGGLER                  110
+#define OBJ_EVENT_GFX_TRAIN_FRONT                  114
+#define OBJ_EVENT_GFX_KIMONO_GIRL             116
+#define OBJ_EVENT_GFX_ROCKET_M              117
+#define OBJ_EVENT_GFX_ROCKET_F              118
+#define OBJ_EVENT_GFX_PETREL             119
+#define OBJ_EVENT_GFX_ARIANA             120
+#define OBJ_EVENT_GFX_WILL                     121
+#define OBJ_EVENT_GFX_KOGA                     122
+#define OBJ_EVENT_GFX_BRUNO                     123
+#define OBJ_EVENT_GFX_KAREN                      124
+#define OBJ_EVENT_GFX_FALKNER                    125
+#define OBJ_EVENT_GFX_BUGSY                     126
+#define OBJ_EVENT_GFX_WHITNEY                    127
+#define OBJ_EVENT_GFX_MORTY                   128
+#define OBJ_EVENT_GFX_JASMINE                     129
+#define OBJ_EVENT_GFX_CHUCK                     130
+#define OBJ_EVENT_GFX_BLUE                       131
+#define OBJ_EVENT_GFX_PRYCE                       132
+#define OBJ_EVENT_GFX_LANCE                    133
+#define OBJ_EVENT_GFX_LEGENDARY_SHADOW           141
+#define OBJ_EVENT_GFX_BIG_SNORLAX           177
+#define OBJ_EVENT_GFX_LAPRAS            179
+#define OBJ_EVENT_GFX_GBA_KID                189
+#define OBJ_EVENT_GFX_EUSINE              190
+#define OBJ_EVENT_GFX_PROTON                     195
+#define OBJ_EVENT_GFX_ARCHER                      196
+#define OBJ_EVENT_GFX_TRAIN_MID                   200
+#define OBJ_EVENT_GFX_TRAIN_BACK                  202
+#define OBJ_EVENT_GFX_WHIRLPOOL                     203
+#define OBJ_EVENT_GFX_SLOWPOKE_NO_TAIL                    211
+#define OBJ_EVENT_GFX_TUBER_M_WATER           213
+#define OBJ_EVENT_GFX_CLAIR                       218
+#define OBJ_EVENT_GFX_PROF_OAK                      219
+#define OBJ_EVENT_GFX_NURSE_CHANSEY                     225
+#define OBJ_EVENT_GFX_RED_NORMAL           227
+#define OBJ_EVENT_GFX_GIOVANNI                    234
+
+#define OBJ_EVENT_GFX_MON_BASE  0x200 // 512
+#define OBJ_EVENT_GFX_SPECIES_BITS 11
+#define OBJ_EVENT_GFX_SPECIES_MASK ((1 << OBJ_EVENT_GFX_SPECIES_BITS) - 1)
+#define OW_FORM(x) ((x)->graphicsId >> OBJ_EVENT_GFX_SPECIES_BITS)
+#define OW_MON_BOBBING  TRUE
+#define LARGE_OW_SUPPORT TRUE
+#define OW_MON_POKEBALLS TRUE
+#define SHADOW_SIZE_XL  3 // unused; repurposed to mean no shadow
+
+
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
 #define OBJ_EVENT_PAL_TAG_LIGHT                   0x8001
