@@ -9,7 +9,7 @@
     - Need to do intro in general
     - Door animatiom
     - Town Map
-    -
+    - battle transitions
 
 ## 1.10.x
 

@@ -296,7 +296,7 @@ BattleTower_Outside_EventScript_FirePunch::
 BattleTower_Outside_EventScript_ElementalMoveTutor::
 	lock
 	faceplayer
-	setvar VAR_TEMP_C, SCROLL_MULTI_BF_MOVE_TUTOR_3
+	@ setvar VAR_TEMP_C, SCROLL_MULTI_BF_MOVE_TUTOR_3
 	goto_if_set FLAG_MET_FRONTIER_ELEMENTAL_MOVE_TUTOR, BattleTower_Outside_EventScript_AlreadyMetElementalTutor
 	msgbox BattleTower_Outside_Text_ElementalTutorIntro, MSGBOX_DEFAULT
 	setflag FLAG_MET_FRONTIER_ELEMENTAL_MOVE_TUTOR
@@ -313,7 +313,7 @@ BattleTower_Outside_EventScript_ChooseElementalTutorMove::
 	waitmessage
 	special ShowBattlePointsWindow
 	setvar VAR_TEMP_FRONTIER_TUTOR_ID, 2
-	setvar VAR_0x8004, SCROLL_MULTI_BF_MOVE_TUTOR_3
+	@ setvar VAR_0x8004, SCROLL_MULTI_BF_MOVE_TUTOR_3
 	setvar VAR_0x8006, 0
 	special ShowScrollableMultichoice
 	waitstate
@@ -330,7 +330,7 @@ BattleTower_Outside_EventScript_ChooseNewElementalTutorMove::
 	message BattleTower_Outside_Text_TeachWhichMoveElemental
 	waitmessage
 	setvar VAR_TEMP_FRONTIER_TUTOR_ID, 2
-	setvar VAR_0x8004, SCROLL_MULTI_BF_MOVE_TUTOR_3
+	@ setvar VAR_0x8004, SCROLL_MULTI_BF_MOVE_TUTOR_3
 	setvar VAR_0x8006, 1
 	special ShowScrollableMultichoice
 	waitstate

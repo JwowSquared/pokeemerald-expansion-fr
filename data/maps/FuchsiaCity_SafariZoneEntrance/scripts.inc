@@ -37,7 +37,7 @@ FuchsiaCity_SafariZoneEntrance_EventScript_ExitSafari::
  
 FuchsiaCity_SafariZoneEntrance_EventScript_ReenterSafari::
 	closemessage
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp
 	waitmovement 0
 	warp MAP_FUCHSIA_CITY_SAFARI_ZONE_BEACH, 0
 	waitstate
@@ -49,7 +49,7 @@ FuchsiaCity_SafariZoneEntrance_EventScript_MeetSteven::
 	applymovement LOCALID_SAFARIZONEFUCHSIA_STEVEN, Common_Movement_ExclamationMark
 	delay 60
 	applymovement LOCALID_SAFARIZONEFUCHSIA_STEVEN, FuchsiaCity_SafariZoneEntrance_Movement_WalkToPlayer
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp
 	waitmovement LOCALID_SAFARIZONEFUCHSIA_STEVEN
 
 	msgbox FuchsiaCity_SafariZoneEntrance_Text_StevenWelcome, MSGBOX_DEFAULT

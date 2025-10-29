@@ -43,21 +43,21 @@ VictoryRoadKanto_1F_Trigger::
 VictoryRoadKanto_1F_EventScript_SilverEnterLeft::
 	applymovement2 LOCALID_VICTORYROAD_SILVER, VictoryRoadKanto_1F_Movement_SilverEnterLeft
 	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown1
-	applymovement2 OBJ_EVENT_ID_FOLLOWER, Common_Movement_WalkUp1
+	applymovement2 OBJ_EVENT_ID_FOLLOWER, Common_Movement_WalkUp
 	waitmovement LOCALID_VICTORYROAD_SILVER
 	return
 
 VictoryRoadKanto_1F_EventScript_SilverEnterMid::
 	applymovement2 LOCALID_VICTORYROAD_SILVER, VictoryRoadKanto_1F_Movement_SilverEnterMid
 	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown1
-	applymovement2 OBJ_EVENT_ID_FOLLOWER, Common_Movement_WalkUp1
+	applymovement2 OBJ_EVENT_ID_FOLLOWER, Common_Movement_WalkUp
 	waitmovement LOCALID_VICTORYROAD_SILVER
 	return
 
 VictoryRoadKanto_1F_EventScript_SilverEnterRight::
 	applymovement2 LOCALID_VICTORYROAD_SILVER, VictoryRoadKanto_1F_Movement_SilverEnterRight
 	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown1
-	applymovement2 OBJ_EVENT_ID_FOLLOWER, Common_Movement_WalkUp1
+	applymovement2 OBJ_EVENT_ID_FOLLOWER, Common_Movement_WalkUp
 	waitmovement LOCALID_VICTORYROAD_SILVER
 	return
 

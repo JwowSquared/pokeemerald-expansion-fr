@@ -5,7 +5,7 @@ OlivineCity_House1_EventScript_Tim::
 	lock
 	faceplayer
 	goto_if_set FLAG_OLIVINE_NPC_TRADE_COMPLETED, OlivineCity_House1_EventScript_TradeCompleted
-	setvar VAR_0x8008, INGAME_TRADE_VOLTORB
+	@ setvar VAR_0x8008, INGAME_TRADE_HORSEA
 	copyvar VAR_0x8004, VAR_0x8008
 	specialvar VAR_RESULT, GetInGameTradeSpeciesInfo
 	copyvar VAR_0x8009, VAR_RESULT

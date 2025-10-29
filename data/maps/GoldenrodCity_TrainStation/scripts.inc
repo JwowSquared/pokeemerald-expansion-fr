@@ -35,7 +35,7 @@ GoldenrodCity_TrainStation_EventScript_BoardTrain::
 	applymovement OBJ_EVENT_ID_PLAYER, GoldenrodCity_TrainStation_Movement_WalktoTrain
 	waitmovement 0
 	special SpawnCameraObject
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp
 	waitmovement 0
 	playse SE_EXIT
 	waitse

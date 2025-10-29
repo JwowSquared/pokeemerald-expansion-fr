@@ -314,8 +314,8 @@ RocketHideout_B2F_EventScript_DoLanceMultiBattle::
 	frontier_set FRONTIER_DATA_SELECTED_MON_ORDER
 	setvar VAR_0x8004, SPECIAL_BATTLE_LANCE
 	setvar VAR_0x8005, 0
-	applymovement LOCALID_ROCKETHIDEOUT2_ARIANA, Common_Movement_WalkUp1
-	applymovement LOCALID_ROCKETHIDEOUT2_GRUNT, Common_Movement_WalkUp1
+	applymovement LOCALID_ROCKETHIDEOUT2_ARIANA, Common_Movement_WalkUp
+	applymovement LOCALID_ROCKETHIDEOUT2_GRUNT, Common_Movement_WalkUp
 	waitmovement 0
 	turnobject LOCALID_ROCKETHIDEOUT2_GRUNT, DIR_WEST
 	special DoSpecialTrainerBattle
@@ -331,11 +331,11 @@ RocketHideout_B2F_EventScript_DoLanceMultiBattle::
 	waitstate
 
 RocketHideout_B2F_EventScript_ArianaTrainer::
-	trainerbattle TRAINER_BATTLE_SET_TRAINER_A, TRAINER_ARIANA_1, 0, RocketHideout_B2F_Text_ArianaLoss, RocketHideout_B2F_Text_ArianaLoss
+	@ trainerbattle TRAINER_BATTLE_SET_TRAINER_A, TRAINER_ARIANA_1, 0, RocketHideout_B2F_Text_ArianaLoss, RocketHideout_B2F_Text_ArianaLoss
 	end
 
 RocketHideout_B2F_EventScript_GruntTrainer::
-	trainerbattle TRAINER_BATTLE_SET_TRAINER_B, TRAINER_GRUNT_23, 0, RocketHideout_B2F_Text_GruntLoss, RocketHideout_B2F_Text_GruntLoss
+	@ trainerbattle TRAINER_BATTLE_SET_TRAINER_B, TRAINER_GRUNT_23, 0, RocketHideout_B2F_Text_GruntLoss, RocketHideout_B2F_Text_GruntLoss
 	end
 
 RocketHideout_B2F_EventScript_DefeatedAriana::
@@ -343,8 +343,8 @@ RocketHideout_B2F_EventScript_DefeatedAriana::
 	msgbox RocketHideout_Text_ArianaRetreat, MSGBOX_DEFAULT
 	closemessage
 	fadescreenswapbuffers FADE_TO_BLACK
-	applymovement LOCALID_ROCKETHIDEOUT2_LANCE, Common_Movement_WalkUp1
-	applymovement LOCALID_ROCKETHIDEOUT2_DRAGONITE, Common_Movement_WalkUp1
+	applymovement LOCALID_ROCKETHIDEOUT2_LANCE, Common_Movement_WalkUp
+	applymovement LOCALID_ROCKETHIDEOUT2_DRAGONITE, Common_Movement_WalkUp
 	waitmovement 0
 	applymovement LOCALID_ROCKETHIDEOUT2_LANCE, Common_Movement_WalkRight1
 	applymovement LOCALID_ROCKETHIDEOUT2_DRAGONITE, Common_Movement_WalkRight1
@@ -547,7 +547,7 @@ RocketHideout_B2F_Movement_PlayerMeetLanceTop:
 	return
 
 RocketHideout_B2F_Movement_PlayerMeetLanceBot:
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp
 	waitmovement 0
 	return
 
@@ -709,7 +709,7 @@ RocketHideout_B2F_EventScript_LanceTriggerRight::
 
 RocketHideout_B2F_EventScript_Lance::
 	lock
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp
 	waitmovement 0
 	msgbox RocketHideout_B2F_Text_LanceHeals1, MSGBOX_DEFAULT
 	closemessage

@@ -29,12 +29,12 @@ NewBarkTown_OnTransition::
 NewBarkTown_Set_TalkToElm::
 	clearflag FLAG_HIDE_SILVER_NEWBARKTOWN
 	setobjectxyperm LOCALID_LASS, 0, 11
-	@ callnative SetTimeBasedEncounters
+	callnative SetTimeBasedEncounters
 	end
 
 NewBarkTown_Set_TalkToMom::
 	setobjectxyperm LOCALID_LASS, 0, 11
-	@ callnative SetTimeBasedEncounters
+	callnative SetTimeBasedEncounters
 	end
 
 NewBarkTown_EventScript_LabSign::

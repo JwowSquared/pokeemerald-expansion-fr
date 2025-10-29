@@ -29,7 +29,7 @@ BlackthornCity_EventScript_CityEnter::
 
 BlackthornCity_EventScript_Call::
 	lock
-	pokenavcall BlackthornCity_Text_ElmCall
+	pokenavcall BlackthornCity_Text_ElmCall2
 	waitmessage
 	delay 30
 	setvar VAR_BLACKTHORN_CITY_STATE, 5
@@ -44,7 +44,7 @@ BlackthornCity_Text_BaobaCall:
 	.string "the SAFARI ZONE has expanded!\p"
 	.string "Please come visit!$"
 
-BlackthornCity_Text_ElmCall:
+BlackthornCity_Text_ElmCall2:
 	.string "PROF. ELM: Hello, {PLAYER}?\p"
 	.string "I have something here for you.\n"
 	.string "Could you swing by my LAB?\p"

@@ -42,7 +42,7 @@ ScorchedSlab_Zapdos_EventScript_Zapdos::
 	special BattleSetup_StartLegendaryBattle
 	waitstate
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
-	calculatemonstats
+	@@calculatemonstats
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_WON, ScorchedSlab_Zapdos_EventScript_DefeatedZapdos
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, ScorchedSlab_Zapdos_EventScript_RanFromZapdos

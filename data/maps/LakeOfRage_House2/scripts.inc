@@ -34,8 +34,8 @@ LakeOfRage_House2_EventScript_FisherAfterRockets::
 	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, LakeOfRage_House2_EventScript_FisherNoMoneyBox
 	removegenericmon SPECIES_MAGIKARP
 	goto_if_eq VAR_RESULT, FALSE, LakeOfRage_House2_EventScript_FisherNotMagikarp
-	goto_if_eq VAR_RESULT, MON_SATISFACTORY, LakeOfRage_House2_EventScript_FisherSatisfied
-	goto_if_eq VAR_RESULT, MON_UNSATISFACTORY, LakeOfRage_House2_EventScript_FisherSmallMagikarp
+	@ goto_if_eq VAR_RESULT, MON_SATISFACTORY, LakeOfRage_House2_EventScript_FisherSatisfied
+	@ goto_if_eq VAR_RESULT, MON_UNSATISFACTORY, LakeOfRage_House2_EventScript_FisherSmallMagikarp
 
 LakeOfRage_House2_EventScript_FisherNo::
 	msgbox LakeOfRage_House2_Text_Refused, MSGBOX_DEFAULT
@@ -82,8 +82,8 @@ LakeOfRage_House2_EventScript_FisherAnotherMagikarp::
 	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, LakeOfRage_House2_EventScript_FisherNoMoneyBox
 	removegenericmon SPECIES_MAGIKARP
 	goto_if_eq VAR_RESULT, FALSE, LakeOfRage_House2_EventScript_FisherNotMagikarp
-	goto_if_eq VAR_RESULT, MON_SATISFACTORY, LakeOfRage_House2_EventScript_FisherSatisfied
-	goto_if_eq VAR_RESULT, MON_UNSATISFACTORY, LakeOfRage_House2_EventScript_FisherSmallMagikarp
+	@ goto_if_eq VAR_RESULT, MON_SATISFACTORY, LakeOfRage_House2_EventScript_FisherSatisfied
+	@ goto_if_eq VAR_RESULT, MON_UNSATISFACTORY, LakeOfRage_House2_EventScript_FisherSmallMagikarp
 
 LakeOfRage_House2_EventScript_LastMon::
 	msgbox LakeOfRage_House2_Text_LastMon, MSGBOX_DEFAULT

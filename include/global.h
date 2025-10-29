@@ -1166,6 +1166,68 @@ struct SaveBlock1
 #endif //FREE_TRAINER_HILL
     /*0x3???*/ struct WaldaPhrase waldaPhrase;
     // sizeof: 0x3???
+/*0x3D88*/ u8 NuzlockeEncounterFlags[9]; //tx_randomizer_and_challenges
+        u8 tx_Random_Chaos:1;
+        u8 tx_Random_WildPokemon:1;
+        u8 tx_Random_Similar:1;
+        u8 tx_Random_MapBased:1;
+        u8 tx_Random_IncludeLegendaries:1;
+        u8 tx_Random_Type:1;
+        u8 tx_Random_TypeEffectiveness:1;
+        u8 tx_Random_Abilities:1;
+        //
+        u8 tx_Random_Moves:1;
+        u8 tx_Random_Trainer:1;
+        u8 tx_Random_Evolutions:1;
+        u8 tx_Random_EvolutionMethods:1;
+        u8 tx_Challenges_EvoLimit:2;
+        u8 tx_Challenges_Nuzlocke:1;
+        u8 tx_Challenges_NuzlockeHardcore:1;
+        //
+        u8 tx_Challenges_OneTypeChallenge:5;
+        u8 tx_Challenges_PartyLimit:3;
+        //
+        u8 tx_Challenges_NoItemPlayer:1;
+        u8 tx_Challenges_NoItemTrainer:1;
+        u8 tx_Challenges_PkmnCenter:2;
+        u8 tx_Random_OneForOne:1; //unused
+        u8 tx_Challenges_BaseStatEqualizer:2;
+        u8 tx_Challenges_LevelCap:2;
+        u8 tx_Challenges_ExpMultiplier:2;
+        u8 tx_Random_Items:1;
+        u8 tx_Nuzlocke_SpeciesClause:1;
+        u8 tx_Nuzlocke_ShinyClause:1;
+        u8 tx_Nuzlocke_Nicknaming:1;
+        u8 tx_Challenges_Mirror:1;
+        u8 tx_Challenges_Mirror_Thief:1;
+        u8 tx_Random_Static:1;
+        u8 tx_Challenges_NoEVs:1;
+        u8 tx_Challenges_TrainerScalingIVs:2;
+        u8 tx_Challenges_TrainerScalingEVs:2;
+        u8 tx_Nuzlocke_Deletion:1;
+        u8 tx_Random_Starter:1;
+        u8 tx_Challenges_MaxPartyIVs:2;
+        u8 tx_Mode_InfiniteTMs:1;
+        u8 tx_Mode_PoisonSurvive:1;
+        u8 tx_Features_EasierFeebas:1;
+        u8 tx_Features_PkmnDeath:1;
+        u8 tx_Challenges_PCHeal:1;
+        u8 tx_Features_RTCType:1;
+        u8 tx_Mode_AlternateSpawns:1;
+        u8 tx_Features_LimitDifficulty:1;
+        u8 tx_Features_ShinyChance:4;
+        u8 tx_Features_WildMonDropItems:1;
+        u8 tx_Features_Unlimited_WT:1;
+        u8 tx_Mode_Synchronize:1;
+        u8 tx_Mode_Mints:1;
+        u8 tx_Mode_New_Citrus:1;
+        u8 tx_Mode_Modern_Types:1;
+        u8 tx_Mode_Fairy_Types:1;
+        u8 tx_Mode_New_Stats:1;
+        u8 tx_Mode_Sturdy:1;
+        u8 tx_Mode_Modern_Moves:1;
+        u8 tx_Mode_Legendary_Abilities:1;
+        u8 tx_Mode_New_Legendaries:1;
 };
 
 extern struct SaveBlock1 *gSaveBlock1Ptr;

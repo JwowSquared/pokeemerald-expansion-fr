@@ -1,5 +1,3 @@
-.set LOCALID_DAYCARE_LADY, 1
-
 Route34_DayCare_MapScripts::
 	.byte 0
 
@@ -386,8 +384,8 @@ Route34_DayCare_EventScript_CheckEnoughMoney::
 	end
 
 Route34_DayCare_EventScript_RetrieveMon::
-	@applymovement LOCALID_DAYCARE_LADY, Route34_DayCare_Movement_RetrieveDaycareMon
-	@waitmovement 0
+	applymovement LOCALID_DAYCARE_LADY, Route34_DayCare_Movement_RetrieveDaycareMon
+	waitmovement 0
 	specialvar VAR_RESULT, TakePokemonFromDaycare
 	special SubtractMoneyFromVar0x8005
 	playse SE_SHOP

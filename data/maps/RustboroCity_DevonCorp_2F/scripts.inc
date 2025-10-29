@@ -71,9 +71,9 @@ RustboroCity_DevonCorp_2F_EventScript_FossilScientist::
 RustboroCity_DevonCorp_2F_EventScript_NoticeRootFossil::
 	closemessage
 	playse SE_PIN
-	applymovement LOCALID_FOSSIL_SCIENTIST, Common_Movement_ExclamationMark
+	applymovement LOCALID_FOSSIL_SCIENTIST2, Common_Movement_ExclamationMark
 	waitmovement 0
-	applymovement LOCALID_FOSSIL_SCIENTIST, Common_Movement_Delay48
+	applymovement LOCALID_FOSSIL_SCIENTIST2, Common_Movement_Delay48
 	waitmovement 0
 	msgbox RustboroCity_DevonCorp_2F_Text_WantToBringFossilBackToLife, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, RustboroCity_DevonCorp_2F_EventScript_DeclineGiveFossil
@@ -94,9 +94,9 @@ RustboroCity_DevonCorp_2F_EventScript_GiveRootFossil::
 RustboroCity_DevonCorp_2F_EventScript_NoticeClawFossil::
 	closemessage
 	playse SE_PIN
-	applymovement LOCALID_FOSSIL_SCIENTIST, Common_Movement_ExclamationMark
+	applymovement LOCALID_FOSSIL_SCIENTIST2, Common_Movement_ExclamationMark
 	waitmovement 0
-	applymovement LOCALID_FOSSIL_SCIENTIST, Common_Movement_Delay48
+	applymovement LOCALID_FOSSIL_SCIENTIST2, Common_Movement_Delay48
 	waitmovement 0
 	msgbox RustboroCity_DevonCorp_2F_Text_WantToBringFossilBackToLife, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, RustboroCity_DevonCorp_2F_EventScript_DeclineGiveFossil

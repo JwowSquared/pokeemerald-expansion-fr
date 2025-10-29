@@ -38,7 +38,7 @@ SafariZoneGate_SafariZoneEntrance_MeetBaoba::
 	applymovement LOCALID_SAFARIZONEGATE_BAOBA, Common_Movement_ExclamationMark
 	delay 60
 	applymovement LOCALID_SAFARIZONEGATE_BAOBA, SafariZoneGate_SafariZoneEntrance_Movement_WalkToPlayer
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp
 	waitmovement LOCALID_SAFARIZONEGATE_BAOBA
 	msgbox SafariZoneGate_SafariZoneEntrance_Text_BaobaWelcome, MSGBOX_DEFAULT
 	closemessage

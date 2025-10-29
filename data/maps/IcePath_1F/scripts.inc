@@ -32,7 +32,7 @@ IcePath_1F_Trigger_KimonoGirl::
 	lock
 	msgbox IcePath_1F_Text_Leave, MSGBOX_DEFAULT
 	closemessage
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp
 	waitmovement 0
 	release
 	end

@@ -37,7 +37,7 @@ TohjoFalls_EventScript_GiovanniSceneRight::
 	lock
 	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft1
 	waitmovement 0
-	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp1
+	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp
 	waitmovement 0
 	goto TohjoFalls_EventScript_GiovanniScene
 
@@ -47,7 +47,7 @@ TohjoFalls_EventScript_GiovanniSceneLeft::
 	lock
 	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight1
 	waitmovement 0
-	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp1
+	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp
 	waitmovement 0
 	goto TohjoFalls_EventScript_GiovanniScene
 
@@ -95,8 +95,8 @@ TohjoFalls_EventScript_GiovanniScene::
 	turnobject  OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	msgbox TohjoFalls_GiovanniRoom_Text_Radio, MSGBOX_DEFAULT
 	closemessage
-	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp1
-	applymovement2 OBJ_EVENT_ID_FOLLOWER, Common_Movement_WalkUp1
+	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp
+	applymovement2 OBJ_EVENT_ID_FOLLOWER, Common_Movement_WalkUp
 	waitmovement 0
 	waitmovement OBJ_EVENT_ID_FOLLOWER
 	playse SE_PIN

@@ -99,16 +99,16 @@ RuinsOfAlph_PuzzleAndRewardChambers_EventScript_Receptionist3::
 
 RuinsOfAlph_PuzzleAndRewardChambers_EventScript_KabutoPuzzle::
 	fadescreen FADE_TO_BLACK
-	setvar VAR_0x8004, SLIDING_PUZZLE_KABUTO
-	goto_if_set FLAG_COMPLETED_KABUTO_PUZZLE, RuinsOfAlph_PuzzleAndRewardChambers_EventScript_KabutoPuzzleCompleted
-	setvar VAR_0x8005, FALSE // or TRUE if you want to display the solved puzzle
-	special DoSlidingPuzzle
-	waitstate
+	@ setvar VAR_0x8004, SLIDING_PUZZLE_KABUTO
+	@ goto_if_set FLAG_COMPLETED_KABUTO_PUZZLE, RuinsOfAlph_PuzzleAndRewardChambers_EventScript_KabutoPuzzleCompleted
+	@ setvar VAR_0x8005, FALSE // or TRUE if you want to display the solved puzzle
+	@ @ special DoSlidingPuzzle
+	@ waitstate
 	goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_PuzzleAndRewardChambers_MapScript_KabutoSuccess
 	end
 RuinsOfAlph_PuzzleAndRewardChambers_EventScript_KabutoPuzzleCompleted::
 	setvar VAR_0x8005, TRUE // or TRUE if you want to display the solved puzzle
-	special DoSlidingPuzzle
+	@ special DoSlidingPuzzle
 	waitstate
 	end
 RuinsOfAlph_PuzzleAndRewardChambers_MapScript_KabutoSuccess::
@@ -145,16 +145,16 @@ RuinsOfAlph_PuzzleAndRewardChambers_Movement_Fall:
 
 RuinsOfAlph_PuzzleAndRewardChambers_EventScript_OmanytePuzzle::
 	fadescreen FADE_TO_BLACK
-	setvar VAR_0x8004, SLIDING_PUZZLE_OMANYTE
-	goto_if_set FLAG_COMPLETED_OMANYTE_PUZZLE, RuinsOfAlph_PuzzleAndRewardChambers_EventScript_OmanytePuzzleCompleted
-	setvar VAR_0x8005, FALSE // or TRUE if you want to display the solved puzzle
-	special DoSlidingPuzzle
-	waitstate
+	@ setvar VAR_0x8004, SLIDING_PUZZLE_OMANYTE
+	@ goto_if_set FLAG_COMPLETED_OMANYTE_PUZZLE, RuinsOfAlph_PuzzleAndRewardChambers_EventScript_OmanytePuzzleCompleted
+	@ setvar VAR_0x8005, FALSE // or TRUE if you want to display the solved puzzle
+	@ @ special DoSlidingPuzzle
+	@   waitstate
 	goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_PuzzleAndRewardChambers_MapScript_OmanyteSuccess
 	end
 RuinsOfAlph_PuzzleAndRewardChambers_EventScript_OmanytePuzzleCompleted::
 	setvar VAR_0x8005, TRUE // or TRUE if you want to display the solved puzzle
-	special DoSlidingPuzzle
+	@ special DoSlidingPuzzle
 	waitstate
 	end
 RuinsOfAlph_PuzzleAndRewardChambers_MapScript_OmanyteSuccess::
@@ -184,16 +184,16 @@ RuinsOfAlph_PuzzleAndRewardChambers_MapScript_OmanyteSuccess::
 
 RuinsOfAlph_PuzzleAndRewardChambers_EventScript_AerodactylPuzzle::
 	fadescreen FADE_TO_BLACK
-	setvar VAR_0x8004, SLIDING_PUZZLE_AERODACTYL
+	@ setvar VAR_0x8004, SLIDING_PUZZLE_AERODACTYL
 	goto_if_set FLAG_COMPLETED_AERODACTYL_PUZZLE, RuinsOfAlph_PuzzleAndRewardChambers_EventScript_AerodactylPuzzleCompleted
 	setvar VAR_0x8005, FALSE // or TRUE if you want to display the solved puzzle
-	special DoSlidingPuzzle
+	@ special DoSlidingPuzzle
 	waitstate
 	goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_PuzzleAndRewardChambers_MapScript_AerodactylSuccess
 	end
 RuinsOfAlph_PuzzleAndRewardChambers_EventScript_AerodactylPuzzleCompleted::
 	setvar VAR_0x8005, TRUE // or TRUE if you want to display the solved puzzle
-	special DoSlidingPuzzle
+	@ special DoSlidingPuzzle
 	waitstate
 	end
 RuinsOfAlph_PuzzleAndRewardChambers_MapScript_AerodactylSuccess::
@@ -223,16 +223,16 @@ RuinsOfAlph_PuzzleAndRewardChambers_MapScript_AerodactylSuccess::
 
 RuinsOfAlph_PuzzleAndRewardChambers_EventScript_HooHPuzzle::
 	fadescreen FADE_TO_BLACK
-	setvar VAR_0x8004, SLIDING_PUZZLE_HO_OH
+	@ setvar VAR_0x8004, SLIDING_PUZZLE_HO_OH
 	goto_if_set FLAG_COMPLETED_HOOH_PUZZLE, RuinsOfAlph_PuzzleAndRewardChambers_EventScript_HoohPuzzleCompleted
 	setvar VAR_0x8005, FALSE // or TRUE if you want to display the solved puzzle
-	special DoSlidingPuzzle
+	@ special DoSlidingPuzzle
 	waitstate
 	goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_PuzzleAndRewardChambers_MapScript_HoohSuccess
 	end
 RuinsOfAlph_PuzzleAndRewardChambers_EventScript_HoohPuzzleCompleted::
 	setvar VAR_0x8005, TRUE // or TRUE if you want to display the solved puzzle
-	special DoSlidingPuzzle
+	@ special DoSlidingPuzzle
 	waitstate
 	end
 RuinsOfAlph_PuzzleAndRewardChambers_MapScript_HoohSuccess::
