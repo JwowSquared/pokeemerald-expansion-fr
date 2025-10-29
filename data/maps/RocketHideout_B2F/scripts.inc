@@ -542,7 +542,7 @@ RocketHideout_B2F_EventScript_ElectrodeDone::
 	end
 
 RocketHideout_B2F_Movement_PlayerMeetLanceTop:
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
 	waitmovement 0
 	return
 

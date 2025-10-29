@@ -368,14 +368,14 @@ RocketHideout_B3F_EventScript_Giovanni::
 RocketHideout_B3F_EventScript_FacingEastMurkrow::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight1
 	waitmovement OBJ_EVENT_ID_PLAYER
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
 	waitmovement OBJ_EVENT_ID_PLAYER
 	return
 
 RocketHideout_B3F_EventScript_FacingWestMurkrow::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft1
 	waitmovement OBJ_EVENT_ID_PLAYER
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
 	waitmovement OBJ_EVENT_ID_PLAYER
 	return
 

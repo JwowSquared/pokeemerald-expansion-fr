@@ -160,14 +160,14 @@ EcruteakCity_Theater_EventScript_Rocket::
 EcruteakCity_Theater_EventScript_PostRocketLeft::
 	applymovement LOCALID_ECRUTEAK_ZUKI, Common_Movement_WalkLeft1
 	waitmovement 0
-	applymovement LOCALID_ECRUTEAK_ZUKI, Common_Movement_WalkDown1
+	applymovement LOCALID_ECRUTEAK_ZUKI, Common_Movement_WalkDown
 	waitmovement 0
 	return
 
 EcruteakCity_Theater_EventScript_PostRocketRight::
 	applymovement LOCALID_ECRUTEAK_ZUKI, Common_Movement_WalkRight1
 	waitmovement 0
-	applymovement LOCALID_ECRUTEAK_ZUKI, Common_Movement_WalkDown1
+	applymovement LOCALID_ECRUTEAK_ZUKI, Common_Movement_WalkDown
 	waitmovement 0
 	return
 
@@ -750,7 +750,7 @@ EcruteakCity_Theater_EventScript_KuniBattle::
 	applymovement2 LOCALID_ECRUTEAK_KUNI, EcruteakCity_Theater_Movement_KuniWalkBack
 	waitmovement 0
 EcruteakCity_Theater_EventScript_BeatGauntlet::
-	applymovement2 LOCALID_ECRUTEAK_ZUKI, Common_Movement_WalkDown1
+	applymovement2 LOCALID_ECRUTEAK_ZUKI, Common_Movement_WalkDown
 	waitmovement 0
 	msgbox EcruteakCity_Theater_Text_ZukiDone, MSGBOX_DEFAULT
 	goto_if_eq VAR_LUGIA_OR_HOOH, 1, EcruteakCity_Theater_EventScript_Lugia
@@ -759,9 +759,9 @@ EcruteakCity_Theater_EventScript_BeatGauntlet::
 	EcruteakCity_Theater_Movement_SouthCorrection::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight1
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft1
 	waitmovement 0
@@ -770,7 +770,7 @@ EcruteakCity_Theater_EventScript_BeatGauntlet::
 	return
 
 	EcruteakCity_Theater_Movement_WestCorrection::
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft1
 	waitmovement 0
@@ -779,7 +779,7 @@ EcruteakCity_Theater_EventScript_BeatGauntlet::
 	return
 
 	EcruteakCity_Theater_Movement_EastCorrection::
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight1
 	waitmovement 0
