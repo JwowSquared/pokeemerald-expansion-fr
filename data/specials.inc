@@ -564,9 +564,46 @@ gSpecials::
 	def_special EnterCode
 	def_special GetCodeFeedback
 	def_special SetHiddenNature
+	def_special DoSlidingPuzzle
+	def_special SetHpEvs
+	def_special SetAtkEvs
+	def_special SetDefEvs
+	def_special SetSpdEvs
+	def_special SetSpAtkEvs
+	def_special SetSpDefEvs
+	def_special SetHpIvs
+	def_special SetAtkIvs
+	def_special SetDefIvs
+	def_special SetSpdIvs
+	def_special SetSpAtkIvs
+	def_special SetSpDefIvs
+	@ def_special CreateWonderTradePokemon
+	@ def_special TryChangeDeoxysForm
+	@ def_special CheckPkm
+	@ def_special ChooseItemFromBag
+	@ def_special ForceSaveGame
+	@ def_special CheckIfChallengesAreActive
+	@ def_special CheckIfRandomizerIsActive
+	def_special SetHpStat
+	def_special SetAtkStat
+	def_special SetDefStat
+	def_special SetSpdStat
+	def_special SetSpAtkStat
+	def_special SetSpDefStat
+	@ def_special BufferUnitSystemText
 	def_special CheckHooh
 	def_special CheckAerodactyl
 	def_special CheckKabuto
 	def_special CheckOmanyte
 	def_special CheckTogepi
 	def_special CheckCelebi
+	def_special HaircutBrother1
+	def_special HaircutBrother2
+	@ def_special EnterBugContestMode
+	@ def_special ExitBugContestMode
+	@ def_special TransferBugContestMon
+	@ def_special JudgeBugContestMon
+	@ def_special RemoveSafariBalls
+	@ def_special ShowBugContestChosenMon
+	def_special DoPokemonLeagueLightingEffect
+	def_special SetVermilionTrashCans

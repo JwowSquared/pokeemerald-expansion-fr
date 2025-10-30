@@ -109,7 +109,7 @@ BattleFrontier_Lounge7_EventScript_RockSlide::
 
 BattleFrontier_Lounge7_EventScript_Counter::
 	setvar VAR_0x8008, 48
-	setvar VAR_0x8005, MOVE_COUNTER
+	setvar VAR_0x8005, MOVE_HEADBUTT
 	goto BattleFrontier_Lounge7_EventScript_ConfirmMoveSelection
 	end
 

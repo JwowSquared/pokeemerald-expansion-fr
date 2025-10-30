@@ -348,7 +348,7 @@ gStdScripts_End::
 	.include "data/maps/Route114_LanettesHouse/scripts.inc"
 	.include "data/maps/Route116_TunnelersRestHouse/scripts.inc"
 	.include "data/maps/Route117_PokemonDayCare/scripts.inc"
-	.include "data/maps/Route121_SafariZoneEntrance/scripts.inc"
+	.include "data/maps/Route121_SafariZoneGate_SafariZoneEntrance/scripts.inc"
 	.include "data/maps/MeteorFalls_1F_1R/scripts.inc"
 	.include "data/maps/MeteorFalls_1F_2R/scripts.inc"
 	.include "data/maps/MeteorFalls_B1F_1R/scripts.inc"
@@ -1060,6 +1060,62 @@ EventScript_SelectWithoutRegisteredItem::
 Common_EventScript_NopReturn::
 	return
 
+
+@HnS 
+Common_EventScript_GiftMon::
+	call_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Common_EventScript_RecieveMonParty
+	call_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Common_EventScript_ReceiveMonPC
+	return
+
+Common_EventScript_RecieveMonParty::
+	playfanfare MUS_OBTAIN_ITEM
+	message Common_Text_ReceivedMon
+	waitmessage
+	waitfanfare
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	call_if_eq VAR_RESULT, TRUE, Common_EventScript_NameReceivedPartyMonFull
+	setvar VAR_RESULT, 0
+	return
+
+Common_EventScript_ReceiveMonPC::
+	playfanfare MUS_OBTAIN_ITEM
+	message Common_Text_ReceivedMon
+	waitmessage
+	waitfanfare
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	call_if_eq VAR_RESULT, TRUE, Common_EventScript_NameReceivedBoxMon
+	call Common_EventScript_TransferredToPC
+	return
+	
+Common_EventScript_NameReceivedPartyMonFull::
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	return
+
+Common_EventScript_GiftMonNamed::
+	call_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Common_EventScript_RecieveMonPartyNamed
+	call_if_eq VAR_RESULT, MON_CANT_GIVE, Common_EventScript_PartyIsFull
+	return
+
+Common_EventScript_RecieveMonPartyNamed::
+	playfanfare MUS_OBTAIN_ITEM
+	message Common_Text_ReceivedMon
+	waitmessage
+	waitfanfare
+	return
+
+Common_EventScript_PartyIsFull::
+	msgbox Common_Text_PartyIsFull, MSGBOX_DEFAULT
+	closemessage
+	end
+
+Common_Text_PartyIsFull:
+	.string "Whoa, wait. You can't carry any\n"
+	.string "more POKéMON.$"	
+
+Common_Text_ReceivedMon:
+	.string "{PLAYER} received {STR_VAR_1}!$"
+
 @ Unused
 EventScript_CableClub_SetVarResult1::
 	setvar VAR_RESULT, 1
@@ -1159,7 +1215,7 @@ EventScript_VsSeekerChargingDone::
 	.include "data/text/save.inc"
 	.include "data/text/birch_speech.inc"
 	.include "data/scripts/dexnav.inc"
-	
+	.include "data/scripts/bug_contest.inc"
 	.include "data/maps/ShoalCave_LowTideIceRoom_Suicune/scripts.inc"
 	.include "data/maps/NewMauville_Inside_Raikou/scripts.inc"
 	.include "data/maps/MagmaHideout_3F_1R_Entei/scripts.inc"

@@ -271,8 +271,8 @@ RuinsOfAlph_Lab_EventScript_ReceiveLileep::
 
 RuinsOfAlph_Lab_EventScript_ReceiveLileepParty::
 	call RuinsOfAlph_Lab_EventScript_ReceivedLileepFanfare
-	specialvar VAR_RESULT, IsNuzlockeNicknamingActive
-	goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_Lab_EventScript_ReceiveLileepParty_Nuzlocke
+	@ specialvar VAR_RESULT, IsNuzlockeNicknamingActive
+	@ goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_Lab_EventScript_ReceiveLileepParty_Nuzlocke
 	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, RuinsOfAlph_Lab_EventScript_FinishReceivingLileep
 	call Common_EventScript_GetGiftMonPartySlot
@@ -288,8 +288,8 @@ RuinsOfAlph_Lab_EventScript_ReceiveLileepParty_Nuzlocke::
 
 RuinsOfAlph_Lab_EventScript_ReceiveLileepPC::
 	call RuinsOfAlph_Lab_EventScript_ReceivedLileepFanfare
-	specialvar VAR_RESULT, IsNuzlockeNicknamingActive
-	goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_Lab_EventScript_ReceiveLileepPC_Nuzlocke
+	@ specialvar VAR_RESULT, IsNuzlockeNicknamingActive
+	@ goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_Lab_EventScript_ReceiveLileepPC_Nuzlocke
 	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, RuinsOfAlph_Lab_EventScript_TransferLileepToPC
 	call Common_EventScript_NameReceivedBoxMon
@@ -376,8 +376,8 @@ RuinsOfAlph_Lab_EventScript_ReceiveOmanyte::
 
 RuinsOfAlph_Lab_EventScript_ReceiveOmanyteParty::
 	call RuinsOfAlph_Lab_EventScript_ReceivedOmanyteFanfare
-	specialvar VAR_RESULT, IsNuzlockeNicknamingActive
-	goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_Lab_EventScript_ReceiveOmanyteParty_Nuzlocke
+	@ specialvar VAR_RESULT, IsNuzlockeNicknamingActive
+	@ goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_Lab_EventScript_ReceiveOmanyteParty_Nuzlocke
 	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, RuinsOfAlph_Lab_EventScript_FinishReceivingOmanyte
 	call Common_EventScript_GetGiftMonPartySlot
@@ -393,8 +393,8 @@ RuinsOfAlph_Lab_EventScript_ReceiveOmanyteParty_Nuzlocke::
 
 RuinsOfAlph_Lab_EventScript_ReceiveOmanytePC::
 	call RuinsOfAlph_Lab_EventScript_ReceivedOmanyteFanfare
-	specialvar VAR_RESULT, IsNuzlockeNicknamingActive
-	goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_Lab_EventScript_ReceiveOmanytePC_Nuzlocke
+	@ specialvar VAR_RESULT, IsNuzlockeNicknamingActive
+	@ goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_Lab_EventScript_ReceiveOmanytePC_Nuzlocke
 	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, RuinsOfAlph_Lab_EventScript_TransferOmanyteToPC
 	call Common_EventScript_NameReceivedBoxMon
@@ -445,8 +445,8 @@ RuinsOfAlph_Lab_EventScript_GiveLateKabuto::
 
 RuinsOfAlph_Lab_EventScript_ReceiveKabutoParty::
 	call RuinsOfAlph_Lab_EventScript_ReceivedKabutoFanfare
-	specialvar VAR_RESULT, IsNuzlockeNicknamingActive
-	goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_Lab_EventScript_ReceiveKabutoParty_Nuzlocke
+	@ specialvar VAR_RESULT, IsNuzlockeNicknamingActive
+	@ goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_Lab_EventScript_ReceiveKabutoParty_Nuzlocke
 	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, RuinsOfAlph_Lab_EventScript_FinishReceivingKabuto
 	call Common_EventScript_GetGiftMonPartySlot
@@ -462,8 +462,8 @@ RuinsOfAlph_Lab_EventScript_ReceiveKabutoParty_Nuzlocke::
 
 RuinsOfAlph_Lab_EventScript_ReceiveKabutoPC::
 	call RuinsOfAlph_Lab_EventScript_ReceivedKabutoFanfare
-	specialvar VAR_RESULT, IsNuzlockeNicknamingActive
-	goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_Lab_EventScript_ReceiveKabutoPC_Nuzlocke
+	@ specialvar VAR_RESULT, IsNuzlockeNicknamingActive
+	@ goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_Lab_EventScript_ReceiveKabutoPC_Nuzlocke
 	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, RuinsOfAlph_Lab_EventScript_TransferKabutoToPC
 	call Common_EventScript_NameReceivedBoxMon
@@ -505,8 +505,8 @@ RuinsOfAlph_Lab_EventScript_ReceiveAero::
 
 RuinsOfAlph_Lab_EventScript_ReceiveAeroParty::
 	call RuinsOfAlph_Lab_EventScript_ReceivedAeroFanfare
-	specialvar VAR_RESULT, IsNuzlockeNicknamingActive
-	goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_Lab_EventScript_ReceiveAeroParty_Nuzlocke
+	@ specialvar VAR_RESULT, IsNuzlockeNicknamingActive
+	@ goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_Lab_EventScript_ReceiveAeroParty_Nuzlocke
 	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, RuinsOfAlph_Lab_EventScript_FinishReceivingAero
 	call Common_EventScript_GetGiftMonPartySlot
@@ -522,8 +522,8 @@ RuinsOfAlph_Lab_EventScript_ReceiveAeroParty_Nuzlocke::
 
 RuinsOfAlph_Lab_EventScript_ReceiveAeroPC::
 	call RuinsOfAlph_Lab_EventScript_ReceivedAeroFanfare
-	specialvar VAR_RESULT, IsNuzlockeNicknamingActive
-	goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_Lab_EventScript_ReceiveAeroPC_Nuzlocke
+	@ specialvar VAR_RESULT, IsNuzlockeNicknamingActive
+	@ goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_Lab_EventScript_ReceiveAeroPC_Nuzlocke
 	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, RuinsOfAlph_Lab_EventScript_TransferAeroToPC
 	call Common_EventScript_NameReceivedBoxMon

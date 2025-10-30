@@ -874,6 +874,45 @@ extern const u8 gText_TrainerHill2F[];
 extern const u8 gText_TrainerHill3F[];
 extern const u8 gText_TrainerHill4F[];
 
+
+extern const u8 gText_LoveBall[];
+extern const u8 gText_Lure[];
+extern const u8 gText_FriendBall[];
+extern const u8 gText_Moon[];
+extern const u8 gText_Heavy[];
+extern const u8 gText_Fast[];
+extern const u8 gText_LevelBall[];
+
+extern const u8 gText_Abra[];
+extern const u8 gText_Clefairy[];
+extern const u8 gText_Munchlax[];
+extern const u8 gText_Dratini[];
+extern const u8 gText_Porygon[];
+
+extern const u8 gText_Pal[];
+extern const u8 gText_Underling[];
+
+extern const u8 gText_Training[];
+extern const u8 gText_Cheating[];
+extern const u8 gText_Strategy[];
+
+extern const u8 gText_WeakPerson[];
+extern const u8 gText_ToughPerson[];
+extern const u8 gText_Anybody[];
+
+extern const u8 gText_Love2[];
+extern const u8 gText_Violence[];
+extern const u8 gText_Knowledge[];
+
+extern const u8 gText_Tough3[];
+extern const u8 gText_Weak[];
+extern const u8 gText_Both[];
+
+extern const u8 gText_BlueStone[];
+extern const u8 gText_GreenStone[];
+extern const u8 gText_RedStone[];
+
+
 // Cable Club multichoice text
 extern const u8 CableClub_Text_TradeUsingLinkCable[];
 extern const u8 CableClub_Text_BattleUsingLinkCable[];

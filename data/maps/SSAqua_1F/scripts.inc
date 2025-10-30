@@ -165,7 +165,7 @@ SSAqua_1F_Trigger_Grandpa::
 	call_if_eq VAR_TEMP_0, 29, SSAqua_1F_EventScript_GrandpaEnterRight
 	applymovement OBJ_EVENT_ID_PLAYER, SSAqua_1F_Movement_PlayerSlideRight
 	waitmovement 0
-	applymovement LOCALID_SSAQUA_1F_GRANDPA, Common_Movement_WalkRight1
+	applymovement LOCALID_SSAQUA_1F_GRANDPA, Common_Movement_WalkRight
 	waitmovement 0
 	msgbox SSAqua_1F_Text_Grandpa, MSGBOX_DEFAULT
 	closemessage

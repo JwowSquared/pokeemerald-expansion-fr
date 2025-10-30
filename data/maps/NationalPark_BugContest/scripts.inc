@@ -87,7 +87,7 @@ NationalPark_BugContest_EventScript_Trash::
 	end
 
 NationalPark_BugContest_EventScript_JudgeScene::
-	special ShowBugContestChosenMon
+	@ special ShowBugContestChosenMon
 	setobjectxyperm VAR_RESULT, 20, 29
 	setobjectxyperm LOCALID_BUGCONTEST_BUG1, 24, 29
 	setobjectxyperm LOCALID_BUGCONTEST_BUG2, 22, 29
@@ -128,9 +128,9 @@ NationalPark_BugContest_EventScript_Enter::
 NationalPark_BugContest_EventScript_EnterSide::
 	lockall
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_WEST
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft
 	waitmovement 0
 	delay 20
 	clearflag FLAG_HIDE_BUG_CONTEST_ATTENDANT_SIDE

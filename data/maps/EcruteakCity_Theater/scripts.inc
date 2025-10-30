@@ -158,14 +158,14 @@ EcruteakCity_Theater_EventScript_Rocket::
 	end
 	
 EcruteakCity_Theater_EventScript_PostRocketLeft::
-	applymovement LOCALID_ECRUTEAK_ZUKI, Common_Movement_WalkLeft1
+	applymovement LOCALID_ECRUTEAK_ZUKI, Common_Movement_WalkLeft
 	waitmovement 0
 	applymovement LOCALID_ECRUTEAK_ZUKI, Common_Movement_WalkDown
 	waitmovement 0
 	return
 
 EcruteakCity_Theater_EventScript_PostRocketRight::
-	applymovement LOCALID_ECRUTEAK_ZUKI, Common_Movement_WalkRight1
+	applymovement LOCALID_ECRUTEAK_ZUKI, Common_Movement_WalkRight
 	waitmovement 0
 	applymovement LOCALID_ECRUTEAK_ZUKI, Common_Movement_WalkDown
 	waitmovement 0
@@ -757,13 +757,13 @@ EcruteakCity_Theater_EventScript_BeatGauntlet::
 	goto_if_eq VAR_LUGIA_OR_HOOH, 2, EcruteakCity_Theater_EventScript_Hooh
 
 	EcruteakCity_Theater_Movement_SouthCorrection::
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft
 	waitmovement 0
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	turnobject LOCALID_ECRUTEAK_ZUKI, DIR_SOUTH
@@ -772,7 +772,7 @@ EcruteakCity_Theater_EventScript_BeatGauntlet::
 	EcruteakCity_Theater_Movement_WestCorrection::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft
 	waitmovement 0
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	turnobject LOCALID_ECRUTEAK_ZUKI, DIR_SOUTH
@@ -781,7 +781,7 @@ EcruteakCity_Theater_EventScript_BeatGauntlet::
 	EcruteakCity_Theater_Movement_EastCorrection::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight
 	waitmovement 0
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	turnobject LOCALID_ECRUTEAK_ZUKI, DIR_SOUTH

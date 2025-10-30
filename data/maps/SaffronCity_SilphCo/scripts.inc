@@ -71,7 +71,7 @@ SaffronCity_SilphCo_EventScript_AfterStarterGiven::
 	end
 
 SaffronCity_SilphCo_EventScript_PlayerMove:
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight
 	waitmovement 0
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_WEST
 	return

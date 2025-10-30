@@ -390,7 +390,7 @@ BattleTower_Outside_EventScript_ConfirmMoveSelection::
 
 BattleTower_Outside_EventScript_TeachTutorMove::
 	msgbox BattleTower_Outside_Text_TeachMoveToWhichMon, MSGBOX_DEFAULT
-	special GetBattleFrontierTutorMoveIndex
+	@ special GetBattleFrontierTutorMoveIndex
 	fadescreen FADE_TO_BLACK
 	special CloseBattlePointsWindow
 	special CloseBattleFrontierTutorWindow

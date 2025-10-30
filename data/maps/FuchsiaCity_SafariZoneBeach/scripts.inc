@@ -34,7 +34,7 @@ SafariZoneFuchsia_Trigger1::
 	lock
 	turnobject LOCALID_SAFARIATTENDANT_1, DIR_SOUTH
 	msgbox SafariZoneFuchsia_Text_Attendant1, MSGBOX_NPC
-	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight1
+	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight
 	waitmovement 0
 	release
 	end

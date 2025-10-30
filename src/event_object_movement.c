@@ -2494,18 +2494,18 @@ void GetFollowerAction(struct ScriptContext *ctx) // Essentially a big switch fo
         case MAPSEC_PEWTER_CITY:
             multi = TYPE_ROCK;
             break;
-        // case MAPSEC_DEWFORD_TOWN:
+        // case MAPSEC_DARK_CAVE:
         //     multi = TYPE_FIGHTING;
         //     break;
-        // case MAPSEC_MAUVILLE_CITY:
+        // case MAPSEC_DARK_CAVE:
         case MAPSEC_VERMILION_CITY:
             multi = TYPE_ELECTRIC;
             break;
-        // case MAPSEC_LAVARIDGE_TOWN:
+        // case MAPSEC_DARK_CAVE:
         case MAPSEC_CINNABAR_ISLAND:
             multi = TYPE_FIRE;
             break;
-        // case MAPSEC_PETALBURG_CITY:
+        // case MAPSEC_DARK_CAVE:
         //     multi = TYPE_NORMAL;
         //     break;
         // case MAPSEC_FORTREE_CITY:
@@ -11558,6 +11558,7 @@ static const u8 sTowerBeamAnimActions[TOWER_BEAM_ANIM_COUNT] = {
     MOVEMENT_ACTION_WALK_IN_PLACE_FAST_RIGHT,
     MOVEMENT_ACTION_WALK_IN_PLACE_FAST_DOWN,
 };
+
 bool8 MovementType_TowerBeam_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     ClearObjectEventMovement(objectEvent, sprite);

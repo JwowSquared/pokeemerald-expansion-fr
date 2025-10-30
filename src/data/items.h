@@ -12299,7 +12299,7 @@ const struct Item gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_HM_DIVE] =
+    [ITEM_HM_WHIRLPOOL] =
     {
         .name = ITEM_NAME("HM08"),
         .price = 0,
@@ -12713,9 +12713,9 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_TownMap,
     },
 
-    [ITEM_VS_SEEKER] =
+    [ITEM_TIDAL_BELL] =
     {
-        .name = ITEM_NAME("Vs. Seeker"),
+        .name = ITEM_NAME("Tidal Bell"),
         .price = 0,
         .description = COMPOUND_STRING(
             "A rechargeable unit\n"
@@ -12829,7 +12829,7 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_WailmerPail,
     },
 
-    [ITEM_POKE_RADAR] =
+    [ITEM_CLEAR_BELL] =
     {
         .name = ITEM_NAME("Poké Radar"),
         .price = 0,
@@ -12894,9 +12894,9 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_PokeFlute,
     },
 
-    [ITEM_FAME_CHECKER] =
+    [ITEM_LOST_ITEM] =
     {
-        .name = ITEM_NAME("Fame Checker"),
+        .name = ITEM_NAME("Lost Item"),
         .price = 0,
         .description = COMPOUND_STRING(
             "Stores information\n"
@@ -13009,9 +13009,9 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_OldSeaMap,
     },
 
-    [ITEM_LETTER] =
+    [ITEM_RADIO] =
     {
-        .name = ITEM_NAME("Letter"),
+        .name = ITEM_NAME("Radio"),
         .price = 0,
         .description = COMPOUND_STRING(
             "A letter to Steven\n"
@@ -13025,10 +13025,10 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_LavaCookieAndLetter,
     },
 
-    [ITEM_DEVON_PARTS] =
+    [ITEM_RARE_CANDY_BAR] =
     {
-        .name = ITEM_NAME("Devon Parts"),
-        .pluralName = ITEM_PLURAL_NAME("Devon Parts"),
+        .name = ITEM_NAME("RareCandyBar"),
+        .pluralName = ITEM_PLURAL_NAME("RareCandyBars"),
         .price = 0,
         .description = COMPOUND_STRING(
             "A package that\n"
@@ -13123,10 +13123,9 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_OldKey,
     },
 
-    [ITEM_KEY_TO_ROOM_1] =
+    [ITEM_RAINBOW_WING] =
     {
-        .name = ITEM_NAME("Key to Room 1"),
-        .pluralName = ITEM_PLURAL_NAME("Keys to Room 1"),
+        .name = ITEM_NAME("Rainbow Wing"),
         .price = 0,
         .description = sKeyToRoomDesc,
         .importance = 1,
@@ -13137,7 +13136,7 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_Key,
     },
 
-    [ITEM_KEY_TO_ROOM_2] =
+    [ITEM_MYSTERY_EGG] =
     {
         .name = ITEM_NAME("Key to Room 2"),
         .pluralName = ITEM_PLURAL_NAME("Keys to Room 2"),
@@ -13151,10 +13150,10 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_Key,
     },
 
-    [ITEM_KEY_TO_ROOM_4] =
+    [ITEM_SQUIRT_BOTTLE] =
     {
-        .name = ITEM_NAME("Key to Room 4"),
-        .pluralName = ITEM_PLURAL_NAME("Keys to Room 4"),
+        .name = ITEM_NAME("Squirt Bottle"),
+        .pluralName = ITEM_PLURAL_NAME("Squirt Bottles"),
         .price = 0,
         .description = sKeyToRoomDesc,
         .importance = 1,
@@ -13210,7 +13209,7 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_MagmaEmblem,
     },
 
-    [ITEM_CONTEST_PASS] =
+    [ITEM_SECRET_POTION] =
     {
         .name = ITEM_NAME("Contest Pass"),
         .pluralName = ITEM_PLURAL_NAME("Contest Passes"),
@@ -13227,9 +13226,9 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_ContestPass,
     },
 
-    [ITEM_PARCEL] =
+    [ITEM_GS_BALL] =
     {
-        .name = ITEM_NAME("Parcel"),
+        .name = ITEM_NAME("GS Ball"),
         .price = 0,
         .description = COMPOUND_STRING(
             "A parcel for Prof.\n"
@@ -13259,7 +13258,7 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_SecretKey,
     },
 
-    [ITEM_BIKE_VOUCHER] =
+    [ITEM_MACHINE_PART] =
     {
         .name = ITEM_NAME("Bike Voucher"),
         .price = 0,
@@ -13374,10 +13373,10 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_RainbowPass,
     },
 
-    [ITEM_TEA] =
+    [ITEM_RED_SCALE] =
     {
-        .name = ITEM_NAME("Tea"),
-        .pluralName = ITEM_PLURAL_NAME("Tea"),
+        .name = ITEM_NAME("Red Scale"),
+        .pluralName = ITEM_PLURAL_NAME("Red Scales"),
         .price = 0,
         .description = COMPOUND_STRING(
             "A thirst-quenching\n"
@@ -13553,7 +13552,7 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_BoosterEnergy,
     },
 
-    [ITEM_BIG_BAMBOO_SHOOT] =
+    [ITEM_PASS] =
     {
         .name = ITEM_NAME("Big Bamboo Shoot"),
         .price = 3000,
@@ -13561,8 +13560,7 @@ const struct Item gItemsInfo[] =
             "A large and rare\n"
             "bamboo shoot. Best\n"
             "sold to gourmands."),
-        .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_SELLABLE,
+        .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 30,
@@ -13692,16 +13690,15 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_TeraOrb,
     },
 
-    [ITEM_TINY_BAMBOO_SHOOT] =
+    [ITEM_SILVER_WING] =
     {
-        .name = ITEM_NAME("Tiny Bamboo Shoot"),
+        .name = ITEM_NAME("Silver Wing"),
         .price = 750,
         .description = COMPOUND_STRING(
             "A small and rare\n"
             "bamboo shoot. Best\n"
             "sold to gourmands."),
-        .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_SELLABLE,
+        .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 30,

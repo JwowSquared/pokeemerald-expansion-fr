@@ -186,11 +186,11 @@ RocketHideout_B2F_Text_MurkrowUnlock:
 @============================================================================================================================================
 
 RocketHideout_B2F_Trigger_PlayerMoveLeft::
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight
 	waitmovement 0
 	return
 RocketHideout_B2F_Trigger_PlayerMoveRight::
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft
 	waitmovement 0
 	return
 
@@ -346,8 +346,8 @@ RocketHideout_B2F_EventScript_DefeatedAriana::
 	applymovement LOCALID_ROCKETHIDEOUT2_LANCE, Common_Movement_WalkUp
 	applymovement LOCALID_ROCKETHIDEOUT2_DRAGONITE, Common_Movement_WalkUp
 	waitmovement 0
-	applymovement LOCALID_ROCKETHIDEOUT2_LANCE, Common_Movement_WalkRight1
-	applymovement LOCALID_ROCKETHIDEOUT2_DRAGONITE, Common_Movement_WalkRight1
+	applymovement LOCALID_ROCKETHIDEOUT2_LANCE, Common_Movement_WalkRight
+	applymovement LOCALID_ROCKETHIDEOUT2_DRAGONITE, Common_Movement_WalkRight
 	waitmovement 0
 	setflag FLAG_HIDE_MAHOGANY_ROCKETS
 	setflag FLAG_HIDE_ROCKETHIDEOUT2_ARIANA_AND_GRUNT
@@ -469,7 +469,7 @@ RocketHideout_B2F_Trigger_Electrode::
 	msgbox RocketHideout_B2F_Text_LanceSide, MSGBOX_DEFAULT
 	closemessage
 	turnobject LOCALID_ROCKETHIDEOUT2_LANCE, DIR_NORTH
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft
 	waitmovement 0
 	release
 	end
@@ -695,14 +695,14 @@ RocketHideout_EventScript_Item_Thief::
 
 RocketHideout_B2F_EventScript_LanceTriggerLeft::
 	lock
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight
 	waitmovement 0
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	goto RocketHideout_B2F_EventScript_Lance
 
 RocketHideout_B2F_EventScript_LanceTriggerRight::
 	lock
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft
 	waitmovement 0
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	goto RocketHideout_B2F_EventScript_Lance

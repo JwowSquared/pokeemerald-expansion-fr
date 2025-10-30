@@ -60,7 +60,7 @@ CianwoodCity_Movement_ChucksWife:
 CianwoodCity_EventScript_Test::
 	lock
 	random 2
-	call_if_eq VAR_RESULT, 1, EventScript_RockSmashHeartscale
+	@ call_if_eq VAR_RESULT, 1, EventScript_RockSmashHeartscale
 	release
 	end
 

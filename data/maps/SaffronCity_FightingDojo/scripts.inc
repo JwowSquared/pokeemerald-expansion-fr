@@ -264,7 +264,7 @@ SaffronCity_FightingDojo_Ability_Continue:
 	closemessage
 	special ChoosePartyMon
 	waitstate
-	special SwitchMonAbility
+	@ special SwitchMonAbility
 	compare VAR_RESULT, TRUE
 	goto_if_eq SaffronCity_FightingDojo_Ability_Finish
 	compare VAR_RESULT, FALSE

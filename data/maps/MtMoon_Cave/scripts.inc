@@ -24,7 +24,7 @@ MtMoon_Cave_EventScript_Silver::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
 	delay 60
 	applymovement2 LOCALID_MTMOON_SILVER MtMoon_Cave_Movement_WalkToPlayer
-	applymovement2 OBJ_EVENT_ID_PLAYER Common_Movement_WalkRight1
+	applymovement2 OBJ_EVENT_ID_PLAYER Common_Movement_WalkRight
 	waitmovement LOCALID_MTMOON_SILVER
 	waitmovement OBJ_EVENT_ID_PLAYER
 	msgbox MtMoon_Cave_Text_Rival_Before, MSGBOX_DEFAULT

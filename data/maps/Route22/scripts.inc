@@ -86,7 +86,7 @@ Route22_EventScript_Scene::
 	applymovement2 OBJ_EVENT_ID_CAMERA, Route22_Movement_CameraPanLeft
 	waitmovement 0
 	delay 30
-	applymovement2 LOCALID_ROUTE22_SILVER, Common_Movement_WalkLeft1
+	applymovement2 LOCALID_ROUTE22_SILVER, Common_Movement_WalkLeft
 	waitmovement 0
 	msgbox Route22_Text_Silver1, MSGBOX_DEFAULT
 	closemessage
@@ -106,7 +106,7 @@ Route22_EventScript_Scene::
 	msgbox Route22_Text_Giovanni2, MSGBOX_DEFAULT
 	closemessage
 	delay 10
-	applymovement2 LOCALID_ROUTE22_SILVER, Common_Movement_WalkLeft1
+	applymovement2 LOCALID_ROUTE22_SILVER, Common_Movement_WalkLeft
 	waitmovement 0
 	msgbox Route22_Text_Silver3, MSGBOX_DEFAULT
 	closemessage
@@ -121,7 +121,7 @@ Route22_EventScript_Scene::
 	msgbox Route22_Text_Silver4, MSGBOX_DEFAULT
 	closemessage
 	delay 30
-	applymovement2 LOCALID_ROUTE22_SILVER, Common_Movement_WalkLeft1
+	applymovement2 LOCALID_ROUTE22_SILVER, Common_Movement_WalkLeft
 	waitmovement 0
 	msgbox Route22_Text_Silver5, MSGBOX_DEFAULT
 	closemessage
@@ -138,7 +138,7 @@ Route22_EventScript_Scene::
 	delay 60
 	msgbox Route22_Text_Silver6, MSGBOX_DEFAULT
 	closemessage
-	applymovement2 LOCALID_ROUTE22_SILVER, Common_Movement_WalkRight1
+	applymovement2 LOCALID_ROUTE22_SILVER, Common_Movement_WalkRight
 	applymovement2 OBJ_EVENT_ID_PLAYER, Route22_Movement_PlayerPushed
 	applymovement2 OBJ_EVENT_ID_FOLLOWER, Route22_Movement_CelebiPush
 	playse SE_LEDGE

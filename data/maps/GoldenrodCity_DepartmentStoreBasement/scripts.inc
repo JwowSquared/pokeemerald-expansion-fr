@@ -138,7 +138,8 @@ GoldenrodCity_DepartmentStoreBasement_EventScript_Item_UltraBall::
 	end
 
 GoldenrodCity_DepartmentStoreBasement_EventScript_Item_ExpShare::
-	finditem ITEM_EXP_SHARE_SMALL
+	@ finditem ITEM_EXP_SHARE_SMALL
+	finditem ITEM_RARE_CANDY
 	end
 
 GoldenrodCity_DepartmentStoreBasement_Movement_Machoke1:

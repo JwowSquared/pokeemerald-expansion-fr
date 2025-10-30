@@ -35,7 +35,7 @@ TohjoFalls_EventScript_GiovanniSceneRight::
 	specialvar VAR_RESULT, CheckCelebi
 	goto_if_eq VAR_RESULT, FALSE, TohjoFalls_GiovanniRoom_CancelScene
 	lock
-	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft1
+	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft
 	waitmovement 0
 	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp
 	waitmovement 0
@@ -45,7 +45,7 @@ TohjoFalls_EventScript_GiovanniSceneLeft::
 	specialvar VAR_RESULT, CheckCelebi
 	goto_if_eq VAR_RESULT, FALSE, TohjoFalls_GiovanniRoom_CancelScene
 	lock
-	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight1
+	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight
 	waitmovement 0
 	applymovement2 OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp
 	waitmovement 0
