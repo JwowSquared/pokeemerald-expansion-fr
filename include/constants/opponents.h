@@ -254,9 +254,9 @@
 #define TRAINER_ALEXIS                      248
 #define TRAINER_JACKI_1                     249
 #define TRAINER_JACKI_2                     250
-#define TRAINER_JACKI_3                     251
-#define TRAINER_JACKI_4                     252
-#define TRAINER_JACKI_5                     253
+#define TRAINER_RIVAL_CHIKORITA_1                     251
+#define TRAINER_RIVAL_CHIKORITA_2                     252
+#define TRAINER_RIVAL_CHIKORITA_3                     253
 #define TRAINER_WALTER_1                    254
 #define TRAINER_MICAH                       255
 #define TRAINER_THOMAS                      256
@@ -561,7 +561,7 @@
 #define TRAINER_JACKSON_2                   555
 #define TRAINER_JACKSON_3                   556
 #define TRAINER_JACKSON_4                   557
-#define TRAINER_JACKSON_5                   558
+#define TRAINER_RIVAL_CYNDAQUIL_1                   558
 #define TRAINER_CATHERINE_1                 559
 #define TRAINER_JENNA                       560
 #define TRAINER_SOPHIA                      561

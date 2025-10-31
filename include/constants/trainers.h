@@ -16,23 +16,25 @@
 #define TRAINER_UNION_ROOM                  3072
 
 #define TRAINER_PIC_HIKER                  0
-#define TRAINER_PIC_AQUA_GRUNT_M           1
+#define TRAINER_PIC_ROCKET_GRUNT_M         1
 #define TRAINER_PIC_POKEMON_BREEDER_F      2
 #define TRAINER_PIC_COOLTRAINER_M          3
 #define TRAINER_PIC_BIRD_KEEPER            4
 #define TRAINER_PIC_COLLECTOR              5
-#define TRAINER_PIC_AQUA_GRUNT_F           6
+#define TRAINER_PIC_ROCKET_GRUNT_F         6
 #define TRAINER_PIC_SWIMMER_M              7
-#define TRAINER_PIC_MAGMA_GRUNT_M          8
+#define TRAINER_PIC_PETREL          8
+
 #define TRAINER_PIC_EXPERT_M               9
-#define TRAINER_PIC_AQUA_ADMIN_M          10
+#define TRAINER_PIC_LEADER_BLAINE 10
 #define TRAINER_PIC_BLACK_BELT            11
-#define TRAINER_PIC_AQUA_ADMIN_F          12
-#define TRAINER_PIC_AQUA_LEADER_ARCHIE    13
+#define TRAINER_PIC_MR_FUJI               12
+
+#define TRAINER_PIC_PROTON    13
 #define TRAINER_PIC_HEX_MANIAC            14
-#define TRAINER_PIC_AROMA_LADY            15
+#define TRAINER_PIC_POLICEMAN            15
 #define TRAINER_PIC_RUIN_MANIAC           16
-#define TRAINER_PIC_INTERVIEWER           17
+#define TRAINER_PIC_FIREBREATHER           17
 #define TRAINER_PIC_TUBER_F               18
 #define TRAINER_PIC_TUBER_M               19
 #define TRAINER_PIC_COOLTRAINER_F         20
@@ -41,7 +43,7 @@
 #define TRAINER_PIC_RICH_BOY              23
 #define TRAINER_PIC_EXPERT_F              24
 #define TRAINER_PIC_POKEMANIAC            25
-#define TRAINER_PIC_MAGMA_GRUNT_F         26
+#define TRAINER_PIC_ARIANA         26
 #define TRAINER_PIC_GUITARIST             27
 #define TRAINER_PIC_KINDLER               28
 #define TRAINER_PIC_CAMPER                29
@@ -51,18 +53,18 @@
 #define TRAINER_PIC_PSYCHIC_M             33
 #define TRAINER_PIC_PSYCHIC_F             34
 #define TRAINER_PIC_GENTLEMAN             35
-#define TRAINER_PIC_ELITE_FOUR_SIDNEY     36
-#define TRAINER_PIC_ELITE_FOUR_PHOEBE     37
-#define TRAINER_PIC_ELITE_FOUR_GLACIA     38
-#define TRAINER_PIC_ELITE_FOUR_DRAKE      39
-#define TRAINER_PIC_LEADER_ROXANNE        40
-#define TRAINER_PIC_LEADER_BRAWLY         41
-#define TRAINER_PIC_LEADER_WATTSON        42
-#define TRAINER_PIC_LEADER_FLANNERY       43
-#define TRAINER_PIC_LEADER_NORMAN         44
-#define TRAINER_PIC_LEADER_WINONA         45
-#define TRAINER_PIC_LEADER_TATE_AND_LIZA  46
-#define TRAINER_PIC_LEADER_JUAN           47
+#define TRAINER_PIC_ELITE_FOUR_WILL     36
+#define TRAINER_PIC_ELITE_FOUR_KOGA     37
+#define TRAINER_PIC_ELITE_FOUR_BRUNO     38
+#define TRAINER_PIC_ELITE_FOUR_KAREN      39
+#define TRAINER_PIC_LEADER_FALKNER        40
+#define TRAINER_PIC_LEADER_BUGSY         41
+#define TRAINER_PIC_LEADER_WHITNEY        42
+#define TRAINER_PIC_LEADER_MORTY       43
+#define TRAINER_PIC_LEADER_JASMINE         44
+#define TRAINER_PIC_LEADER_CHUCK         45
+#define TRAINER_PIC_LEADER_PRYCE  46
+#define TRAINER_PIC_LEADER_CLAIR           47
 #define TRAINER_PIC_SCHOOL_KID_M          48
 #define TRAINER_PIC_SCHOOL_KID_F          49
 #define TRAINER_PIC_SR_AND_JR             50
@@ -108,7 +110,11 @@
 #define TRAINER_PIC_LEAF                  90
 #define TRAINER_PIC_RS_BRENDAN            91
 #define TRAINER_PIC_RS_MAY                92
-#define TRAINER_PIC_COUNT                 93
+#define TRAINER_PIC_NURSE                 93
+#define TRAINER_PIC_LEADER_TATE           94 
+#define TRAINER_PIC_LEADER_LIZA           95  
+#define TRAINER_PIC_AROMA_LADY            96
+#define TRAINER_PIC_COUNT                 97  
 
 // The player back pics are assumed to alternate according to the gender values (MALE/FEMALE)
 #define TRAINER_BACK_PIC_BRENDAN                0
@@ -153,11 +159,11 @@
 #define FACILITY_CLASS_PSYCHIC_M             0x1e
 #define FACILITY_CLASS_PSYCHIC_F             0x1f
 #define FACILITY_CLASS_GENTLEMAN             0x20
-#define FACILITY_CLASS_ELITE_FOUR_SIDNEY     0x21
-#define FACILITY_CLASS_ELITE_FOUR_PHOEBE     0x22
-#define FACILITY_CLASS_LEADER_ROXANNE        0x23
-#define FACILITY_CLASS_LEADER_BRAWLY         0x24
-#define FACILITY_CLASS_LEADER_TATE_AND_LIZA  0x25
+#define FACILITY_CLASS_ELITE_FOUR_WILL     0x21
+#define FACILITY_CLASS_ELITE_FOUR_KOGA     0x22
+#define FACILITY_CLASS_LEADER_FALKNER        0x23
+#define FACILITY_CLASS_LEADER_BUGSY         0x24
+#define FACILITY_CLASS_LEADER_PRYCE  0x25
 #define FACILITY_CLASS_SCHOOL_KID_M          0x26
 #define FACILITY_CLASS_SCHOOL_KID_F          0x27
 #define FACILITY_CLASS_SR_AND_JR             0x28
@@ -202,6 +208,7 @@
 #define FACILITY_CLASS_LEAF                  0x4f
 #define FACILITY_CLASS_RS_BRENDAN            0x50
 #define FACILITY_CLASS_RS_MAY                0x51
+
 
 #define FACILITY_CLASSES_COUNT               0x52
 
@@ -304,7 +311,7 @@ enum TrainerClassID
     TRAINER_CLASS_HEX_MANIAC,
     TRAINER_CLASS_AROMA_LADY,
     TRAINER_CLASS_RUIN_MANIAC,
-    TRAINER_CLASS_INTERVIEWER,
+    TRAINER_CLASS_POLICEMAN,
     TRAINER_CLASS_TUBER_F,
     TRAINER_CLASS_TUBER_M,
     TRAINER_CLASS_LADY,

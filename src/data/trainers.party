@@ -97,7 +97,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_AQUA_HIDEOUT_1 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -110,7 +110,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_AQUA_HIDEOUT_2 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -127,7 +127,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_AQUA_HIDEOUT_3 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -140,7 +140,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_AQUA_HIDEOUT_4 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -153,7 +153,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_1 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -166,7 +166,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_2 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -179,7 +179,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_3 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -225,7 +225,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_PETALBURG_WOODS ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -290,7 +290,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_4 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt F
+Pic: Rocket Grunt F
 Gender: Female
 Music: Aqua
 Double Battle: No
@@ -316,7 +316,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_RUSTURF_TUNNEL ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -329,7 +329,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_WEATHER_INST_1 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -346,7 +346,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_WEATHER_INST_2 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -363,7 +363,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_WEATHER_INST_3 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -384,7 +384,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MUSEUM_1 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -397,7 +397,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MUSEUM_2 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -414,7 +414,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SPACE_CENTER_1 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -427,7 +427,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MT_PYRE_1 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -440,7 +440,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MT_PYRE_2 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -453,7 +453,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MT_PYRE_3 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -470,7 +470,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_WEATHER_INST_4 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt F
+Pic: Rocket Grunt F
 Gender: Female
 Music: Aqua
 Double Battle: No
@@ -483,7 +483,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_AQUA_HIDEOUT_5 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt F
+Pic: Rocket Grunt F
 Gender: Female
 Music: Aqua
 Double Battle: No
@@ -496,7 +496,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_AQUA_HIDEOUT_6 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt F
+Pic: Rocket Grunt F
 Gender: Female
 Music: Aqua
 Double Battle: No
@@ -526,7 +526,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_MATT ===
 Name: MATT
 Class: Aqua Admin
-Pic: Aqua Admin M
+Pic: Petrel
 Gender: Male
 Music: Aqua
 Items: Super Potion
@@ -557,7 +557,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_SHELLY_WEATHER_INSTITUTE ===
 Name: SHELLY
 Class: Aqua Admin
-Pic: Aqua Admin F
+Pic: Ariana
 Gender: Female
 Music: Aqua
 Double Battle: No
@@ -574,7 +574,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_SHELLY_SEAFLOOR_CAVERN ===
 Name: SHELLY
 Class: Aqua Admin
-Pic: Aqua Admin F
+Pic: Ariana
 Gender: Female
 Music: Aqua
 Double Battle: No
@@ -591,7 +591,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_ARCHIE ===
 Name: ARCHIE
 Class: Aqua Leader
-Pic: Aqua Leader Archie
+Pic: Ariana
 Gender: Male
 Music: Aqua
 Items: Super Potion / Super Potion
@@ -924,8 +924,8 @@ IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 === TRAINER_GABBY_AND_TY_1 ===
 Name: GABBY & TY
-Class: Interviewer
-Pic: Interviewer
+Class: Policeman
+Pic: Policeman
 Gender: Male
 Music: Interviewer
 Double Battle: Yes
@@ -941,8 +941,8 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_GABBY_AND_TY_2 ===
 Name: GABBY & TY
-Class: Interviewer
-Pic: Interviewer
+Class: Policeman
+Pic: Policeman
 Gender: Male
 Music: Interviewer
 Double Battle: Yes
@@ -958,8 +958,8 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_GABBY_AND_TY_3 ===
 Name: GABBY & TY
-Class: Interviewer
-Pic: Interviewer
+Class: Policeman
+Pic: Policeman
 Gender: Male
 Music: Interviewer
 Double Battle: Yes
@@ -975,8 +975,8 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_GABBY_AND_TY_4 ===
 Name: GABBY & TY
-Class: Interviewer
-Pic: Interviewer
+Class: Policeman
+Pic: Policeman
 Gender: Male
 Music: Interviewer
 Double Battle: Yes
@@ -992,8 +992,8 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 === TRAINER_GABBY_AND_TY_5 ===
 Name: GABBY & TY
-Class: Interviewer
-Pic: Interviewer
+Class: Policeman
+Pic: Policeman
 Gender: Male
 Music: Interviewer
 Double Battle: Yes
@@ -1009,8 +1009,8 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 === TRAINER_GABBY_AND_TY_6 ===
 Name: GABBY & TY
-Class: Interviewer
-Pic: Interviewer
+Class: Policeman
+Pic: Policeman
 Gender: Male
 Music: Interviewer
 Double Battle: Yes
@@ -2156,7 +2156,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_GRUNT_SPACE_CENTER_2 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -2668,7 +2668,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MT_CHIMNEY_1 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt F
+Pic: Ariana
 Gender: Female
 Music: Magma
 Double Battle: No
@@ -3381,7 +3381,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_GRUNT_AQUA_HIDEOUT_7 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt F
+Pic: Rocket Grunt F
 Gender: Female
 Music: Aqua
 Double Battle: No
@@ -3398,7 +3398,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_AQUA_HIDEOUT_8 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -4395,7 +4395,7 @@ Lunatone
 Level: 34
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
-=== TRAINER_JACKI_3 ===
+=== TRAINER_RIVAL_CHIKORITA_1 ===
 Name: JACKI
 Class: Psychic
 Pic: Psychic F
@@ -4412,52 +4412,92 @@ Lunatone
 Level: 37
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
-=== TRAINER_JACKI_4 ===
-Name: JACKI
-Class: Psychic
-Pic: Psychic F
-Gender: Female
-Music: Intense
-Double Battle: No
-AI: Check Bad Move
-
-Kadabra
-Level: 40
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-
-Lunatone
-Level: 40
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-
-=== TRAINER_JACKI_5 ===
-Name: JACKI
-Class: Psychic
-Pic: Psychic F
-Gender: Female
-Music: Intense
-Double Battle: No
-AI: Check Bad Move
-
-Lunatone
-Level: 43
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Alakazam
-Level: 43
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-=== TRAINER_WALTER_1 ===
-Name: WALTER
-Class: Gentleman
-Pic: Gentleman
+=== TRAINER_RIVAL_CHIKORITA_1 ===
+Name: ???
+Class: Rival
+Pic: Silver
 Gender: Male
-Music: Rich
+Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Manectric
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Chikorita
+Level: 5
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+=== TRAINER_RIVAL_CHIKORITA_2 ===
+Name: Silver
+Class: Rival
+Pic: Silver
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+
+Zubat
+Level: 15
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Absorb
+- Supersonic
+- Poison Sting
+- Astonish
+
+Larvitar
+Level: 16
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bite
+- Rock Throw
+- Screech
+- Sandstorm
+
+Bayleef
+Level: 18
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Razor Leaf
+- Reflect
+- Poison Powder
+- Tackle
+
+=== TRAINER_RIVAL_CHIKORITA_3 ===
+Name: Silver
+Class: Rival
+Pic: Silver
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+
+Larvitar
+Level: 22
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bite
+- Rock Throw
+- Screech
+- Sandstorm
+
+Remoraid
+Level: 23
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bubble Beam
+- Aurora Beam
+- Psybeam
+- Lock On
+
+Golbat
+Level: 22
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bite
+- Confuse Ray
+- Poison Sting
+- Gust
+
+Bayleef
+Level: 24
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Mega Drain
+- Razor Leaf
+- Tackle
+- Leech Seed
 
 === TRAINER_MICAH ===
 Name: MICAH
@@ -4587,7 +4627,7 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 === TRAINER_SIDNEY ===
 Name: SIDNEY
 Class: Elite Four
-Pic: Elite Four Sidney
+Pic: Elite Four Will
 Gender: Male
 Music: Elite Four
 Items: Full Restore / Full Restore
@@ -4638,7 +4678,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_PHOEBE ===
 Name: PHOEBE
 Class: Elite Four
-Pic: Elite Four Phoebe
+Pic: Elite Four Koga
 Gender: Female
 Music: Elite Four
 Items: Full Restore / Full Restore
@@ -4689,7 +4729,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_GLACIA ===
 Name: GLACIA
 Class: Elite Four
-Pic: Elite Four Glacia
+Pic: Elite Four Bruno
 Gender: Female
 Music: Elite Four
 Items: Full Restore / Full Restore
@@ -4740,7 +4780,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_DRAKE ===
 Name: DRAKE
 Class: Elite Four
-Pic: Elite Four Drake
+Pic: Elite Four Bruno
 Gender: Male
 Music: Elite Four
 Items: Full Restore / Full Restore
@@ -4791,7 +4831,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_ROXANNE_1 ===
 Name: ROXANNE
 Class: Leader
-Pic: Leader Roxanne
+Pic: Leader Falkner
 Gender: Female
 Music: Female
 Items: Potion / Potion
@@ -4825,7 +4865,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_BRAWLY_1 ===
 Name: BRAWLY
 Class: Leader
-Pic: Leader Brawly
+Pic: Leader Bugsy
 Gender: Male
 Music: Male
 Items: Super Potion / Super Potion
@@ -4859,7 +4899,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_WATTSON_1 ===
 Name: WATTSON
 Class: Leader
-Pic: Leader Wattson
+Pic: Leader Whitney
 Gender: Male
 Music: Male
 Items: Super Potion / Super Potion
@@ -4901,7 +4941,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_FLANNERY_1 ===
 Name: FLANNERY
 Class: Leader
-Pic: Leader Flannery
+Pic: Leader Morty
 Gender: Female
 Music: Female
 Items: Hyper Potion / Hyper Potion
@@ -4943,7 +4983,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_NORMAN_1 ===
 Name: NORMAN
 Class: Leader
-Pic: Leader Norman
+Pic: Leader Jasmine
 Gender: Male
 Music: Male
 Items: Hyper Potion / Hyper Potion
@@ -4985,7 +5025,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_WINONA_1 ===
 Name: WINONA
 Class: Leader
-Pic: Leader Winona
+Pic: Leader Chuck
 Gender: Female
 Music: Female
 Items: Hyper Potion / Hyper Potion
@@ -5035,7 +5075,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_TATE_AND_LIZA_1 ===
 Name: TATE&LIZA
 Class: Leader
-Pic: Leader Tate And Liza
+Pic: Leader Pryce
 Gender: Male
 Music: Female
 Items: Hyper Potion / Hyper Potion / Hyper Potion / Hyper Potion
@@ -5077,7 +5117,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_JUAN_1 ===
 Name: JUAN
 Class: Leader
-Pic: Leader Juan
+Pic: Leader Clair
 Gender: Male
 Music: Male
 Items: Hyper Potion / Hyper Potion
@@ -10322,7 +10362,7 @@ Breloom
 Level: 37
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
-=== TRAINER_JACKSON_5 ===
+=== TRAINER_RIVAL_CYNDAQUIL_1 ===
 Name: JACKSON
 Class: Pkmn Ranger
 Pic: Pokemon Ranger M
@@ -10486,7 +10526,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_5 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -10503,7 +10543,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_GRUNT_UNUSED ===
 Name: GRUNT
 Class: Team Magma
-Pic: Aqua Grunt F
+Pic: Rocket Grunt F
 Gender: Female
 Music: Aqua
 Double Battle: No
@@ -10520,7 +10560,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MT_PYRE_4 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt F
+Pic: Rocket Grunt F
 Gender: Female
 Music: Aqua
 Double Battle: No
@@ -10537,7 +10577,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_JAGGED_PASS ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -10672,7 +10712,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MT_CHIMNEY_2 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -10763,7 +10803,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SPACE_CENTER_3 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt F
+Pic: Ariana
 Gender: Female
 Music: Magma
 Double Battle: No
@@ -10780,7 +10820,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SPACE_CENTER_4 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -10793,7 +10833,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SPACE_CENTER_5 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -10806,7 +10846,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SPACE_CENTER_6 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -10819,7 +10859,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SPACE_CENTER_7 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -10909,7 +10949,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_WEATHER_INST_5 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt F
+Pic: Rocket Grunt F
 Gender: Female
 Music: Aqua
 Double Battle: No
@@ -13270,7 +13310,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_1 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13283,7 +13323,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_2 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13296,7 +13336,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_3 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13309,7 +13349,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_4 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13326,7 +13366,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_5 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13343,7 +13383,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_6 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13356,7 +13396,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_7 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13369,7 +13409,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_8 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13382,7 +13422,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_9 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13395,7 +13435,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_10 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13408,7 +13448,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_11 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13421,7 +13461,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_12 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13434,7 +13474,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_13 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Rocket Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13447,7 +13487,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_14 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt F
+Pic: Ariana
 Gender: Female
 Music: Magma
 Double Battle: No
@@ -13460,7 +13500,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_15 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt F
+Pic: Ariana
 Gender: Female
 Music: Magma
 Double Battle: No
@@ -13473,7 +13513,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_16 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt F
+Pic: Ariana
 Gender: Female
 Music: Magma
 Double Battle: No
@@ -14156,7 +14196,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_ROXANNE_2 ===
 Name: ROXANNE
 Class: Leader
-Pic: Leader Roxanne
+Pic: Leader Falkner
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -14198,7 +14238,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_ROXANNE_3 ===
 Name: ROXANNE
 Class: Leader
-Pic: Leader Roxanne
+Pic: Leader Falkner
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -14248,7 +14288,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_ROXANNE_4 ===
 Name: ROXANNE
 Class: Leader
-Pic: Leader Roxanne
+Pic: Leader Falkner
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -14298,7 +14338,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_ROXANNE_5 ===
 Name: ROXANNE
 Class: Leader
-Pic: Leader Roxanne
+Pic: Leader Falkner
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -14356,7 +14396,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_BRAWLY_2 ===
 Name: BRAWLY
 Class: Leader
-Pic: Leader Brawly
+Pic: Leader Bugsy
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -14398,7 +14438,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_BRAWLY_3 ===
 Name: BRAWLY
 Class: Leader
-Pic: Leader Brawly
+Pic: Leader Bugsy
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -14440,7 +14480,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_BRAWLY_4 ===
 Name: BRAWLY
 Class: Leader
-Pic: Leader Brawly
+Pic: Leader Bugsy
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -14490,7 +14530,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_BRAWLY_5 ===
 Name: BRAWLY
 Class: Leader
-Pic: Leader Brawly
+Pic: Leader Bugsy
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -14548,7 +14588,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_WATTSON_2 ===
 Name: WATTSON
 Class: Leader
-Pic: Leader Wattson
+Pic: Leader Whitney
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -14590,7 +14630,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_WATTSON_3 ===
 Name: WATTSON
 Class: Leader
-Pic: Leader Wattson
+Pic: Leader Whitney
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -14640,7 +14680,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_WATTSON_4 ===
 Name: WATTSON
 Class: Leader
-Pic: Leader Wattson
+Pic: Leader Whitney
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -14690,7 +14730,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_WATTSON_5 ===
 Name: WATTSON
 Class: Leader
-Pic: Leader Wattson
+Pic: Leader Whitney
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -14748,7 +14788,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_FLANNERY_2 ===
 Name: FLANNERY
 Class: Leader
-Pic: Leader Flannery
+Pic: Leader Morty
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -14790,7 +14830,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_FLANNERY_3 ===
 Name: FLANNERY
 Class: Leader
-Pic: Leader Flannery
+Pic: Leader Morty
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -14840,7 +14880,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_FLANNERY_4 ===
 Name: FLANNERY
 Class: Leader
-Pic: Leader Flannery
+Pic: Leader Morty
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -14898,7 +14938,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_FLANNERY_5 ===
 Name: FLANNERY
 Class: Leader
-Pic: Leader Flannery
+Pic: Leader Morty
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -14956,7 +14996,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_NORMAN_2 ===
 Name: NORMAN
 Class: Leader
-Pic: Leader Norman
+Pic: Leader Jasmine
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -14998,7 +15038,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_NORMAN_3 ===
 Name: NORMAN
 Class: Leader
-Pic: Leader Norman
+Pic: Leader Jasmine
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -15048,7 +15088,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_NORMAN_4 ===
 Name: NORMAN
 Class: Leader
-Pic: Leader Norman
+Pic: Leader Jasmine
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -15098,7 +15138,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_NORMAN_5 ===
 Name: NORMAN
 Class: Leader
-Pic: Leader Norman
+Pic: Leader Jasmine
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -15156,7 +15196,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_WINONA_2 ===
 Name: WINONA
 Class: Leader
-Pic: Leader Winona
+Pic: Leader Chuck
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -15206,7 +15246,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_WINONA_3 ===
 Name: WINONA
 Class: Leader
-Pic: Leader Winona
+Pic: Leader Chuck
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -15264,7 +15304,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_WINONA_4 ===
 Name: WINONA
 Class: Leader
-Pic: Leader Winona
+Pic: Leader Chuck
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -15322,7 +15362,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_WINONA_5 ===
 Name: WINONA
 Class: Leader
-Pic: Leader Winona
+Pic: Leader Chuck
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -15380,7 +15420,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_TATE_AND_LIZA_2 ===
 Name: TATE&LIZA
 Class: Leader
-Pic: Leader Tate And Liza
+Pic: Leader Pryce
 Gender: Male
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -15430,7 +15470,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_TATE_AND_LIZA_3 ===
 Name: TATE&LIZA
 Class: Leader
-Pic: Leader Tate And Liza
+Pic: Leader Pryce
 Gender: Male
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -15488,7 +15528,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_TATE_AND_LIZA_4 ===
 Name: TATE&LIZA
 Class: Leader
-Pic: Leader Tate And Liza
+Pic: Leader Pryce
 Gender: Male
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -15546,7 +15586,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_TATE_AND_LIZA_5 ===
 Name: TATE&LIZA
 Class: Leader
-Pic: Leader Tate And Liza
+Pic: Leader Pryce
 Gender: Male
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -15604,7 +15644,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_JUAN_2 ===
 Name: JUAN
 Class: Leader
-Pic: Leader Juan
+Pic: Leader Clair
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -15654,7 +15694,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_JUAN_3 ===
 Name: JUAN
 Class: Leader
-Pic: Leader Juan
+Pic: Leader Clair
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -15704,7 +15744,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_JUAN_4 ===
 Name: JUAN
 Class: Leader
-Pic: Leader Juan
+Pic: Leader Clair
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -15762,7 +15802,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_JUAN_5 ===
 Name: JUAN
 Class: Leader
-Pic: Leader Juan
+Pic: Leader Clair
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore

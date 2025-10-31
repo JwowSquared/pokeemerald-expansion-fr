@@ -13138,8 +13138,8 @@ const struct Item gItemsInfo[] =
 
     [ITEM_MYSTERY_EGG] =
     {
-        .name = ITEM_NAME("Key to Room 2"),
-        .pluralName = ITEM_PLURAL_NAME("Keys to Room 2"),
+        .name = ITEM_NAME("Mystery Egg"),
+        .pluralName = ITEM_PLURAL_NAME("Mystery Eggs"),
         .price = 0,
         .description = sKeyToRoomDesc,
         .importance = 1,
