@@ -66,7 +66,7 @@ static const struct SpriteFrameImage sPicTable_Girl1[] = {
 // };
 
 static const struct SpriteFrameImage sPicTable_LittleBoy[] = {
-    overworld_ascending_frames(gObjectEventPic_LittleBoy, 2, 2),
+    overworld_ascending_frames(gObjectEventPic_LittleBoy, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_LittleGirl[] = {
@@ -153,15 +153,7 @@ static const struct SpriteFrameImage sPicTable_LinkReceptionist[] = {
 };
 
 static const struct SpriteFrameImage sPicTable_OldMan[] = {
-    overworld_frame(gObjectEventPic_OldMan, 2, 4, 0),
-    overworld_frame(gObjectEventPic_OldMan, 2, 4, 1),
-    overworld_frame(gObjectEventPic_OldMan, 2, 4, 2),
-    overworld_frame(gObjectEventPic_OldMan, 2, 4, 0),
-    overworld_frame(gObjectEventPic_OldMan, 2, 4, 0),
-    overworld_frame(gObjectEventPic_OldMan, 2, 4, 1),
-    overworld_frame(gObjectEventPic_OldMan, 2, 4, 1),
-    overworld_frame(gObjectEventPic_OldMan, 2, 4, 2),
-    overworld_frame(gObjectEventPic_OldMan, 2, 4, 2),
+    overworld_ascending_frames(gObjectEventPic_OldMan, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_OldWoman[] = {
@@ -1677,24 +1669,7 @@ static const struct SpriteFrameImage sPicTable_WorkerM[] = {
 
 static const struct SpriteFrameImage sPicTable_Policeman[] = {
 
-    overworld_frame(gObjectEventPic_Policeman, 2, 4, 0),
-
-    overworld_frame(gObjectEventPic_Policeman, 2, 4, 1),
-
-    overworld_frame(gObjectEventPic_Policeman, 2, 4, 2),
-
-    overworld_frame(gObjectEventPic_Policeman, 2, 4, 3),
-
-    overworld_frame(gObjectEventPic_Policeman, 2, 4, 4),
-
-    overworld_frame(gObjectEventPic_Policeman, 2, 4, 5),
-
-    overworld_frame(gObjectEventPic_Policeman, 2, 4, 6),
-
-    overworld_frame(gObjectEventPic_Policeman, 2, 4, 7),
-
-    overworld_frame(gObjectEventPic_Policeman, 2, 4, 8),
-
+    overworld_ascending_frames(gObjectEventPic_Policeman, 2, 4)
 };
 
 
@@ -1997,23 +1972,7 @@ static const struct SpriteFrameImage sPicTable_SwimmerF_Land[] = {
 
 static const struct SpriteFrameImage sPicTable_ScientistM[] = {
 
-    overworld_frame(gObjectEventPic_ScientistM, 2, 4, 0),
-
-    overworld_frame(gObjectEventPic_ScientistM, 2, 4, 1),
-
-    overworld_frame(gObjectEventPic_ScientistM, 2, 4, 2),
-
-    overworld_frame(gObjectEventPic_ScientistM, 2, 4, 3),
-
-    overworld_frame(gObjectEventPic_ScientistM, 2, 4, 4),
-
-    overworld_frame(gObjectEventPic_ScientistM, 2, 4, 5),
-
-    overworld_frame(gObjectEventPic_ScientistM, 2, 4, 6),
-
-    overworld_frame(gObjectEventPic_ScientistM, 2, 4, 7),
-
-    overworld_frame(gObjectEventPic_ScientistM, 2, 4, 8),
+    overworld_ascending_frames(gObjectEventPic_ScientistM, 2, 4),
 
 };
 

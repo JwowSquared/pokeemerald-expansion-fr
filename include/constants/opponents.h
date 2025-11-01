@@ -679,7 +679,7 @@
 #define TRAINER_RUBEN                       671
 #define TRAINER_KOJI_1                      672
 #define TRAINER_WAYNE                       673
-#define TRAINER_AIDAN                       674
+#define TRAINER_ANDY                       674
 #define TRAINER_REED                        675
 #define TRAINER_TISHA                       676
 #define TRAINER_TORI_AND_TIA                677
@@ -765,7 +765,7 @@
 #define TRAINER_ARNIE                       757
 #define TRAINER_MAKAYLA                     758
 #define TRAINER_NOB                      759
-#define TRAINER_DAYTON                      760
+#define TRAINER_JOHN                      760
 #define TRAINER_RACHEL                      761
 #define TRAINER_LEONEL                      762
 #define TRAINER_ETO                      763
