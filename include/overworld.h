@@ -47,6 +47,11 @@ struct LinkPlayerObjectEvent
     u8 movementMode;
 };
 
+enum {
+    REGION_JOHTO2,
+    REGION_KANTO2
+};
+
 // Exported RAM declarations
 extern struct WarpData gLastUsedWarp;
 extern struct LinkPlayerObjectEvent gLinkPlayerObjectEvents[4];

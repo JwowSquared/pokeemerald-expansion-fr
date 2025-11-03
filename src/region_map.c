@@ -797,6 +797,46 @@ void ShowRegionMapForPokedexAreaScreen(struct RegionMap *regionMap)
     sRegionMap->playerIconSpritePosY = sRegionMap->cursorPosY;
 }
 
+
+static void GetMapSecRectFromLayout(u16 mapSecId, u16 *x, u16 *y, u16 *width, u16 *height)
+{
+    u16 minx = MAP_WIDTH,  miny = MAP_HEIGHT;
+    u16 maxx = 0,          maxy = 0;
+    bool32 found = FALSE;
+
+    for (u16 yy = 0; yy < MAP_HEIGHT; yy++)
+    {
+        for (u16 xx = 0; xx < MAP_WIDTH; xx++)
+        {
+            if (sActiveRegionLayout[yy][xx] == mapSecId)
+            {
+                found = TRUE;
+                if (xx < minx) minx = xx;
+                if (yy < miny) miny = yy;
+                if (xx > maxx) maxx = xx;
+                if (yy > maxy) maxy = yy;
+            }
+        }
+    }
+
+    if (found)
+    {
+        *x = minx;
+        *y = miny;
+        *width  = (maxx - minx) + 1;
+        *height = (maxy - miny) + 1;
+    }
+    else
+    {
+        // Fallback to entries table if the section isn't present on this layout.
+        const struct RegionMapLocation *tbl = sActiveEntries ? sActiveEntries : gRegionMapEntries;
+        *x = tbl[mapSecId].x;
+        *y = tbl[mapSecId].y;
+        *width  = tbl[mapSecId].width;
+        *height = tbl[mapSecId].height;
+    }
+}
+
 bool8 LoadRegionMapGfx(void)
 {
     switch (sRegionMap->initStep)
@@ -1893,10 +1933,7 @@ u8 *GetMapNameHandleAquaHideout(u8 *dest, u16 mapSecId)
 
 static void GetMapSecDimensions(u16 mapSecId, u16 *x, u16 *y, u16 *width, u16 *height)
 {
-    *x = gRegionMapEntries[mapSecId].x;
-    *y = gRegionMapEntries[mapSecId].y;
-    *width = gRegionMapEntries[mapSecId].width;
-    *height = gRegionMapEntries[mapSecId].height;
+    GetMapSecRectFromLayout(mapSecId, x, y, width, height);
 }
 
 bool8 IsRegionMapZoomed(void)

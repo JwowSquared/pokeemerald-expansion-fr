@@ -1,15 +1,27 @@
 # Pokeemerald-Expansion Changelogs
 
--2025-10-22
+- Masterlist todo:
 
-- Attempting to add New Bark Town into project. New Bark Town needs to fix connect to left and right Routes and also random connects to Tin tower (?)
-  - Fix for: Connection for New Bark, need to add in new sprites (trainer front/back, OWs)
-    - Music
-    - Intro background is all fugged up
-    - Need to do intro in general
-    - Door animatiom
-    - Town Map
-    - battle transitions
+  - Intro background, text, custom options
+  - Town Map
+  - battle transitions (mugshot, custom transition animation, etc)
+  - Day and night encounters (i believe pokeemerald is configured for 4 times of day but we only want day and night)
+  - Sliding Puzzle
+  - Bug catching contest
+  - Item description, sprites
+- 2025-11-03
+
+  - Added sprites, music, door animation, trainers, wild encounters, maps from HnS
+
+2025-10-22
+
+- Attempting to add New Bark Town into project. New Bark Town needs to fix connect to left and right Routes and also random connects to Tin tower (?))
+
+  - Intro background is all fugged up
+  - Need to do intro in general
+  - Door animatiom
+  - Town Map
+  - battle transitions
 
 ## 1.10.x
 
