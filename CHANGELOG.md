@@ -3,15 +3,18 @@
 - Masterlist todo:
 
   - Intro background, text, custom options
-  - Town Map
   - battle transitions (mugshot, custom transition animation, etc)
+  - Battle Backgrounds
+  - Updated battle interface
   - Day and night encounters (i believe pokeemerald is configured for 4 times of day but we only want day and night)
   - Sliding Puzzle
   - Bug catching contest
   - Item description, sprites
+  - Pokedex Area Map
 - 2025-11-03
 
   - Added sprites, music, door animation, trainers, wild encounters, maps from HnS
+  - Fixed Region Map
 
 2025-10-22
 
