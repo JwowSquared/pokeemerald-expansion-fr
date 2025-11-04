@@ -27,6 +27,9 @@
 #define ABILITY_COLOR_VALUE               2 //The color of the ability name. Defaults to Red.
 #define BACKGROUND_COLOR_VALUE            2 //The color of the background. Defaults to Gold.
 
+#define P_SUMMARY_SCREEN_SHOW_CONTEST_MOVES  FALSE //If FALSE, the contest moves page will be hidden in the summary screen.
+
+
 /* 
 LETTER GRADE GUIDE:
 
