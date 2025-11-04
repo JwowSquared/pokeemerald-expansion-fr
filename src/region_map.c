@@ -20,7 +20,6 @@
 #include "field_specials.h"
 #include "fldeff.h"
 #include "region_map.h"
-#include "decompress.h"
 #include "constants/region_map_sections.h"
 #include "heal_location.h"
 #include "constants/field_specials.h"
@@ -28,6 +27,7 @@
 #include "constants/map_types.h"
 #include "constants/rgb.h"
 #include "constants/weather.h"
+#include "constants/flags.h"
 
 /*
  *  This file handles region maps generally, and the map used when selecting a fly destination.
@@ -48,8 +48,12 @@
 
 #define FLYDESTICON_RED_OUTLINE 6
 
-#include "data/region_map/region_map_entries.h"
 
+#include "data/region_map/region_map_entries.h"        // defines gRegionMapEntries (JK)
+
+// ✅ each of these must DEFINE its own array:
+//    sRegionMap_MapSectionLayout_JK[15][28]
+//    sRegionMap_MapSectionLayout_Johto[15][28]
 #include "data/region_map/region_map_layout.h"
 #include "data/region_map/region_map_layout_johto.h"
 
@@ -163,6 +167,7 @@ const struct RegionMapLocation gRegionMapEntries_Johto[] = {
     [MAPSEC_SS_AQUA] = { 9, 14, 10, 1, sMapName_S_S__AQUA},
     [MAPSEC_EMBEDDED_TOWER] = { 1, 10, 1, 1, sMapName_EMBEDDED_TOWER},
     [MAPSEC_OLIVINE_LIGHTHOUSE] = { 3, 6, 1, 1, sMapName_LIGHTHOUSE},
+    [MAPSEC_TRAINER_HILL] = { 2, 5, 1, 1, sMapName_},
     [MAPSEC_BATTLE_FRONTIER] = { 1, 17, 1, 1, sMapName_},
     [MAPSEC_FORTREE_CITY] = { 1, 17, 1, 1, sMapName_},
     [MAPSEC_LILYCOVE_CITY] = { 2, 17, 1, 1, sMapName_},
@@ -171,18 +176,10 @@ const struct RegionMapLocation gRegionMapEntries_Johto[] = {
 };
 
 
-
 enum {
     TAG_CURSOR,
     TAG_PLAYER_ICON,
     TAG_FLY_ICON,
-};
-
-// Window IDs for the fly map
-enum {
-    WIN_MAPSEC_NAME,
-    WIN_MAPSEC_NAME_TALL, // For fly destinations with subtitles (just Ever Grande)
-    WIN_FLY_TO_WHERE,
 };
 
 struct MultiNameFlyDest
@@ -242,18 +239,15 @@ static void CB_HandleFlyMapInput(void);
 static void CB_ExitFlyMap(void);
 
 static const u16 sRegionMapCursorPal[] = INCBIN_U16("graphics/pokenav/region_map/cursor.gbapal");
-static const u32 sRegionMapCursorSmallGfxLZ[] = INCBIN_U32("graphics/pokenav/region_map/cursor_small.4bpp.smol");
-static const u32 sRegionMapCursorLargeGfxLZ[] = INCBIN_U32("graphics/pokenav/region_map/cursor_large.4bpp.smol");
+static const u32 sRegionMapCursorSmallGfxLZ[] = INCBIN_U32("graphics/pokenav/region_map/cursor_small.4bpp.lz");
+static const u32 sRegionMapCursorLargeGfxLZ[] = INCBIN_U32("graphics/pokenav/region_map/cursor_large.4bpp.lz");
 static const u16 sRegionMapBg_Pal[] = INCBIN_U16("graphics/pokenav/region_map/map.gbapal");
-static const u32 sRegionMapBg_GfxLZ[] = INCBIN_U32("graphics/pokenav/region_map/map.8bpp.smol");
-static const u32 sRegionMapBg_TilemapLZ[] = INCBIN_U32("graphics/pokenav/region_map/map.bin.smolTM");
+static const u32 sRegionMapBg_GfxLZ[] = INCBIN_U32("graphics/pokenav/region_map/map.8bpp.lz");
+static const u32 sRegionMapBg_TilemapLZ[] = INCBIN_U32("graphics/pokenav/region_map/map.bin.lz");
 static const u16 sRegionMapPlayerIcon_BrendanPal[] = INCBIN_U16("graphics/pokenav/region_map/brendan_icon.gbapal");
 static const u8 sRegionMapPlayerIcon_BrendanGfx[] = INCBIN_U8("graphics/pokenav/region_map/brendan_icon.4bpp");
 static const u16 sRegionMapPlayerIcon_MayPal[] = INCBIN_U16("graphics/pokenav/region_map/may_icon.gbapal");
 static const u8 sRegionMapPlayerIcon_MayGfx[] = INCBIN_U8("graphics/pokenav/region_map/may_icon.4bpp");
-
-
-
 
 //HnS
 // Combined Johto+Kanto (current art)
@@ -266,11 +260,10 @@ static const u16 sRegionMapBg_Pal_Johto[]      = INCBIN_U16("graphics/pokenav/re
 static const u32 sRegionMapBg_GfxLZ_Johto[]    = INCBIN_U32("graphics/pokenav/region_map/johtomap.8bpp.lz");
 static const u32 sRegionMapBg_TilemapLZ_Johto[] = INCBIN_U32("graphics/pokenav/region_map/johtomap.bin.lz");
 
-
 //HnS
 // Variant selection
 enum MapVariant { MAPVAR_JOHTO, MAPVAR_JOHTO_KANTO };
-// static u8 sMapVariant;
+static u8 sMapVariant;
 
 
 // Active pointers that all callers use
@@ -280,6 +273,46 @@ static const u16 *sActiveMapPal;
 static const u32 *sActiveMapGfxLZ;
 static const u32 *sActiveMapTilemapLZ;
 
+static void GetMapSecRectFromLayout(u16 mapSecId, u16 *x, u16 *y, u16 *width, u16 *height)
+{
+    u16 minx = MAP_WIDTH,  miny = MAP_HEIGHT;
+    u16 maxx = 0,          maxy = 0;
+    bool32 found = FALSE;
+
+    for (u16 yy = 0; yy < MAP_HEIGHT; yy++)
+    {
+        for (u16 xx = 0; xx < MAP_WIDTH; xx++)
+        {
+            if (sActiveRegionLayout[yy][xx] == mapSecId)
+            {
+                found = TRUE;
+                if (xx < minx) minx = xx;
+                if (yy < miny) miny = yy;
+                if (xx > maxx) maxx = xx;
+                if (yy > maxy) maxy = yy;
+            }
+        }
+    }
+
+    if (found)
+    {
+        *x = minx;
+        *y = miny;
+        *width  = (maxx - minx) + 1;
+        *height = (maxy - miny) + 1;
+    }
+    else
+    {
+        // Fallback to entries table if the section isn't present on this layout.
+        const struct RegionMapLocation *tbl = sActiveEntries ? sActiveEntries : gRegionMapEntries;
+        *x = tbl[mapSecId].x;
+        *y = tbl[mapSecId].y;
+        *width  = tbl[mapSecId].width;
+        *height = tbl[mapSecId].height;
+    }
+}
+
+//HnS
 static void ChooseMapVariant(void)
 {
     if (FlagGet(FLAG_VISITED_KANTO)) {
@@ -299,6 +332,7 @@ static void ChooseMapVariant(void)
     }
 }
 
+
 static inline void RegionMapEnsureVariantSelected(void)
 {
     // If you prefer, you can just call ChooseMapVariant() unconditionally here;
@@ -316,7 +350,6 @@ static inline const struct RegionMapLocation *ActiveEntriesByArt(void)
          ? gRegionMapEntries
          : gRegionMapEntries_Johto;
 }
-
 
 
 struct FlyDest { u16 flag; u16 mapSec; };
@@ -371,35 +404,27 @@ static const struct FlyDest sFlyDests_JK[] = {
 static const u16 sRegionMap_SpecialPlaceLocations[][2] =
 {
     {MAPSEC_UNDERWATER_105,             MAPSEC_ROUTE_30},
-    {MAPSEC_SPROUT_TOWER,             MAPSEC_DARK_CAVE},
     #ifdef BUGFIX
     {MAPSEC_UNDERWATER_125,             MAPSEC_UNION_CAVE},
     #else
     {MAPSEC_UNDERWATER_125,             MAPSEC_CLIFF_CAVE}, // BUG: Map will incorrectly display the name of Route 129 when diving on Route 125 (for Marine Cave only)
     #endif
-    {MAPSEC_SLOWPOKE_WELL,             MAPSEC_ILEX_FOREST},
-    {MAPSEC_BURNED_TOWER,             MAPSEC_NATIONAL_PARK},
-    {MAPSEC_OLIVINE_LIGHTHOUSE,             MAPSEC_WHIRL_ISLANDS},
     {MAPSEC_UNDERWATER_129,             MAPSEC_CLIFF_CAVE},
-    {MAPSEC_TIN_TOWER,      MAPSEC_SOOTOPOLIS_CITY},
     {MAPSEC_UNDERWATER_SEAFLOOR_CAVERN, MAPSEC_WHIRL_ISLANDS},
     {MAPSEC_AQUA_HIDEOUT,               MAPSEC_LILYCOVE_CITY},
     {MAPSEC_AQUA_HIDEOUT_OLD,           MAPSEC_LILYCOVE_CITY},
     {MAPSEC_MAGMA_HIDEOUT,              MAPSEC_ROUTE_37},
     {MAPSEC_UNDERWATER_SEALED_CHAMBER,  MAPSEC_TOHJO_FALLS},
-    {MAPSEC_DRAGONS_DEN,            MAPSEC_ROUTE_29},
     {MAPSEC_JAGGED_PASS,                MAPSEC_ROUTE_37},
-    {MAPSEC_MOSSDEEP_CITY,                    MAPSEC_ROUTE_47},
-    {MAPSEC_MOSSDEEP_CITY,                 MAPSEC_LAKE_OF_RAGE},
+    {MAPSEC_MT_PYRE,                    MAPSEC_ROUTE_47},
+    {MAPSEC_SKY_PILLAR,                 MAPSEC_LAKE_OF_RAGE},
     {MAPSEC_MIRAGE_TOWER,               MAPSEC_ROUTE_36},
-    {MAPSEC_TRAINER_HILL,               MAPSEC_ROUTE_36},
     {MAPSEC_DESERT_UNDERPASS,           MAPSEC_ROUTE_39},
     {MAPSEC_ALTERING_CAVE,              MAPSEC_ROUTE_28},
-    {MAPSEC_SOOTOPOLIS_CITY,               MAPSEC_ROUTE_28},
+    {MAPSEC_ARTISAN_CAVE,               MAPSEC_ROUTE_28},
     {MAPSEC_ABANDONED_SHIP,             MAPSEC_ROUTE_33},
     {MAPSEC_NONE,                       MAPSEC_NONE}
 };
-
 
 static const u16 sMarineCaveMapSecIds[] =
 {
@@ -428,7 +453,7 @@ static const u16 sTerraOrMarineCaveMapSecIds[ABNORMAL_WEATHER_LOCATIONS] =
     [ABNORMAL_WEATHER_ROUTE_129_EAST  - 1] = MAPSEC_CLIFF_CAVE
 };
 
-#define MARINE_CAVE_COORD(location) (ABNORMAL_WEATHER_##location - MARINE_CAVE_LOCATIONS_START)
+#define MARINE_CAVE_COORD(location)(ABNORMAL_WEATHER_##location - MARINE_CAVE_LOCATIONS_START)
 
 static const struct UCoords16 sMarineCaveLocationCoords[MARINE_CAVE_LOCATIONS] =
 {
@@ -514,16 +539,17 @@ static const union AnimCmd *const sRegionMapPlayerIconAnimTable[] =
 // Event islands that don't appear on map. (Southern Island does)
 static const u8 sMapSecIdsOffMap[] =
 {
+    MAPSEC_SOUTHERN_ISLAND,
     MAPSEC_BIRTH_ISLAND,
     MAPSEC_FARAWAY_ISLAND,
     MAPSEC_NAVEL_ROCK
 };
 
 static const u16 sRegionMapFramePal[] = INCBIN_U16("graphics/pokenav/region_map/frame.gbapal");
-static const u32 sRegionMapFrameGfxLZ[] = INCBIN_U32("graphics/pokenav/region_map/frame.4bpp.smol");
-static const u32 sRegionMapFrameTilemapLZ[] = INCBIN_U32("graphics/pokenav/region_map/frame.bin.smolTM");
+static const u32 sRegionMapFrameGfxLZ[] = INCBIN_U32("graphics/pokenav/region_map/frame.4bpp.lz");
+static const u32 sRegionMapFrameTilemapLZ[] = INCBIN_U32("graphics/pokenav/region_map/frame.bin.lz");
 static const u16 sFlyTargetIcons_Pal[] = INCBIN_U16("graphics/pokenav/region_map/fly_target_icons.gbapal");
-static const u32 sFlyTargetIcons_Gfx[] = INCBIN_U32("graphics/pokenav/region_map/fly_target_icons.4bpp.smol");
+static const u32 sFlyTargetIcons_Gfx[] = INCBIN_U32("graphics/pokenav/region_map/fly_target_icons.4bpp.lz");
 
 static const u8 sMapHealLocations[][3] =
 {
@@ -538,14 +564,14 @@ static const u8 sMapHealLocations[][3] =
     [MAPSEC_MAHOGANY_TOWN] = {MAP_GROUP(MAP_MAHOGANYTOWN), MAP_NUM(MAP_MAHOGANYTOWN), HEAL_LOCATION_MAHOGANYTOWN},
     [MAPSEC_BLACKTHORN_CITY] = {MAP_GROUP(MAP_BLACKTHORN_CITY), MAP_NUM(MAP_BLACKTHORN_CITY), HEAL_LOCATION_BLACKTHORN_CITY},
     [MAPSEC_CHERRYGROVE_CITY] = {MAP_GROUP(MAP_CHERRYGROVE_CITY), MAP_NUM(MAP_CHERRYGROVE_CITY), HEAL_LOCATION_CHERRYGROVE_CITY},
-    // [MAPSEC_ROUTE_26] = {MAP_GROUP(MAP_ROUTE26NORTH), MAP_NUM(MAP_ROUTE26NORTH), HEAL_LOCATION_ROUTE26NORTH},
-    [MAPSEC_ROUTE_26] = {MAP_GROUP(MAP_ROUTE26), MAP_NUM(MAP_ROUTE26), HEAL_LOCATION_ROUTE26NORTH},
+    [MAPSEC_ROUTE_26] = {MAP_GROUP(MAP_ROUTE26NORTH), MAP_NUM(MAP_ROUTE26NORTH), HEAL_LOCATION_ROUTE26NORTH},
+    // [MAPSEC_ROUTE_26] = {MAP_GROUP(MAP_ROUTE26), MAP_NUM(MAP_ROUTE26), HEAL_LOCATION_ROUTE26NORTH},
     /*
-    [MAPSEC_FORTREE_CITY] = {MAP_GROUP(FORTREE_CITY), MAP_NUM(FORTREE_CITY), HEAL_LOCATION_FORTREE_CITY},
-    [MAPSEC_LILYCOVE_CITY] = {MAP_GROUP(LILYCOVE_CITY), MAP_NUM(LILYCOVE_CITY), HEAL_LOCATION_LILYCOVE_CITY},
-    [MAPSEC_MOSSDEEP_CITY] = {MAP_GROUP(MOSSDEEP_CITY), MAP_NUM(MOSSDEEP_CITY), HEAL_LOCATION_MOSSDEEP_CITY},
-    [MAPSEC_SOOTOPOLIS_CITY] = {MAP_GROUP(SOOTOPOLIS_CITY), MAP_NUM(SOOTOPOLIS_CITY), HEAL_LOCATION_SOOTOPOLIS_CITY},
-    [MAPSEC_INDIGO_PLATEAU] = {MAP_GROUP(INDIGO_PLATEAU), MAP_NUM(INDIGO_PLATEAU), HEAL_LOCATION_EVER_GRANDE_CITY},
+    [MAPSEC_FORTREE_CITY] = {MAP_GROUP(MAP_FORTREE_CITY), MAP_NUM(MAP_FORTREE_CITY), HEAL_LOCATION_FORTREE_CITY},
+    [MAPSEC_LILYCOVE_CITY] = {MAP_GROUP(MAP_LILYCOVE_CITY), MAP_NUM(MAP_LILYCOVE_CITY), HEAL_LOCATION_LILYCOVE_CITY},
+    [MAPSEC_MOSSDEEP_CITY] = {MAP_GROUP(MAP_MOSSDEEP_CITY), MAP_NUM(MAP_MOSSDEEP_CITY), HEAL_LOCATION_MOSSDEEP_CITY},
+    [MAPSEC_SOOTOPOLIS_CITY] = {MAP_GROUP(MAP_SOOTOPOLIS_CITY), MAP_NUM(MAP_SOOTOPOLIS_CITY), HEAL_LOCATION_SOOTOPOLIS_CITY},
+    [MAPSEC_INDIGO_PLATEAU] = {MAP_GROUP(MAP_INDIGO_PLATEAU), MAP_NUM(MAP_INDIGO_PLATEAU), HEAL_LOCATION_EVER_GRANDE_CITY},
     */
     [MAPSEC_ROUTE_27] = {MAP_GROUP(MAP_ROUTE27), MAP_NUM(MAP_ROUTE27), HEAL_LOCATION_NONE},
     [MAPSEC_ROUTE_28] = {MAP_GROUP(MAP_ROUTE28), MAP_NUM(MAP_ROUTE28), HEAL_LOCATION_NONE},
@@ -603,12 +629,13 @@ static const u8 *const sEverGrandeCityNames[] =
 };
 
 static const struct MultiNameFlyDest sMultiNameFlyDestinations[] =
-{
-    // {
-    //     .name = sEverGrandeCityNames,
-    //     .mapSecId = MAPSEC_DARK_CAVE,
-    //     .flag = FLAG_LANDMARK_POKEMON_LEAGUE
-    // }
+{/*
+    {
+        .name = sEverGrandeCityNames,
+        .mapSecId = MAPSEC_INDIGO_PLATEAU,
+        .flag = FLAG_LANDMARK_POKEMON_LEAGUE
+    }
+    */
 };
 
 static const struct BgTemplate sFlyMapBgTemplates[] =
@@ -641,7 +668,7 @@ static const struct BgTemplate sFlyMapBgTemplates[] =
 
 static const struct WindowTemplate sFlyMapWindowTemplates[] =
 {
-    [WIN_MAPSEC_NAME] = {
+    {
         .bg = 0,
         .tilemapLeft = 17,
         .tilemapTop = 17,
@@ -650,7 +677,7 @@ static const struct WindowTemplate sFlyMapWindowTemplates[] =
         .paletteNum = 15,
         .baseBlock = 0x01
     },
-    [WIN_MAPSEC_NAME_TALL] = {
+    {
         .bg = 0,
         .tilemapLeft = 17,
         .tilemapTop = 15,
@@ -659,7 +686,7 @@ static const struct WindowTemplate sFlyMapWindowTemplates[] =
         .paletteNum = 15,
         .baseBlock = 0x19
     },
-    [WIN_FLY_TO_WHERE] = {
+    {
         .bg = 0,
         .tilemapLeft = 1,
         .tilemapTop = 18,
@@ -680,7 +707,7 @@ static const struct SpritePalette sFlyTargetIconsSpritePalette =
 static const u16 sRedOutlineFlyDestinations[][2] =
 {
     {
-        FLAG_LANDMARK_BATTLE_FRONTIER,
+        FLAG_VISITED_BATTLE_FRONTIER,
         MAPSEC_BATTLE_FRONTIER
     },
     {
@@ -769,6 +796,7 @@ void InitRegionMap(struct RegionMap *regionMap, bool8 zoomed)
 
 void InitRegionMapData(struct RegionMap *regionMap, const struct BgTemplate *template, bool8 zoomed)
 {
+    ChooseMapVariant();  // ensure sActive* pointers/arrays are set for PokeNav too
     sRegionMap = regionMap;
     sRegionMap->initStep = 0;
     sRegionMap->zoomed = zoomed;
@@ -797,76 +825,37 @@ void ShowRegionMapForPokedexAreaScreen(struct RegionMap *regionMap)
     sRegionMap->playerIconSpritePosY = sRegionMap->cursorPosY;
 }
 
-
-static void GetMapSecRectFromLayout(u16 mapSecId, u16 *x, u16 *y, u16 *width, u16 *height)
-{
-    u16 minx = MAP_WIDTH,  miny = MAP_HEIGHT;
-    u16 maxx = 0,          maxy = 0;
-    bool32 found = FALSE;
-
-    for (u16 yy = 0; yy < MAP_HEIGHT; yy++)
-    {
-        for (u16 xx = 0; xx < MAP_WIDTH; xx++)
-        {
-            if (sActiveRegionLayout[yy][xx] == mapSecId)
-            {
-                found = TRUE;
-                if (xx < minx) minx = xx;
-                if (yy < miny) miny = yy;
-                if (xx > maxx) maxx = xx;
-                if (yy > maxy) maxy = yy;
-            }
-        }
-    }
-
-    if (found)
-    {
-        *x = minx;
-        *y = miny;
-        *width  = (maxx - minx) + 1;
-        *height = (maxy - miny) + 1;
-    }
-    else
-    {
-        // Fallback to entries table if the section isn't present on this layout.
-        const struct RegionMapLocation *tbl = sActiveEntries ? sActiveEntries : gRegionMapEntries;
-        *x = tbl[mapSecId].x;
-        *y = tbl[mapSecId].y;
-        *width  = tbl[mapSecId].width;
-        *height = tbl[mapSecId].height;
-    }
-}
-
 bool8 LoadRegionMapGfx(void)
 {
+    ChooseMapVariant();
     switch (sRegionMap->initStep)
     {
     case 0:
         if (sRegionMap->bgManaged)
-            DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sRegionMapBg_GfxLZ, 0, 0, 0);
+            DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sActiveMapGfxLZ, 0, 0, 0);
         else
-            DecompressDataWithHeaderVram(sRegionMapBg_GfxLZ, (u16 *)BG_CHAR_ADDR(2));
+            LZ77UnCompVram(sActiveMapGfxLZ, (u16 *)BG_CHAR_ADDR(2));
         break;
     case 1:
         if (sRegionMap->bgManaged)
         {
             if (!FreeTempTileDataBuffersIfPossible())
-                DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sRegionMapBg_TilemapLZ, 0, 0, 1);
+                DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sActiveMapTilemapLZ, 0, 0, 1);
         }
         else
         {
-            DecompressDataWithHeaderVram(sRegionMapBg_TilemapLZ, (u16 *)BG_SCREEN_ADDR(28));
+            LZ77UnCompVram(sActiveMapTilemapLZ, (u16 *)BG_SCREEN_ADDR(28));
         }
         break;
     case 2:
         if (!FreeTempTileDataBuffersIfPossible())
-            LoadPalette(sRegionMapBg_Pal, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
+            LoadPalette(sActiveMapPal, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
         break;
     case 3:
-        DecompressDataWithHeaderWram(sRegionMapCursorSmallGfxLZ, sRegionMap->cursorSmallImage);
+        LZ77UnCompWram(sRegionMapCursorSmallGfxLZ, sRegionMap->cursorSmallImage);
         break;
     case 4:
-        DecompressDataWithHeaderWram(sRegionMapCursorLargeGfxLZ, sRegionMap->cursorLargeImage);
+        LZ77UnCompWram(sRegionMapCursorLargeGfxLZ, sRegionMap->cursorLargeImage);
         break;
     case 5:
         InitMapBasedOnPlayerLocation();
@@ -976,10 +965,6 @@ static u8 ProcessRegionMapInput_Full(void)
     {
         input = MAP_INPUT_B_BUTTON;
     }
-    else if (JOY_NEW(R_BUTTON))
-    {
-        input = MAP_INPUT_R_BUTTON;
-    }
     if (input == MAP_INPUT_MOVE_START)
     {
         sRegionMap->cursorMovementFrameCounter = 4;
@@ -1058,10 +1043,6 @@ static u8 ProcessRegionMapInput_Zoomed(void)
     if (JOY_NEW(B_BUTTON))
     {
         input = MAP_INPUT_B_BUTTON;
-    }
-    else if (JOY_NEW(R_BUTTON))
-    {
-        input = MAP_INPUT_R_BUTTON;
     }
     if (input == MAP_INPUT_MOVE_START)
     {
@@ -1266,30 +1247,32 @@ static u16 GetMapSecIdAt(u16 x, u16 y)
     }
     y -= MAPCURSOR_Y_MIN;
     x -= MAPCURSOR_X_MIN;
-    return sRegionMap_MapSectionLayout[y][x];
+    return sActiveRegionLayout[y][x];  // NEW: variant-aware grid
 }
 
 static void InitMapBasedOnPlayerLocation(void)
 {
+    // 1) Pick the map variant for THIS screen (sets sActiveRegionLayout & sActiveEntries)
     ChooseMapVariant();
+
     const struct MapHeader *mapHeader;
-    u16 mapWidth;
-    u16 mapHeight;
-    u16 x;
-    u16 y;
+    u16 mapWidth, mapHeight;
+    u16 x, y;
     u16 dimensionScale;
     u16 xOnMap;
     struct WarpData *warp;
 
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SS_TIDAL_CORRIDOR)
-        && (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SS_TIDAL_CORRIDOR)
-            || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SS_TIDAL_LOWER_DECK)
-            || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SS_TIDAL_ROOMS)))
-    {
-        RegionMap_InitializeStateBasedOnSSTidalLocation();
-        return;
-    }
+    // S.S. Tidal special handling
+    // if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SS_TIDAL_CORRIDOR)
+    //  && (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SS_TIDAL_CORRIDOR)
+    //   || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SS_TIDAL_LOWER_DECK)
+    //   || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SS_TIDAL_ROOMS)))
+    // {
+    //     RegionMap_InitializeStateBasedOnSSTidalLocation();
+    //     return;
+    // }
 
+    // 2) Determine current section and world coords inside its map
     switch (GetMapTypeByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
     {
     default:
@@ -1300,13 +1283,15 @@ static void InitMapBasedOnPlayerLocation(void)
     case MAP_TYPE_OCEAN_ROUTE:
         sRegionMap->mapSecId = gMapHeader.regionMapSectionId;
         sRegionMap->playerIsInCave = FALSE;
-        mapWidth = gMapHeader.mapLayout->width;
+        mapWidth  = gMapHeader.mapLayout->width;
         mapHeight = gMapHeader.mapLayout->height;
         x = gSaveBlock1Ptr->pos.x;
         y = gSaveBlock1Ptr->pos.y;
-        if (sRegionMap->mapSecId == MAPSEC_UNDERWATER_SEAFLOOR_CAVERN || sRegionMap->mapSecId == MAPSEC_UNDERWATER_MARINE_CAVE)
+        if (sRegionMap->mapSecId == MAPSEC_UNDERWATER_SEAFLOOR_CAVERN
+         || sRegionMap->mapSecId == MAPSEC_UNDERWATER_MARINE_CAVE)
             sRegionMap->playerIsInCave = TRUE;
         break;
+
     case MAP_TYPE_UNDERGROUND:
     case MAP_TYPE_UNKNOWN:
         if (gMapHeader.allowEscaping)
@@ -1314,7 +1299,7 @@ static void InitMapBasedOnPlayerLocation(void)
             mapHeader = Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->escapeWarp.mapGroup, gSaveBlock1Ptr->escapeWarp.mapNum);
             sRegionMap->mapSecId = mapHeader->regionMapSectionId;
             sRegionMap->playerIsInCave = TRUE;
-            mapWidth = mapHeader->mapLayout->width;
+            mapWidth  = mapHeader->mapLayout->width;
             mapHeight = mapHeader->mapLayout->height;
             x = gSaveBlock1Ptr->escapeWarp.x;
             y = gSaveBlock1Ptr->escapeWarp.y;
@@ -1323,21 +1308,21 @@ static void InitMapBasedOnPlayerLocation(void)
         {
             sRegionMap->mapSecId = gMapHeader.regionMapSectionId;
             sRegionMap->playerIsInCave = TRUE;
-            mapWidth = 1;
-            mapHeight = 1;
-            x = 1;
-            y = 1;
+            mapWidth = mapHeight = 1;
+            x = y = 1;
         }
         break;
+
     case MAP_TYPE_SECRET_BASE:
         mapHeader = Overworld_GetMapHeaderByGroupAndId((u16)gSaveBlock1Ptr->dynamicWarp.mapGroup, (u16)gSaveBlock1Ptr->dynamicWarp.mapNum);
         sRegionMap->mapSecId = mapHeader->regionMapSectionId;
         sRegionMap->playerIsInCave = TRUE;
-        mapWidth = mapHeader->mapLayout->width;
+        mapWidth  = mapHeader->mapLayout->width;
         mapHeight = mapHeader->mapLayout->height;
         x = gSaveBlock1Ptr->dynamicWarp.x;
         y = gSaveBlock1Ptr->dynamicWarp.y;
         break;
+
     case MAP_TYPE_INDOOR:
         sRegionMap->mapSecId = gMapHeader.regionMapSectionId;
         if (sRegionMap->mapSecId != MAPSEC_DYNAMIC)
@@ -1352,12 +1337,8 @@ static void InitMapBasedOnPlayerLocation(void)
             sRegionMap->mapSecId = mapHeader->regionMapSectionId;
         }
 
-        if (IsPlayerInAquaHideout(sRegionMap->mapSecId))
-            sRegionMap->playerIsInCave = TRUE;
-        else
-            sRegionMap->playerIsInCave = FALSE;
-
-        mapWidth = mapHeader->mapLayout->width;
+        sRegionMap->playerIsInCave = IsPlayerInAquaHideout(sRegionMap->mapSecId);
+        mapWidth  = mapHeader->mapLayout->width;
         mapHeight = mapHeader->mapLayout->height;
         x = warp->x;
         y = warp->y;
@@ -1366,28 +1347,49 @@ static void InitMapBasedOnPlayerLocation(void)
 
     xOnMap = x;
 
-    dimensionScale = mapWidth / gRegionMapEntries[sRegionMap->mapSecId].width;
-    if (dimensionScale == 0)
+    // 3) Get the section rect from the *active layout grid* (matches the art on screen)
+    //    If the section isn’t present on this layout, fall back to the active entries table.
+    u16 ex = 0, ey = 0, ew = 1, eh = 1;
     {
-        dimensionScale = 1;
+        u16 minx = MAP_WIDTH, miny = MAP_HEIGHT, maxx = 0, maxy = 0;
+        bool32 found = FALSE;
+        for (u16 yy = 0; yy < MAP_HEIGHT; yy++)
+        {
+            for (u16 xx = 0; xx < MAP_WIDTH; xx++)
+            {
+                if (sActiveRegionLayout[yy][xx] == sRegionMap->mapSecId)
+                {
+                    found = TRUE;
+                    if (xx < minx) minx = xx;
+                    if (yy < miny) miny = yy;
+                    if (xx > maxx) maxx = xx;
+                    if (yy > maxy) maxy = yy;
+                }
+            }
+        }
+        if (found)
+        {
+            ex = minx; ey = miny; ew = (maxx - minx) + 1; eh = (maxy - miny) + 1;
+        }
+        else
+        {
+            const struct RegionMapLocation *e = &sActiveEntries[sRegionMap->mapSecId];
+            ex = e->x; ey = e->y; ew = e->width ? e->width : 1; eh = e->height ? e->height : 1;
+        }
     }
+
+    // 4) Convert world coords to local tile coords within the section rect
+    dimensionScale = ew ? (mapWidth / ew) : 1;
+    if (dimensionScale == 0) dimensionScale = 1;
     x /= dimensionScale;
-    if (x >= gRegionMapEntries[sRegionMap->mapSecId].width)
-    {
-        x = gRegionMapEntries[sRegionMap->mapSecId].width - 1;
-    }
+    if (ew && x >= ew) x = ew - 1;
 
-    dimensionScale = mapHeight / gRegionMapEntries[sRegionMap->mapSecId].height;
-    if (dimensionScale == 0)
-    {
-        dimensionScale = 1;
-    }
+    dimensionScale = eh ? (mapHeight / eh) : 1;
+    if (dimensionScale == 0) dimensionScale = 1;
     y /= dimensionScale;
-    if (y >= gRegionMapEntries[sRegionMap->mapSecId].height)
-    {
-        y = gRegionMapEntries[sRegionMap->mapSecId].height - 1;
-    }
+    if (eh && y >= eh) y = eh - 1;
 
+    // 5) Section-specific splits
     switch (sRegionMap->mapSecId)
     {
     case MAPSEC_ROUTE_39:
@@ -1414,61 +1416,129 @@ static void InitMapBasedOnPlayerLocation(void)
         GetMarineCaveCoords(&sRegionMap->cursorPosX, &sRegionMap->cursorPosY);
         return;
     }
-    sRegionMap->cursorPosX = gRegionMapEntries[sRegionMap->mapSecId].x + x + MAPCURSOR_X_MIN;
-    sRegionMap->cursorPosY = gRegionMapEntries[sRegionMap->mapSecId].y + y + MAPCURSOR_Y_MIN;
+
+    // 6) Final on-screen placement (tile → pixel with origin)
+    sRegionMap->cursorPosX = ex + x + MAPCURSOR_X_MIN;
+    sRegionMap->cursorPosY = ey + y + MAPCURSOR_Y_MIN;
 }
 
-static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
-{
-    u16 y;
-    u16 x;
-    s8 mapGroup;
-    s8 mapNum;
-    u16 dimensionScale;
-    s16 xOnMap;
-    s16 yOnMap;
-    const struct MapHeader *mapHeader;
 
-    y = 0;
-    x = 0;
-    switch (GetSSTidalLocation(&mapGroup, &mapNum, &xOnMap, &yOnMap))
-    {
-    case SS_TIDAL_LOCATION_SLATEPORT:
-        sRegionMap->mapSecId = MAPSEC_MAHOGANY_TOWN;
-        break;
-    case SS_TIDAL_LOCATION_LILYCOVE:
-        sRegionMap->mapSecId = MAPSEC_LILYCOVE_CITY;
-        break;
-    case SS_TIDAL_LOCATION_ROUTE124:
-        sRegionMap->mapSecId = MAPSEC_DARK_CAVE;
-        break;
-    case SS_TIDAL_LOCATION_ROUTE131:
-        sRegionMap->mapSecId = MAPSEC_LAKE_OF_RAGE;
-        break;
-    default:
-    case SS_TIDAL_LOCATION_CURRENTS:
-        mapHeader = Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum);
+// static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
+// {
+//     // 1) Pick the variant for THIS screen so layout matches art
+//     ChooseMapVariant();
 
-        sRegionMap->mapSecId = mapHeader->regionMapSectionId;
-        dimensionScale = mapHeader->mapLayout->width / gRegionMapEntries[sRegionMap->mapSecId].width;
-        if (dimensionScale == 0)
-            dimensionScale = 1;
-        x = xOnMap / dimensionScale;
-        if (x >= gRegionMapEntries[sRegionMap->mapSecId].width)
-            x = gRegionMapEntries[sRegionMap->mapSecId].width - 1;
+//     u16 x = 0, y = 0;
+//     u8 mapGroup, mapNum;
+//     s16 xOnMap, yOnMap;
+//     const struct MapHeader *mapHeader;
+//     u16 mapSecId;
 
-        dimensionScale = mapHeader->mapLayout->height / gRegionMapEntries[sRegionMap->mapSecId].height;
-        if (dimensionScale == 0)
-            dimensionScale = 1;
-        y = yOnMap / dimensionScale;
-        if (y >= gRegionMapEntries[sRegionMap->mapSecId].height)
-            y = gRegionMapEntries[sRegionMap->mapSecId].height - 1;
-        break;
-    }
-    sRegionMap->playerIsInCave = FALSE;
-    sRegionMap->cursorPosX = gRegionMapEntries[sRegionMap->mapSecId].x + x + MAPCURSOR_X_MIN;
-    sRegionMap->cursorPosY = gRegionMapEntries[sRegionMap->mapSecId].y + y + MAPCURSOR_Y_MIN;
-}
+//     switch (GetSSTidalLocation(&mapGroup, &mapNum, &xOnMap, &yOnMap))
+//     {
+//     case SS_TIDAL_LOCATION_SLATEPORT:
+//         mapSecId = MAPSEC_MAHOGANY_TOWN;
+//         break;
+//     case SS_TIDAL_LOCATION_LILYCOVE:
+//         mapSecId = MAPSEC_LILYCOVE_CITY;
+//         break;
+//     case SS_TIDAL_LOCATION_ROUTE124:
+//         mapSecId = MAPSEC_DARK_CAVE;
+//         break;
+//     case SS_TIDAL_LOCATION_ROUTE131:
+//         mapSecId = MAPSEC_LAKE_OF_RAGE;
+//         break;
+
+//     default: // Currents: compute local (x,y) inside the section using the ACTIVE layout
+//         mapHeader = Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum);
+//         mapSecId  = mapHeader->regionMapSectionId;
+
+//         // Get section rect from active layout (fallback to entries if absent)
+//         {
+//             u16 ex = 0, ey = 0, ew = 1, eh = 1;
+//             u16 minx = MAP_WIDTH, miny = MAP_HEIGHT, maxx = 0, maxy = 0;
+//             bool32 found = FALSE;
+
+//             for (u16 yy = 0; yy < MAP_HEIGHT; yy++)
+//             {
+//                 for (u16 xx = 0; xx < MAP_WIDTH; xx++)
+//                 {
+//                     if (sActiveRegionLayout[yy][xx] == mapSecId)
+//                     {
+//                         found = TRUE;
+//                         if (xx < minx) minx = xx;
+//                         if (yy < miny) miny = yy;
+//                         if (xx > maxx) maxx = xx;
+//                         if (yy > maxy) maxy = yy;
+//                     }
+//                 }
+//             }
+//             if (found)
+//             {
+//                 ex = minx; ey = miny; ew = (maxx - minx) + 1; eh = (maxy - miny) + 1;
+//             }
+//             else
+//             {
+//                 const struct RegionMapLocation *e = &sActiveEntries[mapSecId];
+//                 ex = e->x; ey = e->y; ew = e->width ? e->width : 1; eh = e->height ? e->height : 1;
+//             }
+
+//             // Convert world coords to local tile coords within the section rect
+//             u16 dim = ew ? (mapHeader->mapLayout->width / ew) : 1;
+//             if (dim == 0) dim = 1;
+//             x = (u16)(xOnMap / dim);
+//             if (ew && x >= ew) x = ew - 1;
+
+//             dim = eh ? (mapHeader->mapLayout->height / eh) : 1;
+//             if (dim == 0) dim = 1;
+//             y = (u16)(yOnMap / dim);
+//             if (eh && y >= eh) y = eh - 1;
+
+//             // Stash the rect for final placement
+//             // (We recompute below for clarity; you can hoist ex/ey if you prefer.)
+//         }
+//         break;
+//     }
+
+//     sRegionMap->playerIsInCave = FALSE;
+//     sRegionMap->mapSecId = mapSecId;
+
+//     // Final on-screen placement using the ACTIVE layout rect
+//     {
+//         u16 ex = 0, ey = 0, ew = 1, eh = 1;
+//         u16 minx = MAP_WIDTH, miny = MAP_HEIGHT, maxx = 0, maxy = 0;
+//         bool32 found = FALSE;
+
+//         for (u16 yy = 0; yy < MAP_HEIGHT; yy++)
+//         {
+//             for (u16 xx = 0; xx < MAP_WIDTH; xx++)
+//             {
+//                 if (sActiveRegionLayout[yy][xx] == mapSecId)
+//                 {
+//                     found = TRUE;
+//                     if (xx < minx) minx = xx;
+//                     if (yy < miny) miny = yy;
+//                     if (xx > maxx) maxx = xx;
+//                     if (yy > maxy) maxy = yy;
+//                 }
+//             }
+//         }
+//         if (found)
+//         {
+//             ex = minx; ey = miny; ew = (maxx - minx) + 1; eh = (maxy - miny) + 1;
+//         }
+//         else
+//         {
+//             const struct RegionMapLocation *e = &sActiveEntries[mapSecId];
+//             ex = e->x; ey = e->y; ew = e->width ? e->width : 1; eh = e->height ? e->height : 1;
+//         }
+
+//         sRegionMap->cursorPosX = ex + x + MAPCURSOR_X_MIN;
+//         sRegionMap->cursorPosY = ey + y + MAPCURSOR_Y_MIN;
+//     }
+// }
+
+
 
 static u8 GetMapsecType(u16 mapSecId)
 {
@@ -1526,6 +1596,8 @@ static u8 GetMapsecType(u16 mapSecId)
         return FlagGet(FLAG_VISITED_MT_SILVER) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_ROUTE_26:
         return FlagGet(FLAG_VISITED_RECEPTION_GATE) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_BATTLE_FRONTIER:
+        return FlagGet(FLAG_VISITED_BATTLE_FRONTIER) ? MAPSECTYPE_BATTLE_FRONTIER : MAPSECTYPE_NONE;
     default:
         return MAPSECTYPE_ROUTE;
     }
@@ -1713,7 +1785,7 @@ void CreateRegionMapCursor(u16 tileTag, u16 paletteTag)
     }
     LoadSpriteSheet(&sheet);
     LoadSpritePalette(&palette);
-    spriteId = CreateSprite(&template, 56, 72, 0);
+    spriteId = CreateSprite(&template, 0x38, 0x48, 0);
     if (spriteId != MAX_SPRITES)
     {
         sRegionMap->cursorSprite = &gSprites[spriteId];
@@ -1879,35 +1951,37 @@ void TrySetPlayerIconBlink(void)
 
 u8 *GetMapName(u8 *dest, u16 regionMapId, u16 padLength)
 {
-    u8 *str;
-    u16 i;
+    // SAFE: if no Region Map UI has selected a variant yet, fall back to combined table.
+    const struct RegionMapLocation *tbl =
+        (sActiveEntries != NULL) ? sActiveEntries : gRegionMapEntries;
 
-    if (regionMapId == MAPSEC_MOSSDEEP_CITY)
+    u8 *str;
+
+    if (regionMapId == MAPSEC_SECRET_BASE)
     {
         str = GetSecretBaseMapName(dest);
     }
     else if (regionMapId < MAPSEC_NONE)
     {
-        str = StringCopy(dest, gRegionMapEntries[regionMapId].name);
+        str = StringCopy(dest, tbl[regionMapId].name);
     }
     else
     {
-        if (padLength == 0)
-        {
-            padLength = 18;
-        }
+        if (padLength == 0) padLength = 18;
         return StringFill(dest, CHAR_SPACE, padLength);
     }
+
     if (padLength != 0)
     {
+        u16 i;
         for (i = str - dest; i < padLength; i++)
-        {
             *str++ = CHAR_SPACE;
-        }
         *str = EOS;
     }
     return str;
 }
+
+
 
 // TODO: probably needs a better name
 u8 *GetMapNameGeneric(u8 *dest, u16 mapSecId)
@@ -1916,7 +1990,7 @@ u8 *GetMapNameGeneric(u8 *dest, u16 mapSecId)
     {
     case MAPSEC_DYNAMIC:
         return StringCopy(dest, gText_Ferry);
-    case MAPSEC_MOSSDEEP_CITY:
+    case MAPSEC_SECRET_BASE:
         return StringCopy(dest, gText_SecretBase);
     default:
         return GetMapName(dest, mapSecId, 0);
@@ -2008,18 +2082,18 @@ void CB2_OpenFlyMap(void)
         gMain.state++;
         break;
     case 5:
-        DecompressDataWithHeaderVram(sRegionMapFrameGfxLZ, (u16 *)BG_CHAR_ADDR(3));
+        LZ77UnCompVram(sRegionMapFrameGfxLZ, (u16 *)BG_CHAR_ADDR(3));
         gMain.state++;
         break;
     case 6:
-        DecompressDataWithHeaderVram(sRegionMapFrameTilemapLZ, (u16 *)BG_SCREEN_ADDR(30));
+        LZ77UnCompVram(sRegionMapFrameTilemapLZ, (u16 *)BG_SCREEN_ADDR(30));
         gMain.state++;
         break;
     case 7:
         LoadPalette(sRegionMapFramePal, BG_PLTT_ID(1), sizeof(sRegionMapFramePal));
-        PutWindowTilemap(WIN_FLY_TO_WHERE);
-        FillWindowPixelBuffer(WIN_FLY_TO_WHERE, PIXEL_FILL(0));
-        AddTextPrinterParameterized(WIN_FLY_TO_WHERE, FONT_NORMAL, gText_FlyToWhere, 0, 1, 0, NULL);
+        PutWindowTilemap(2);
+        FillWindowPixelBuffer(2, PIXEL_FILL(0));
+        AddTextPrinterParameterized(2, FONT_NORMAL, gText_FlyToWhere, 0, 1, 0, NULL);
         ScheduleBgCopyTilemapToVram(0);
         gMain.state++;
         break;
@@ -2072,7 +2146,7 @@ static void DrawFlyDestTextWindow(void)
     bool32 namePrinted;
     const u8 *name;
 
-    if (sFlyMap->regionMap.mapSecType > MAPSECTYPE_NONE && sFlyMap->regionMap.mapSecType < NUM_MAPSEC_TYPES)
+    if (sFlyMap->regionMap.mapSecType > MAPSECTYPE_NONE && sFlyMap->regionMap.mapSecType <= MAPSECTYPE_BATTLE_FRONTIER)
     {
         namePrinted = FALSE;
         for (i = 0; i < ARRAY_COUNT(sMultiNameFlyDestinations); i++)
@@ -2083,11 +2157,11 @@ static void DrawFlyDestTextWindow(void)
                 {
                     StringLength(sMultiNameFlyDestinations[i].name[sFlyMap->regionMap.posWithinMapSec]);
                     namePrinted = TRUE;
-                    ClearStdWindowAndFrameToTransparent(WIN_MAPSEC_NAME, FALSE);
-                    DrawStdFrameWithCustomTileAndPalette(WIN_MAPSEC_NAME_TALL, FALSE, 101, 13);
-                    AddTextPrinterParameterized(WIN_MAPSEC_NAME_TALL, FONT_NORMAL, sFlyMap->regionMap.mapSecName, 0, 1, 0, NULL);
+                    ClearStdWindowAndFrameToTransparent(0, FALSE);
+                    DrawStdFrameWithCustomTileAndPalette(1, FALSE, 101, 13);
+                    AddTextPrinterParameterized(1, FONT_NORMAL, sFlyMap->regionMap.mapSecName, 0, 1, 0, NULL);
                     name = sMultiNameFlyDestinations[i].name[sFlyMap->regionMap.posWithinMapSec];
-                    AddTextPrinterParameterized(WIN_MAPSEC_NAME_TALL, FONT_NORMAL, name, GetStringRightAlignXOffset(FONT_NORMAL, name, 96), 17, 0, NULL);
+                    AddTextPrinterParameterized(1, FONT_NORMAL, name, GetStringRightAlignXOffset(FONT_NORMAL, name, 96), 17, 0, NULL);
                     ScheduleBgCopyTilemapToVram(0);
                     sDrawFlyDestTextWindow = TRUE;
                 }
@@ -2098,15 +2172,15 @@ static void DrawFlyDestTextWindow(void)
         {
             if (sDrawFlyDestTextWindow == TRUE)
             {
-                ClearStdWindowAndFrameToTransparent(WIN_MAPSEC_NAME_TALL, FALSE);
-                DrawStdFrameWithCustomTileAndPalette(WIN_MAPSEC_NAME, FALSE, 101, 13);
+                ClearStdWindowAndFrameToTransparent(1, FALSE);
+                DrawStdFrameWithCustomTileAndPalette(0, FALSE, 101, 13);
             }
             else
             {
                 // Window is already drawn, just empty it
-                FillWindowPixelBuffer(WIN_MAPSEC_NAME, PIXEL_FILL(1));
+                FillWindowPixelBuffer(0, PIXEL_FILL(1));
             }
-            AddTextPrinterParameterized(WIN_MAPSEC_NAME, FONT_NORMAL, sFlyMap->regionMap.mapSecName, 0, 1, 0, NULL);
+            AddTextPrinterParameterized(0, FONT_NORMAL, sFlyMap->regionMap.mapSecName, 0, 1, 0, NULL);
             ScheduleBgCopyTilemapToVram(0);
             sDrawFlyDestTextWindow = FALSE;
         }
@@ -2116,11 +2190,11 @@ static void DrawFlyDestTextWindow(void)
         // Selection is on MAPSECTYPE_NONE, draw empty fly destination text window
         if (sDrawFlyDestTextWindow == TRUE)
         {
-            ClearStdWindowAndFrameToTransparent(WIN_MAPSEC_NAME_TALL, FALSE);
-            DrawStdFrameWithCustomTileAndPalette(WIN_MAPSEC_NAME, FALSE, 101, 13);
+            ClearStdWindowAndFrameToTransparent(1, FALSE);
+            DrawStdFrameWithCustomTileAndPalette(0, FALSE, 101, 13);
         }
-        FillWindowPixelBuffer(WIN_MAPSEC_NAME, PIXEL_FILL(1));
-        CopyWindowToVram(WIN_MAPSEC_NAME, COPYWIN_GFX);
+        FillWindowPixelBuffer(0, PIXEL_FILL(1));
+        CopyWindowToVram(0, COPYWIN_GFX);
         ScheduleBgCopyTilemapToVram(0);
         sDrawFlyDestTextWindow = FALSE;
     }
@@ -2129,9 +2203,10 @@ static void DrawFlyDestTextWindow(void)
 
 static void LoadFlyDestIcons(void)
 {
+    ChooseMapVariant();
     struct SpriteSheet sheet;
 
-    DecompressDataWithHeaderWram(sFlyTargetIcons_Gfx, sFlyMap->tileBuffer);
+    LZ77UnCompWram(sFlyTargetIcons_Gfx, sFlyMap->tileBuffer);
     sheet.data = sFlyMap->tileBuffer;
     sheet.size = sizeof(sFlyMap->tileBuffer);
     sheet.tag = TAG_FLY_ICON;
@@ -2179,6 +2254,7 @@ static void CreateFlyDestIcons(void)
         }
     }
 }
+
 
 // Draw a red outline box on the mapsec if its corresponding flag has been set
 // Only used for Battle Frontier, but set up to handle more
@@ -2294,9 +2370,27 @@ static void CB_ExitFlyMap(void)
             FreeRegionMapIconResources();
             if (sFlyMap->choseFlyLocation)
             {
-                struct RegionMap* tempRegionMap = &sFlyMap->regionMap;
-
-                SetFlyDestination(tempRegionMap);
+                switch (sFlyMap->regionMap.mapSecId)
+                {
+                case MAPSEC_SOUTHERN_ISLAND:
+                    SetWarpDestinationToHealLocation(HEAL_LOCATION_SOUTHERN_ISLAND_EXTERIOR);
+                    break;
+                case MAPSEC_BATTLE_FRONTIER:
+                    SetWarpDestinationToHealLocation(HEAL_LOCATION_BATTLE_FRONTIER_OUTSIDE_EAST);
+                    break;
+                case MAPSEC_NEW_BARK_TOWN:
+                    SetWarpDestinationToHealLocation(HEAL_LOCATION_NEW_BARK_TOWN);
+                    break;
+                case MAPSEC_INDIGO_PLATEAU:
+                    SetWarpDestinationToHealLocation(HEAL_LOCATION_INDIGO_PLATEAU);
+                    break;
+                default:
+                    if (sMapHealLocations[sFlyMap->regionMap.mapSecId][2] != HEAL_LOCATION_NONE)
+                        SetWarpDestinationToHealLocation(sMapHealLocations[sFlyMap->regionMap.mapSecId][2]);
+                    else
+                        SetWarpDestinationToMapWarp(sMapHealLocations[sFlyMap->regionMap.mapSecId][0], sMapHealLocations[sFlyMap->regionMap.mapSecId][1], WARP_ID_NONE);
+                    break;
+                }
                 ReturnToFieldFromFlyMapSelect();
             }
             else
@@ -2310,36 +2404,38 @@ static void CB_ExitFlyMap(void)
     }
 }
 
-u32 FilterFlyDestination(struct RegionMap* regionMap)
-{
-    switch (regionMap->mapSecId)
+// added 7/23/21, luma~
+u8* GetMapName_HandleVersion(u8* dest, u16 mapsec, u8 version) {
+	switch (version)
     {
-    case MAPSEC_SOUTHERN_ISLAND:
-        return HEAL_LOCATION_SOUTHERN_ISLAND_EXTERIOR;
-    case MAPSEC_BATTLE_FRONTIER:
-        return HEAL_LOCATION_BATTLE_FRONTIER_OUTSIDE_EAST;
-    // case MAPSEC_DARK_CAVE:
-    //     return (gSaveBlock2Ptr->playerGender == MALE ? HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE : HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE);
-    // case MAPSEC_DARK_CAVE:
-    //     return (FlagGet(FLAG_LANDMARK_POKEMON_LEAGUE) && regionMap->posWithinMapSec == 0 ? HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE : HEAL_LOCATION_EVER_GRANDE_CITY);
-    default:
-        if (sMapHealLocations[regionMap->mapSecId][2] != HEAL_LOCATION_NONE)
-            return sMapHealLocations[regionMap->mapSecId][2];
-        else
-            return WARP_ID_NONE;
+	default:
+		if ((mapsec & 255) == METLOC_SPECIAL_EGG) {
+			return StringCopy(dest, gRegionMapEntries[214].name);
+		}
+		else if ((mapsec & 255) == METLOC_IN_GAME_TRADE) {
+			return StringCopy(dest, gRegionMapEntries[215].name);
+		}
+		else if ((mapsec & 255) == METLOC_FATEFUL_ENCOUNTER) {
+			return StringCopy(dest, gRegionMapEntries[216].name);
+		}
+		else {
+			return GetMapNameGeneric(dest, mapsec & 255);
+		}
+		// TODO: expand R/S Aqua Hideout placeholder
+	case 1 ... 6: // R/S/E/FR/LG/WB
+		if (mapsec == 253) {
+			return StringCopy(dest, gRegionMapEntries[214].name);
+		}
+		else if (mapsec == 254) {
+			return StringCopy(dest, gRegionMapEntries[215].name);
+		}
+		else if (mapsec == 255) {
+			return StringCopy(dest, gRegionMapEntries[216].name);
+		}
+		else if (mapsec < 213) {
+			return StringCopy(dest, gRegionMapEntries[mapsec].name);
+		}
+		// TODO: expand R/S Aqua Hideout placeholder
     }
+    return GetMapNameGeneric(dest, mapsec & 255);
 }
-
-void SetFlyDestination(struct RegionMap* regionMap)
-{
-    u32 flyDestination = FilterFlyDestination(regionMap);
-
-    if (flyDestination != WARP_ID_NONE)
-        SetWarpDestinationToHealLocation(flyDestination);
-    else
-        SetWarpDestinationToMapWarp(sMapHealLocations[regionMap->mapSecId][0], sMapHealLocations[regionMap->mapSecId][1], WARP_ID_NONE);
-}
-
-
-
-

@@ -2381,6 +2381,7 @@
 #define FLAG_DEFEATED_BLACKTHORN_GYM                                0x4F7
 #define FLAG_DEFEATED_RED                                           0x4F8
 
+#define FLAG_VISITED_BATTLE_FRONTIER                                0x4F9
 #define FLAG_DEFEATED_ELITE_4_WILL                                  0x4FB
 #define FLAG_DEFEATED_ELITE_4_KOGA                                  0x4FC
 #define FLAG_DEFEATED_ELITE_4_BRUNO                                 0x4FD

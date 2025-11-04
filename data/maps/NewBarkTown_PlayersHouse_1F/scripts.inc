@@ -42,6 +42,8 @@ NewBarkTown_PlayersHouse_1F_EventScript_MomsFriend::
 
 NewBarkTown_PlayersHouse_1F_MomEventScript_GoodLuck::
 	msgbox NewBarkTown_PlayersHouse_1F_Text_MomLeaving, MSGBOX_DEFAULT
+	giveitem ITEM_EXP_SHARE 
+	msgbox NewBarkTown_PlayersHouse_1F_Text_MomLeaving2, MSGBOX_DEFAULT
 	setflag FLAG_MOM_VISITED
 	clearflag FLAG_HIDE_ROUTE_30_NPCS
 	setvar VAR_NEWBARK_TOWN_STATE, 5
@@ -206,5 +208,9 @@ NewBarkTown_PlayersHouse_1F_Text_MomLeaving:
 	.string "Just be careful.\p"
 	.string "POKéMON are your friends.\n"
 	.string "You need to work as a team.\p"
+	.string "Here, this will help you keep a\n"
+	.string "balanced team.$"
+
+NewBarkTown_PlayersHouse_1F_Text_MomLeaving2:
 	.string "Now, go on!\n"
 	.string "I'm behind you all the way!$"
